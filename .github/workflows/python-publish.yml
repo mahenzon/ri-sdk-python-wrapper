@@ -1,64 +1,51 @@
-# This workflow will upload a Python Package using Twine when a release is created
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#publishing-to-package-registries
-
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-name: 🤖 Publish Python Package
-
+name: Publish Python package
 on:
-  release:
-    types:
-      - published
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
 
 permissions:
   contents: read
 
 jobs:
-  testing:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+  checks:
+    uses: ./.github/workflows/python-testing.yml
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install hatch
-        run: python -m pip install --upgrade pip hatch
-
-      - name: Run tests using Python ${{matrix.python-version}}
-        run: hatch run test.py312:run -v
-
-  deploy:
-    needs: "testing"
+  build:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - name: Smoke test installed release
+        run: |
+          uv venv
+          uv pip install --no-deps dist/*.whl
+          .venv/bin/python -I -c 'import os, ri_sdk; assert ri_sdk.__version__ == os.environ["GITHUB_REF_NAME"]'
+      - uses: actions/upload-artifact@v4
         with:
-          python-version: "3.12"
-      - name: ♿ Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine
-      - name: 🔨 Build package
-        run: python -m build
-      - name: 👷 Ensure package is installable
-        run: |
-          pip install -U virtualenv
-          mkdir -p some_dir
-          cd some_dir
-          virtualenv venv
-          venv/bin/pip install ../dist/ri_sdk-*.whl
-          venv/bin/python -c "import ri_sdk; print(ri_sdk.__version__)"
-      - name: 🚀 Publish
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Upload to PyPI
         env:
-          TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
-        run: twine upload dist/*
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_PASSWORD }}
+        run: uv publish --check-url https://pypi.org/simple/ dist/*
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes dist/*

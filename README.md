@@ -107,45 +107,29 @@ ri_sdk.destroy_sdk(is_force=True)
 - TODO: code tests coverage
 
 
-## Codegen
+## Development
 
-#### Install dependencies
+Install [uv](https://docs.astral.sh/uv/) and use Python 3.11 or newer for development.
+The runtime has no third-party Python dependencies. Hatchling builds both distributions.
 
-```shell
-poetry install
+```sh
+uv sync --locked
+uv run python main.py --generate-sdk
+uv run pytest
+uv run pre-commit run --all-files
+uv build
 ```
 
-#### Full RI SDK codegen:
+Generation uses the committed cache by default. To refresh it from the
+[API index](https://robointellect.ru/docs/172), run
 
-```shell
-main.py --update-links --parse-docs --remove-unknown-methods-cache --generate-sdk
+```sh
+uv run python main.py --update-links --parse-docs --generate-sdk
 ```
 
-Each stage can be used separately:
-
-- `--update-links`
-- `--parse-docs [--remove-unknown-methods-cache]`
-- `--generate-sdk`
-
-Add `-v` flag for verbose output.
-
-
-## Testing
-
-Run tests
-
-```shell
-hatch run test:run
-```
-
-Run coverage
-
-```shell
-hatch run test:cov
-```
-
-Run coverage and export html report
-
-```shell
-hatch run test:cov-html
-```
+The index stores a heading and URL per line. The generator verifies each page and
+parameter table against `.ri_sdk_codegen/api.json` before updating files.
+Review changes against the matching vendor header. Keep spelling corrections in
+`.ri_sdk_codegen/options.yaml` and per-method input overrides next to the cached JSON.
+Only use `--remove-unknown-methods-cache` after reviewing intentional removals.
+The flag preserves handwritten options. Run pre-commit separately to check the final tree.
