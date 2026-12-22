@@ -1,11 +1,14 @@
 """Low-level RoboHand example. Run only with a clear workspace and a CH341."""
 
+from __future__ import annotations
+
+import argparse
 from contextlib import ExitStack
 
-from ri_sdk import RoboIntellectSDK, contrib
+from ri_sdk import RoboIntellectSDK, SimulatedSDK, contrib
 
 
-def run(sdk: RoboIntellectSDK) -> None:
+def run(sdk: RoboIntellectSDK | SimulatedSDK) -> None:
     with ExitStack() as cleanup:
         sdk.init_sdk(log_level=0)
         cleanup.callback(sdk.destroy_sdk, is_force=True)
@@ -33,4 +36,10 @@ def run(sdk: RoboIntellectSDK) -> None:
 
 
 if __name__ == "__main__":
-    run(RoboIntellectSDK(contrib.get_lib()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hardware", action="store_true", help="Move a connected robot")
+    run(
+        RoboIntellectSDK(contrib.get_lib())
+        if parser.parse_args().hardware
+        else SimulatedSDK()
+    )

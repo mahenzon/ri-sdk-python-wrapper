@@ -18,14 +18,16 @@ python -m pip install ri-sdk
 ```
 
 For hardware, install the [native RI SDK and drivers](https://robointellect.ru/docs/html/download)
-for your OS and CPU. The Python wheel does not include them.
+for your OS and CPU. The Python wheel does not include them. On Linux, adapter
+discovery also needs `i2cdetect` from `i2c-tools` on PATH and permission to use
+the I²C bus.
 
 | Environment | Support |
 | --- | --- |
 | Python | 3.7 and newer for the runtime, 3.11 and newer for development |
 | Linux | SDK 1.0.0.405 headers checked on amd64 and ARM64, runtime smoke tested on ARM64 |
 | Windows | DLL discovery supported, hardware and native ABI unverified |
-| macOS | No automatic native library discovery |
+| macOS | Simulation and development, no automatic native library discovery |
 
 `contrib.get_lib()` searches `LIB_RISDK_DIR` then the vendor's `LIB_RISDK` directory,
 then the platform defaults. Linux searches `/usr/local/robointellect_sdk/ri_sdk`
@@ -34,6 +36,64 @@ and `/usr/local/robohand_remote_control`. On Windows, the default is
 with `LIB_RISDK_SO_FILENAME` or `LIB_RISDK_DLL_FILENAME`. To require a particular
 installation, pass `library_dir=` or a full `library_filepath=`. An explicit file
 takes priority. Missing explicit paths raise `FileNotFoundError` without fallback.
+
+## Try a RoboHand without hardware
+
+```python
+from ri_sdk import RoboHand
+
+with RoboHand.simulated() as hand:
+    hand.led.color = (255, 0, 255)
+    hand.base.turn(angle=75, speed=30)
+    hand.arm.turn(angle=-40, speed=50)
+    hand.claw.open()
+    hand.claw.close()
+    print(hand.base.angle, hand.arm.angle, hand.claw.angle)
+```
+
+Both [examples](https://github.com/mahenzon/ri-sdk-python-wrapper/tree/master/examples)
+default to simulation. You can also pass a `SimulatedSDK()` instance to
+`RoboHand.connect(sdk=...)` and inspect its `commands` list. The simulator
+records commands and tracks requested positions. It cannot predict collisions,
+mechanical stops or actual servo feedback.
+
+## Connect a robot
+
+**Check the assembly, wiring and calibration before moving any servo.** The
+defaults are starting points from the example arm. They cannot guarantee clearance.
+Each joint's first movement goes to its neutral pulse first. The same applies
+after an interrupted movement. Neutral positioning uses the SDK's direct pulse
+command, independent of the requested turn speed.
+
+| Joint | PWM port | Neutral pulse (µs) | Limits from neutral (degrees) |
+| --- | --- | --- | --- |
+| `base` | 0 | 1500 | −90 to 90 |
+| `claw` | 1 | 1500 | −15 to 15 |
+| `pull` | 2 | 2000 | −45 to 45 |
+| `arm` | 3 | 1000 | −45 to 45 |
+
+`RoboHand.connect()` tries CH341 then CP2112 at PCA9685 address `0x40`.
+Use `adapter="cp2112"` or `address=...` to select explicitly. Connection links
+the four MG90S servos and the KY016 RGB LED on ports 15, 14 and 13.
+Hardware errors propagate. Simulation is always explicit.
+
+```python
+from ri_sdk import Calibration, HandCalibration, RoboHand
+
+limits = HandCalibration(base=Calibration(1500, -20, 20))
+with RoboHand.connect(calibration=limits) as hand:
+    hand.base.turn(angle=10, speed=20)
+    hand.base.move_to(angle=0, speed=20)
+```
+
+`turn` adds signed degrees to the commanded position. `move_to` targets an
+angle from neutral. Both check cumulative limits before moving and take a
+percentage of maximum speed (1 to 100). `home()` sets the neutral pulse.
+Claw open and close target its maximum and minimum angles. Use one hardware
+session at a time and give it exclusive control of the SDK and PWM board.
+Closing stops the LED, resets **all** PWM channels and releases the SDK,
+including when a command raises an exception. The example scripts require
+`--hardware` to move a real robot.
 
 ## Check the native installation
 
@@ -59,7 +119,7 @@ numeric code and vendor message. The original bytes remain available.
 
 The [low-level example](https://github.com/mahenzon/ri-sdk-python-wrapper/blob/master/examples/robohand-example.py)
 shows how to link a CH341, a PCA9685, an RGB LED and a base servo.
-It moves hardware. Verify port assignments, clear the arm's workspace and check
+With `--hardware` it moves the robot. Verify port assignments, clear the workspace and check
 the neutral pulse before running it. Relative speed is a percentage of maximum
 speed. The lower-level `exec_servo_drive_turn` takes degrees per second.
 See also the [GUI example](https://github.com/mahenzon/robohand-gui-control).

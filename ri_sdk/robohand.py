@@ -1,0 +1,242 @@
+"""Synchronous control of the four MG90S servos and RGB LED on a RoboHand."""
+
+from __future__ import annotations
+
+from contextlib import ExitStack
+from dataclasses import dataclass, field
+from threading import Lock
+from typing import TYPE_CHECKING, Union
+
+from ri_sdk import contrib
+from ri_sdk.exceptions import MethodCallError
+from ri_sdk.sdk_wrapper import RoboIntellectSDK
+from ri_sdk.simulation import SimulatedSDK
+
+if TYPE_CHECKING:
+    from types import TracebackType
+
+SDK = Union[RoboIntellectSDK, SimulatedSDK]
+_native_session = Lock()
+
+
+def _check(name: str, value: int, minimum: int, maximum: int) -> None:
+    if type(value) is not int or not minimum <= value <= maximum:
+        msg = f"{name} must be an integer between {minimum} and {maximum}"
+        raise ValueError(msg)
+
+
+@dataclass(frozen=True)
+class Calibration:
+    """Neutral pulse in microseconds and allowed angles relative to neutral."""
+
+    neutral_pulse: int
+    min_angle: int
+    max_angle: int
+
+    def __post_init__(self) -> None:
+        # MG90S has about 2444 us of travel over 219 degrees. Round up
+        # to 12 us per degree when checking room on either side of neutral.
+        _check("neutral_pulse", self.neutral_pulse, 267, 2711)
+        _check("min_angle", self.min_angle, -((self.neutral_pulse - 267) // 12), 0)
+        _check("max_angle", self.max_angle, 0, (2711 - self.neutral_pulse) // 12)
+        if self.min_angle == self.max_angle:
+            msg = "Calibration must allow some motion"
+            raise ValueError(msg)
+
+
+@dataclass(frozen=True)
+class HandCalibration:
+    base: Calibration = field(default_factory=lambda: Calibration(1500, -90, 90))
+    claw: Calibration = field(default_factory=lambda: Calibration(1500, -15, 15))
+    pull: Calibration = field(default_factory=lambda: Calibration(2000, -45, 45))
+    arm: Calibration = field(default_factory=lambda: Calibration(1000, -45, 45))
+
+
+class Servo:
+    def __init__(
+        self, hand: RoboHand, descriptor: int, calibration: Calibration
+    ) -> None:
+        self._hand = hand
+        self._descriptor = descriptor
+        self._calibration = calibration
+        self._angle: int | None = None
+
+    @property
+    def angle(self) -> int | None:
+        """Last commanded angle relative to neutral, unknown until the first motion."""
+        return self._angle
+
+    def home(self) -> None:
+        self._hand._ensure_open()
+        self._angle = None
+        self._hand._sdk.exec_servo_drive_turn_by_pulse(
+            self._descriptor,
+            self._calibration.neutral_pulse,
+        )
+        self._angle = 0
+
+    def turn(self, angle: int, speed: int = 30) -> None:
+        """Move by signed degrees at 1-100% speed. Home before the first move."""
+        _check("angle", angle, -219, 219)
+        self.move_to((self._angle or 0) + angle, speed)
+
+    def move_to(self, angle: int, speed: int = 30) -> None:
+        """Move to a calibrated angle. Zero is neutral."""
+        self._hand._ensure_open()
+        _check("speed", speed, 1, 100)
+        _check("angle", angle, self._calibration.min_angle, self._calibration.max_angle)
+        if self._angle is None:
+            self.home()
+        delta = angle - (self._angle or 0)
+        if delta:
+            # After an interrupted motion we must establish neutral again.
+            self._angle = None
+            self._hand._sdk.exec_servo_drive_turn_with_relative_speed(
+                self._descriptor,
+                delta,
+                speed,
+            )
+            self._angle = angle
+
+
+class Claw(Servo):
+    def open(self, speed: int = 30) -> None:
+        self.move_to(self._calibration.max_angle, speed)
+
+    def close(self, speed: int = 30) -> None:
+        self.move_to(self._calibration.min_angle, speed)
+
+
+class RGBLed:
+    def __init__(self, hand: RoboHand, descriptor: int) -> None:
+        self._hand = hand
+        self._descriptor = descriptor
+        self._color = (0, 0, 0)
+
+    @property
+    def color(self) -> tuple[int, int, int]:
+        return self._color
+
+    @color.setter
+    def color(self, value: tuple[int, int, int]) -> None:
+        self._hand._ensure_open()
+        red, green, blue = value
+        for channel in (red, green, blue):
+            _check("RGB channel", channel, 0, 255)
+        self._hand._sdk.exec_rgb_led_single_pulse(
+            self._descriptor,
+            red,
+            green,
+            blue,
+            duration=0,
+            run_async=True,
+        )
+        self._color = red, green, blue
+
+
+def _create(sdk: SDK, cleanup: ExitStack, group: str, device: str, model: str) -> int:
+    descriptor = sdk.create_model_component(group, device, model).descriptor
+    cleanup.callback(sdk.destroy_component, descriptor)
+    return descriptor
+
+
+def _connect_pwm(sdk: SDK, cleanup: ExitStack, adapter: str | None, address: int) -> int:
+    for model in (adapter,) if adapter else ("ch341", "cp2112"):
+        with ExitStack() as attempt:
+            try:
+                controller = _create(sdk, attempt, "connector", "i2c_adapter", model)
+                pwm = _create(sdk, attempt, "connector", "pwm", "pca9685")
+                sdk.link_pwm_to_controller(pwm, controller, address)
+            except MethodCallError:
+                if adapter or model == "cp2112":
+                    raise
+                continue
+            attempt.callback(sdk.sigmod_pwm_reset_all, pwm)
+            cleanup.enter_context(attempt.pop_all())
+            return pwm
+    msg = "No I2C adapters configured"
+    raise RuntimeError(msg)
+
+
+class RoboHand:
+    """Own one SDK session. Use connect() as a context manager."""
+
+    def __init__(
+        self,
+        sdk: SDK,
+        cleanup: ExitStack,
+        pwm: int,
+        calibration: HandCalibration,
+    ) -> None:
+        self._sdk = sdk
+        self._cleanup = cleanup
+        self._closed = False
+        led = _create(sdk, cleanup, "executor", "led", "ky016")
+        sdk.link_led_to_controller(led, pwm, 15, 14, 13)
+        cleanup.callback(sdk.exec_rgb_led_stop, led)
+        self.led = RGBLed(self, led)
+
+        def servo(port: int) -> int:
+            descriptor = _create(sdk, cleanup, "executor", "servodrive", "mg90s")
+            sdk.link_servodrive_to_controller(descriptor, pwm, port)
+            return descriptor
+
+        self.base = Servo(self, servo(0), calibration.base)
+        self.claw = Claw(self, servo(1), calibration.claw)
+        self.pull = Servo(self, servo(2), calibration.pull)
+        self.arm = Servo(self, servo(3), calibration.arm)
+
+    @classmethod
+    def connect(
+        cls,
+        *,
+        sdk: SDK | None = None,
+        adapter: str | None = None,
+        address: int = 0x40,
+        calibration: HandCalibration = HandCalibration(),
+    ) -> RoboHand:
+        """Open hardware or use the supplied SDK, including SimulatedSDK."""
+        _check("I2C address", address, 0x08, 0x77)
+        if adapter not in (None, "ch341", "cp2112"):
+            msg = "Expected adapter ch341 or cp2112"
+            raise ValueError(msg)
+        with ExitStack() as cleanup:
+            if sdk is None:
+                sdk = RoboIntellectSDK(contrib.get_lib())
+            if not isinstance(sdk, SimulatedSDK):
+                if not _native_session.acquire(blocking=False):
+                    msg = "A native RoboHand session is already active"
+                    raise RuntimeError(msg)
+                cleanup.callback(_native_session.release)
+            sdk.init_sdk(log_level=0)
+            cleanup.callback(sdk.destroy_sdk, is_force=True)
+            pwm = _connect_pwm(sdk, cleanup, adapter, address)
+            hand = cls(sdk, cleanup, pwm, calibration)
+            hand._cleanup = cleanup.pop_all()
+        return hand
+
+    @classmethod
+    def simulated(cls, *, calibration: HandCalibration = HandCalibration()) -> RoboHand:
+        return cls.connect(sdk=SimulatedSDK(), calibration=calibration)
+
+    def _ensure_open(self) -> None:
+        if self._closed:
+            msg = "RoboHand is closed"
+            raise RuntimeError(msg)
+
+    def close(self) -> None:
+        if not self._closed:
+            self._closed = True
+            self._cleanup.close()
+
+    def __enter__(self) -> RoboHand:
+        self._ensure_open()
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()
