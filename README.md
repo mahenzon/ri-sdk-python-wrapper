@@ -33,7 +33,8 @@ the I²C bus.
 then the platform defaults. Linux searches `/usr/local/robointellect_sdk/ri_sdk`
 and `/usr/local/robohand_remote_control`. On Windows, the default is
 `C:\Program Files (x86)\RoboIntellect\ri_sdk\ri_sdk_x64`. Override the filename
-with `LIB_RISDK_SO_FILENAME` or `LIB_RISDK_DLL_FILENAME`. To require a particular
+with `LIB_RISDK_SO_FILENAME` or `LIB_RISDK_DLL_FILENAME`. They accept a filename
+without any directory components. To require a particular
 installation, pass `library_dir=` or a full `library_filepath=`. An explicit file
 takes priority. Missing explicit paths raise `FileNotFoundError` without fallback.
 
@@ -94,11 +95,16 @@ and leaves the position unchanged. Use `home()` to set the neutral pulse or
 and minimum angles.
 
 Commands on one hand run one at a time, including calls from different threads.
-Each turn checks the position after the preceding command finishes. Use one
-hardware session at a time and give it exclusive control of the SDK and PWM
-board. Closing waits for an in-flight command, stops the LED, resets **all**
-PWM channels and releases the SDK, including when a command raises an exception. The example scripts require
-`--hardware` to move a real robot.
+Each turn checks the position after the preceding command finishes. A callback
+that tries to issue another command or close the hand during a command gets
+`RuntimeError`. Share the original hand and joint objects across callers.
+Copying a live handle raises `TypeError`. Supply a `HandCalibration` containing
+one `Calibration` per joint. Invalid calibration objects fail before SDK access.
+
+Use one hardware session at a time and give it exclusive control of the SDK
+and PWM board. Closing waits for an in-flight command, stops the LED, resets **all**
+PWM channels and releases the SDK, including when a command raises an exception.
+The examples require the full `--hardware` flag to move a real robot.
 
 ## Check the native installation
 
@@ -125,6 +131,11 @@ arguments, including descriptors, must fit in 32 bits. Passing a boolean,
 a non-integer or an out-of-range value for these inputs raises `ValueError`.
 The device may have stricter limits. For example, `RoboHand.connect()`
 accepts I²C addresses from `0x08` through `0x77`.
+
+Use `True` or `False` for `is_force` and `run_async`. Strings such as `"false"`
+and integer flags raise `ValueError`. Text inputs cannot contain a NUL character.
+Sensor calibration values must stay finite when converted to a C float, and
+nonzero values must remain nonzero.
 
 A failed SDK call raises `ri_sdk.exceptions.MethodCallError` with the method,
 numeric code and vendor message. The original bytes remain available.
@@ -166,7 +177,11 @@ public binding. The byte readers copy borrowed buffers immediately and do not
 free them. The single-byte readers use the matching bulk operation with length
 one, so they require that symbol on partial installations.
 
-Keep spelling corrections in
+Keep spelling corrections and description overrides in
 `.ri_sdk_codegen/options.yaml` and per-method input overrides next to the cached JSON.
+The cache retains the vendor's original descriptions. Both offline and online
+generation apply the current overrides. If method URLs change, refresh the
+cache with `--parse-docs` before generating offline. Cleanup only removes
+obsolete result modules that carry the generator's marker.
 Only use `--remove-unknown-methods-cache` after reviewing intentional removals.
 The flag preserves handwritten options. Run pre-commit separately to check the final tree.

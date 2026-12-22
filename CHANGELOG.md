@@ -5,6 +5,10 @@
 - Serialize commands on each RoboHand. Concurrent turns now check the latest completed position against the joint limits. Closing waits for an in-flight command.
 - Make relative `turn(0)` leave the joint untouched, even before its first move or after an error. Use `home()` or `move_to(0)` to request neutral.
 - Reject out-of-range byte and signed 32-bit inputs before native dispatch. Invalid I²C addresses, register values and descriptors can no longer wrap to a different value.
+- Reject nested RoboHand commands and shutdown during callbacks, copying live handles and invalid joint calibrations. Both examples require the full `--hardware` flag.
+- Require plain filenames for SDK filename overrides. Use `library_filepath` to select an exact library path.
+- Require boolean flags, reject embedded NUL characters in text inputs and check that sensor calibration values survive conversion to a finite 32-bit float without underflowing to zero.
+- Prevent generator output collisions and preserve handwritten result modules. Verify cached types and URLs, and apply current description overrides during offline generation.
 
 ## 1.2.0
 
