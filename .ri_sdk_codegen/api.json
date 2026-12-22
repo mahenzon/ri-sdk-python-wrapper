@@ -46,7 +46,9 @@
     "table": "deviceType:char[], modelList:char[], errorText:char[1000], errorCode:int",
     "abi": "char*, char*, char*",
     "inputs": "device_type model_list",
-    "outputs": "error_code"
+    "outputs": "error_code model_list",
+    "legacy_output": "model_list",
+    "buffer_size": "1000"
   },
   "RI_SDK_InitSDK": {
     "method": "init_sdk",
@@ -144,7 +146,8 @@
     "table": "descriptor:int, addr:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t*, char*",
     "inputs": "descriptor addr",
-    "outputs": "error_code value"
+    "outputs": "error_code value",
+    "bulk_read": "connector_i2c_read_bytes"
   },
   "RI_SDK_connector_i2c_ReadBytes": {
     "method": "connector_i2c_read_bytes",
@@ -431,7 +434,8 @@
     "table": "descriptor:int, lsbBus:float, lsbShunt:float, shuntResist:float, regVoltageShunt:uint8_t, regVoltageBus:uint8_t, errorText:char[1000], errorCode:int",
     "abi": "int, float, float, float, char*, uint8_t, uint8_t",
     "inputs": "descriptor lsb_bus lsb_shunt shunt_resist reg_voltage_shunt reg_voltage_bus",
-    "outputs": "error_code"
+    "outputs": "error_code",
+    "error_index": "4"
   },
   "RI_SDK_sensor_VoltageSensor_Extend": {
     "method": "sensor_voltage_sensor_extend",
@@ -473,7 +477,8 @@
     "table": "descriptor:int, voltage:float, errorText:char[1000], errorCode:int",
     "abi": "int, float*, char*",
     "inputs": "descriptor voltage",
-    "outputs": "error_code"
+    "outputs": "error_code voltage",
+    "legacy_output": "voltage"
   },
   "RI_SDK_sensor_VoltageSensor_VoltageShunt": {
     "method": "sensor_voltage_sensor_voltage_shunt",
@@ -543,7 +548,8 @@
     "table": "descriptor:int, reg:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t*, char*",
     "inputs": "descriptor reg",
-    "outputs": "error_code value"
+    "outputs": "error_code value",
+    "bulk_read": "sigmod_pwm_read_reg_bytes"
   },
   "RI_SDK_sigmod_PWM_ReadRegBytes": {
     "method": "sigmod_pwm_read_reg_bytes",

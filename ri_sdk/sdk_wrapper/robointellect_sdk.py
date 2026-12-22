@@ -23,6 +23,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param setup_methods_args: whether to configure methods args on init
         """
         super().__init__(lib)
+        self._configured = set()  # type: set[str]
         if setup_methods_args:
             self.setup_all_methods_args_types()
 
@@ -51,16 +52,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         https://robointellect.ru/docs/178
 
         :returns: Результат типа CreateBasicResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_CreateBasic" not in self._configured:
+            self.setup_arg_types_for_create_basic()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_CreateBasic,
             # name: descriptor; object type: *int (тип C)
             descriptor,
@@ -103,16 +101,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             "servodrive", "led", "voltage_sensor",
             "servodrive_rotate")
         :returns: Результат типа CreateDeviceComponentResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_CreateDeviceComponent" not in self._configured:
+            self.setup_arg_types_for_create_device_component()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_CreateDeviceComponent,
             # name: group; object type: char[] (тип C)
             group.encode(),
@@ -149,16 +144,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param group: Тип компонента ("executor", "connector",
             "sensor")
         :returns: Результат типа CreateGroupComponentResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_CreateGroupComponent" not in self._configured:
+            self.setup_arg_types_for_create_group_component()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_CreateGroupComponent,
             # name: group; object type: char[] (тип C)
             group.encode(),
@@ -205,16 +197,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             ,"corona_sb9039" ,"corona_ds843mg" ,"corona_ds238mg",
             "mg996r", "ky016", "ina219")
         :returns: Результат типа CreateModelComponentResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_CreateModelComponent" not in self._configured:
+            self.setup_arg_types_for_create_model_component()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_CreateModelComponent,
             # name: group; object type: char[] (тип C)
             group.encode(),
@@ -245,13 +234,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента, который будет
             удален
         :returns: Результат типа DestroyComponentResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_DestroyComponent" not in self._configured:
+            self.setup_arg_types_for_destroy_component()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_DestroyComponent,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -272,13 +259,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param is_force: Признак полного очищения реестра
         :returns: Результат типа DestroySDKResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_DestroySDK" not in self._configured:
+            self.setup_arg_types_for_destroy_sdk()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_DestroySDK,
             # name: isForce; object type: bool (тип C)
             ctypes.c_bool(is_force),
@@ -290,7 +275,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     def device_model_list(
         self,
         device_type: str,
-        model_list: str,
+        model_list: str = "",
     ) -> types.DeviceModelListResult:
         """
         Метод получает все доступные модели для устройства
@@ -300,23 +285,25 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param device_type: Тип устройства : servodrive, rservodrive,
             i2c_adapter, pwm, led, voltage_sensor
-        :param model_list: Список доступных моделей устройства
+        :param model_list: Для совместимости. Значение возвращается в результате.
         :returns: Результат типа DeviceModelListResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        del model_list  # Legacy placeholder, never pass it as writable memory.
+        if "RI_SDK_Device_ModelList" not in self._configured:
+            self.setup_arg_types_for_device_model_list()
+        # modelList - Список доступных моделей устройства
+        out_model_list = ctypes.create_string_buffer(1000)
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_Device_ModelList,
             # name: deviceType; object type: char[] (тип C)
             device_type.encode(),
             # name: modelList; object type: char[] (тип C)
-            model_list.encode(),
+            out_model_list,
         )
         return types.DeviceModelListResult(
             error_code,
+            out_model_list.value.decode(errors="replace"),
         )
 
     def init_sdk(
@@ -333,13 +320,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param log_level: Уровень глубины логирования (0 - только
             верхний уровень, 1, 2, 3 - более подробная трассировка)
         :returns: Результат типа InitSDKResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_InitSDK" not in self._configured:
+            self.setup_arg_types_for_init_sdk()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_InitSDK,
             # name: logLevel; object type: int (тип C)
             log_level,
@@ -374,13 +359,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param gport: Порт подключения зеленого цвета
         :param bport: Порт подключения синего цвета
         :returns: Результат типа LinkLedToControllerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_LinkLedToController" not in self._configured:
+            self.setup_arg_types_for_link_led_to_controller()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_LinkLedToController,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -426,13 +409,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             подключаться ШИМ
         :param addr: Адрес подключения
         :returns: Результат типа LinkPWMToControllerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_LinkPWMToController" not in self._configured:
+            self.setup_arg_types_for_link_pwm_to_controller()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_LinkPWMToController,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -467,13 +448,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             привод
         :param port: Порт подключения
         :returns: Результат типа LinkRServodriveToControllerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_LinkRServodriveToController" not in self._configured:
+            self.setup_arg_types_for_link_r_servodrive_to_controller()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_LinkRServodriveToController,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -508,13 +487,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             сервопривод
         :param port: Порт подключения
         :returns: Результат типа LinkServodriveToControllerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_LinkServodriveToController" not in self._configured:
+            self.setup_arg_types_for_link_servodrive_to_controller()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_LinkServodriveToController,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -550,13 +527,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             подключаться датчик тока, напряжения и мощности
         :param addr: Адрес подключения
         :returns: Результат типа LinkVoltageSensorToControllerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_LinkVoltageSensorToController" not in self._configured:
+            self.setup_arg_types_for_link_voltage_sensor_to_controller()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_LinkVoltageSensorToController,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -581,16 +556,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param basic: Базовый компонент
         :returns: Результат типа SensorExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_Sensor_Extend" not in self._configured:
+            self.setup_arg_types_for_sensor_extend()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_Sensor_Extend,
             # name: basic; object type: int (тип C)
             basic,
@@ -614,16 +586,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param basic: Указатель на базовый компонент
         :returns: Результат типа ConnectorExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_Extend" not in self._configured:
+            self.setup_arg_types_for_connector_extend()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_Extend,
             # name: basic; object type: int (тип C)
             basic,
@@ -656,13 +625,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             закрыто соединение
         :param addr: Адрес, по которому будет закрыто соединение
         :returns: Результат типа ConnectorI2cCloseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_connector_i2c_Close" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_close()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_Close,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -692,13 +659,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента, у которого будут
             закрыты все соединения
         :returns: Результат типа ConnectorI2cCloseAllResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_connector_i2c_CloseAll" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_close_all()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_CloseAll,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -721,16 +686,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param connector_descriptor: Дескриптор компонента группы
             коннекторов
         :returns: Результат типа ConnectorI2cExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_Extend" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_extend()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_Extend,
             # name: connectorDescriptor; object type: int (тип C)
             connector_descriptor,
@@ -759,16 +721,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param base_descriptor: Дескриптор компонента i2c адаптера
         :param model_name: Модель компонента ("ch341", "cp2112")
         :returns: Результат типа ConnectorI2cExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_extend_to_model()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_ExtendToModel,
             # name: baseDescriptor; object type: int (тип C)
             base_descriptor,
@@ -801,13 +760,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             открыто соединение
         :param addr: Адрес, по которому будет открыто соединение
         :returns: Результат типа ConnectorI2cOpenResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_connector_i2c_Open" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_open()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_Open,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -835,28 +792,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             производиться чтение
         :param addr: Адрес, по которому будет производиться чтение
         :returns: Результат типа ConnectorI2cReadByteResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # value - Указатель на байт, в который запишется прочитанный
-        #    байт
-        value = ctypes.c_ulonglong()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.RI_SDK_connector_i2c_ReadByte,
-            # name: descriptor; object type: int (тип C)
-            descriptor,
-            # name: addr; object type: uint8_t (тип C)
-            ctypes.c_uint8(addr),
-            # name: value; object type: *long long unsigned (тип C)
-            value,
-        )
+        # SDK 1.0.0.405 ReadByte returns an address on the native stack.
+        result = self.connector_i2c_read_bytes(descriptor, addr, 1)
         return types.ConnectorI2cReadByteResult(
-            error_code,
-            utils.convert_c_ulonglong_to_python_bytes(value),
+            result.error_code, utils.single_byte(result.buf)
         )
 
     def connector_i2c_read_bytes(
@@ -876,37 +817,34 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param addr: Адрес, с которого будет производиться чтение
         :param length: Длина массива buf
         :returns: Результат типа ConnectorI2cReadBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_ReadBytes" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_read_bytes()
         # buf - Указатель на массив байт, в который будет записаны
         #    прочитанные байты
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество прочитанных байтов
         read_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.RI_SDK_connector_i2c_ReadBytes,
-            # name: descriptor; object type: int (тип C)
-            descriptor,
-            # name: addr; object type: uint8_t (тип C)
-            ctypes.c_uint8(addr),
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            buf,
-            # name: len; object type: int (тип C)
-            length,
-            # name: readBytesLen; object type: *int (тип C)
-            read_bytes_len,
-        )
+        utils.check_length(length)
+        with self._read_lock:
+            error_code = self.call_sdk_method(
+                self.lib.RI_SDK_connector_i2c_ReadBytes,
+                # name: descriptor; object type: int (тип C)
+                descriptor,
+                # name: addr; object type: uint8_t (тип C)
+                ctypes.c_uint8(addr),
+                # name: buf; object type: *long long unsigned[len] (тип C)
+                buf,
+                # name: len; object type: int (тип C)
+                length,
+                # name: readBytesLen; object type: *int (тип C)
+                read_bytes_len,
+            )
+            data = utils.copy_read(buf.value, read_bytes_len.value, length)
         return types.ConnectorI2cReadBytesResult(
             error_code,
-            utils.convert_c_ulonglong_of_len_to_python_bytes(
-                buf,
-                read_bytes_len,
-            ),
+            data,
             read_bytes_len.value,
         )
 
@@ -959,18 +897,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param bus: Номер шины, на котором должно быть открыто
             соединение
         :returns: Результат типа ConnectorI2cSetBusResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_SetBus" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_set_bus()
         # nextBus - Указатель на установленный номер шины
         next_bus = ctypes.c_int()
         # prevBus - Указатель на предыдущий номер шины
         prev_bus = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_SetBus,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1013,16 +948,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента
         :returns: Результат типа ConnectorI2cStateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_State" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_state()
         # state - Указатель на код состояния i2c адаптера
         state = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_State,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1052,20 +984,19 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param addr: Адрес, по которому будет производиться запись
         :param value: Указатель на байт для записи
         :returns: Результат типа ConnectorI2cWriteByteResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_connector_i2c_WriteByte" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_write_byte()
+        write_buffer = utils.prepare_write(value, single=True)
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_WriteByte,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8(addr),
             # name: value; object type: *long long unsigned (тип C)
-            utils.convert_python_bytes_to_c_ulonglong(value),
+            ctypes.addressof(write_buffer),
         )
         return types.ConnectorI2cWriteByteResult(
             error_code,
@@ -1090,24 +1021,21 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param addr: Адрес, по которому будет производиться запись
         :param buf: Указатель на массив байт для записи
         :returns: Результат типа ConnectorI2cWriteBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_connector_i2c_WriteBytes" not in self._configured:
+            self.setup_arg_types_for_connector_i2c_write_bytes()
+        write_buffer = utils.prepare_write(buf, single=False)
         # wroteBytesLen - Указатель на количество записаных байтов
         wrote_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_connector_i2c_WriteBytes,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8(addr),
             # name: buf; object type: *long long unsigned[len] (тип C)
-            utils.convert_python_bytes_to_c_ulonglong(buf),
-            # length - Длина массива buf
+            ctypes.addressof(write_buffer),
             # name: len; object type: int (тип C)
             len(buf),
             # name: wroteBytesLen; object type: *int (тип C)
@@ -1115,7 +1043,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         )
         return types.ConnectorI2cWriteBytesResult(
             error_code,
-            wrote_bytes_len.value,
+            utils.checked_count(wrote_bytes_len.value, len(buf)),
         )
 
     def exec_rgb_led_extend(
@@ -1133,17 +1061,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecRGBLEDExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RGB_LED_Extend" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_extend()
         # descriptor - Указатель на компонент светодиода, который
         #    получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_Extend,
             # name: exec; object type: int (тип C)
             executor,
@@ -1174,17 +1099,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             который будет расширятся
         :param model_name: Модель компонента ("ky016")
         :returns: Результат типа ExecRGBLEDExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RGB_LED_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_extend_to_model()
         # descriptor - Указатель на компонент светодиода конкретной
         #    модели, который получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_ExtendToModel,
             # name: baseDescriptor; object type: int (тип C)
             base_descriptor,
@@ -1238,13 +1160,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param qty: Количество итераций (миганий)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRGBLEDFlashingWithFrequencyResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RGB_LED_FlashingWithFrequency" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_flashing_with_frequency()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_FlashingWithFrequency,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1309,13 +1229,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param qty: Количество итераций (миганий)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRGBLEDFlashingWithPauseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RGB_LED_FlashingWithPause" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_flashing_with_pause()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_FlashingWithPause,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1385,13 +1303,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param qty: Количество итераций (мерцаний)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRGBLEDFlickerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RGB_LED_Flicker" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_flicker()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_Flicker,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1427,10 +1343,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDGetColorResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RGB_LED_GetColor" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_get_color()
         # r - Указатель на значение яркости для красного цвета (0
         #    -255)
         r = ctypes.c_int()
@@ -1439,10 +1355,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         g = ctypes.c_int()
         # b - Указатель на значение яркости для синего цвета (0 -255)
         b = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_GetColor,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1484,16 +1397,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDGetStateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RGB_LED_GetState" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_get_state()
         # state - Указатель на код состояния светодиода
         state = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_GetState,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1543,13 +1453,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param duration: Продолжительность импульса (миллисекунды)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRGBLEDSinglePulseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RGB_LED_SinglePulse" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_single_pulse()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_SinglePulse,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1583,13 +1491,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDStopResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RGB_LED_Stop" not in self._configured:
+            self.setup_arg_types_for_exec_rgb_led_stop()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RGB_LED_Stop,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1634,13 +1540,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param max_pulse_counter_clockwise: Максимальное значение
             импульса (микросекунды) для поворота против часовой
         :returns: Результат типа ExecRServoDriveCustomDeviceInitResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RServoDrive_CustomDeviceInit" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_custom_device_init()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_CustomDeviceInit,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1672,17 +1576,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecRServoDriveExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RServoDrive_Extend" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_extend()
         # descriptor - Указатель на компонент сервопривода вращения,
         #    который получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_Extend,
             # name: exec; object type: int (тип C)
             executor,
@@ -1715,18 +1616,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             вращения, который будет расширятся
         :param model_name: Модель компонента ("mg996r")
         :returns: Результат типа ExecRServoDriveExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RServoDrive_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_extend_to_model()
         # descriptor - Указатель на компонент сервопривода вращения
         #    конкретной модели, который получится в результате
         #    расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_ExtendToModel,
             # name: baseDescriptor; object type: int (тип C)
             base_descriptor,
@@ -1761,16 +1659,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecRServoDriveGetStateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_RServoDrive_GetState" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_get_state()
         # state - Указатель код состояния сервопривода
         state = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_GetState,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1832,13 +1727,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param pulse: Значение импульса (мкс)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRServoDriveRotateByPulseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RServoDrive_RotateByPulse" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_RotateByPulse,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1909,13 +1802,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param timeout: Значение таймаут (микросекунды)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRServoDriveRotateByPulseOverTimeResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RServoDrive_RotateByPulseOverTime" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse_over_time()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_RotateByPulseOverTime,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -1969,13 +1860,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             максимальной скорости)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRServoDriveRotateWithRelativeSpeedResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_rotate_with_relative_speed()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2035,13 +1924,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param timeout: Значение таймаут (микросекунды)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecRServoDriveRotateWithRelativeSpeedOverTimeResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if (
+            "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime"
+            not in self._configured
+        ):
+            self.setup_arg_types_for_exec_r_servo_drive_rotate_with_relative_speed_over_time()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2073,13 +1963,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента сервопривода
             вращения
         :returns: Результат типа ExecRServoDriveStopResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_RServoDrive_Stop" not in self._configured:
+            self.setup_arg_types_for_exec_r_servo_drive_stop()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_RServoDrive_Stop,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2124,13 +2012,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param range_angle: Диапазон вращения сервопривода
             (микросекунды)
         :returns: Результат типа ExecServoDriveCustomDeviceInitResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_CustomDeviceInit" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_custom_device_init()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_CustomDeviceInit,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2162,17 +2048,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecServoDriveExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_ServoDrive_Extend" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_extend()
         # descriptor - Указатель на компонент сервопривода, который
         #    получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_Extend,
             # name: exec; object type: int (тип C)
             executor,
@@ -2205,17 +2088,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             сервопривода, который будет расширяться
         :param model_name: Модель компонента
         :returns: Результат типа ExecServoDriveExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_ServoDrive_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_extend_to_model()
         # descriptor - Указатель на компонент сервопривода конкретной
         #    модели, который получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_ExtendToModel,
             # name: baseDescriptor; object type: int (тип C)
             base_descriptor,
@@ -2243,16 +2123,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveGetCurrentAngleResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_ServoDrive_GetCurrentAngle" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_get_current_angle()
         # angle - Указатель на код состояния сервопривода
         angle = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_GetCurrentAngle,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2285,16 +2162,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveGetStateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_exec_ServoDrive_GetState" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_get_state()
         # state - Указатель на код состояния сервопривода
         state = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_GetState,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2344,13 +2218,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param speed: Угловая скорость поворота (градус / секунда)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecServoDriveMinStepRotateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_MinStepRotate" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_min_step_rotate()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_MinStepRotate,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2405,13 +2277,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param speed: Угловая скорость поворота (градус / секунда)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecServoDriveRotateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_Rotate" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_rotate()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_Rotate,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2469,13 +2339,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             максимальной скорости)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecServoDriveRotateWithRelativeSpeedResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_rotate_with_relative_speed()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2505,13 +2373,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveSetPositionToMidWorkingRangeResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_set_position_to_mid_working_range()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2534,13 +2400,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveStopResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_Stop" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_stop()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_Stop,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2585,13 +2449,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param speed: Угловая скорость поворота (градус / секунда)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecServoDriveTurnResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_Turn" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_turn()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_Turn,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2622,13 +2484,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента сервопривода
         :param steps: Количество шагов для шим преобразователя
         :returns: Результат типа ExecServoDriveTurnByDutyCycleResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_TurnByDutyCycle" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_turn_by_duty_cycle()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_TurnByDutyCycle,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2659,13 +2519,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента сервопривода
         :param pulse: Значение импульса (микросекунды)
         :returns: Результат типа ExecServoDriveTurnByPulseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_TurnByPulse" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_turn_by_pulse()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_TurnByPulse,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2714,13 +2572,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             максимальной скорости)
         :param run_async: Признак асинхронного выполнения команды
         :returns: Результат типа ExecServoDriveTurnWithRelativeSpeedResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed" not in self._configured:
+            self.setup_arg_types_for_exec_servo_drive_turn_with_relative_speed()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2747,16 +2603,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param basic: Базовый компонент
         :returns: Результат типа ExecutorExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_executor_Extend" not in self._configured:
+            self.setup_arg_types_for_executor_extend()
         # descriptor - Указатель на компонент, который будет создан
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_executor_Extend,
             # name: basic; object type: int (тип C)
             basic,
@@ -2791,16 +2644,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента группы исполнителей
         :returns: Результат типа ExecutorStateResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_executor_State" not in self._configured:
+            self.setup_arg_types_for_executor_state()
         # state - Указатель на код состояния исполнителя
         state = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_executor_State,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2829,16 +2679,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
         :returns: Результат типа SensorVoltageSensorCurrentResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_Current" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_current()
         # current - Указатель на значение силы тока (Ампер)
         current = ctypes.c_float()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_Current,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2892,13 +2739,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg_voltage_bus: Номер регистра для чтения напряжения
             на шине
         :returns: Результат типа SensorVoltageSensorCustomDeviceInitResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sensor_VoltageSensor_CustomDeviceInit" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_custom_device_init()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_CustomDeviceInit,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -2912,6 +2757,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             ctypes.c_uint8(reg_voltage_shunt),
             # name: regVoltageBus; object type: uint8_t (тип C)
             ctypes.c_uint8(reg_voltage_bus),
+            error_index=4,
         )
         return types.SensorVoltageSensorCustomDeviceInitResult(
             error_code,
@@ -2933,18 +2779,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param sensor: Компонент группы, который будет расширятся
         :returns: Результат типа SensorVoltageSensorExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_Extend" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_extend()
         # descriptor - Указатель на компонент датчика тока,
         #    напряжения и мощности, который получится в результате
         #    расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_Extend,
             # name: sensor; object type: int (тип C)
             sensor,
@@ -2978,18 +2821,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             который будет расширятся
         :param model_name: Модель компонента ("ina219")
         :returns: Результат типа SensorVoltageSensorExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_extend_to_model()
         # descriptor - Указатель на компонент датчика тока,
         #    напряжения и мощности конкретной модели, который
         #    получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_ExtendToModel,
             # name: base; object type: int (тип C)
             base,
@@ -3020,16 +2860,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
         :returns: Результат типа SensorVoltageSensorPowerResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_Power" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_power()
         # power - Указатель на значение мощности (Ватт)
         power = ctypes.c_float()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_Power,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3061,36 +2898,33 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg: Регистр, по которому будет производиться чтение
         :param length: Длина массива buf
         :returns: Результат типа SensorVoltageSensorReadRegBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_ReadRegBytes" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_read_reg_bytes()
         # buf - Указатель на массив байт для чтения
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество прочитанных байтов
         read_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes,
-            # name: descriptor; object type: int (тип C)
-            descriptor,
-            # name: reg; object type: uint8_t (тип C)
-            ctypes.c_uint8(reg),
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            buf,
-            # name: len; object type: int (тип C)
-            length,
-            # name: readBytesLen; object type: *int (тип C)
-            read_bytes_len,
-        )
+        utils.check_length(length)
+        with self._read_lock:
+            error_code = self.call_sdk_method(
+                self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes,
+                # name: descriptor; object type: int (тип C)
+                descriptor,
+                # name: reg; object type: uint8_t (тип C)
+                ctypes.c_uint8(reg),
+                # name: buf; object type: *long long unsigned[len] (тип C)
+                buf,
+                # name: len; object type: int (тип C)
+                length,
+                # name: readBytesLen; object type: *int (тип C)
+                read_bytes_len,
+            )
+            data = utils.copy_read(buf.value, read_bytes_len.value, length)
         return types.SensorVoltageSensorReadRegBytesResult(
             error_code,
-            utils.convert_c_ulonglong_of_len_to_python_bytes(
-                buf,
-                read_bytes_len,
-            ),
+            data,
             read_bytes_len.value,
         )
 
@@ -3112,10 +2946,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
         :returns: Результат типа SensorVoltageSensorSenseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_Sense" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_sense()
         # voltage - Указатель на значение напряжения в цепи (Вольт)
         voltage = ctypes.c_float()
         # voltageShunt - Указатель на значение напряжения на шунте
@@ -3125,10 +2959,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         current = ctypes.c_float()
         # power - Указатель на значение мощности (Ватт)
         power = ctypes.c_float()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_Sense,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3152,7 +2983,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     def sensor_voltage_sensor_voltage(
         self,
         descriptor: int,
-        voltage: float,
+        voltage: float = 0.0,
     ) -> types.SensorVoltageSensorVoltageResult:
         """
         Получение значения напряжения в цепи.
@@ -3166,24 +2997,25 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор датчик тока, напряжения и
             мощности
-        :param voltage: Указатель на значение напряжения в цепи
-            (Вольт)
+        :param voltage: Для совместимости. Значение возвращается в результате.
         :returns: Результат типа SensorVoltageSensorVoltageResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        del voltage  # Legacy placeholder, never pass it as writable memory.
+        if "RI_SDK_sensor_VoltageSensor_Voltage" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_voltage()
+        # voltage - Указатель на значение напряжения в цепи (Вольт)
+        out_voltage = ctypes.c_float()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_Voltage,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: voltage; object type: float (тип C)
-            voltage,
+            out_voltage,
         )
         return types.SensorVoltageSensorVoltageResult(
             error_code,
+            out_voltage.value,
         )
 
     def sensor_voltage_sensor_voltage_shunt(
@@ -3202,17 +3034,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
         :returns: Результат типа SensorVoltageSensorVoltageShuntResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_VoltageShunt" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_voltage_shunt()
         # voltageShunt - Указатель на значение напряжения на шунте
         #    (Вольт)
         voltage_shunt = ctypes.c_float()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_VoltageShunt,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3244,24 +3073,21 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg: Регистр, по которому будет производиться запись
         :param buf: Указатель на массив байт для записи
         :returns: Результат типа SensorVoltageSensorWriteRegBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sensor_VoltageSensor_WriteRegBytes" not in self._configured:
+            self.setup_arg_types_for_sensor_voltage_sensor_write_reg_bytes()
+        write_buffer = utils.prepare_write(buf, single=False)
         # wroteBytesLen - Указатель на количество записанных байтов
         wrote_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sensor_VoltageSensor_WriteRegBytes,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8(reg),
             # name: buf; object type: *long long unsigned[len] (тип C)
-            utils.convert_python_bytes_to_c_ulonglong(buf),
-            # length - Длина массива buf
+            ctypes.addressof(write_buffer),
             # name: len; object type: int (тип C)
             len(buf),
             # name: wroteBytesLen; object type: *int (тип C)
@@ -3269,7 +3095,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         )
         return types.SensorVoltageSensorWriteRegBytesResult(
             error_code,
-            wrote_bytes_len.value,
+            utils.checked_count(wrote_bytes_len.value, len(buf)),
         )
 
     def sigmod_pwm_close(
@@ -3286,13 +3112,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMCloseResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_Close" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_close()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_Close,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3317,17 +3141,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param connector: Коннектор компонента группы, который будет
             расширятся
         :returns: Результат типа SigmodPWMExtendResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_Extend" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_extend()
         # descriptor - Указатель на компонент ШИМ, который получится
         #    в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_Extend,
             # name: connector; object type: int (тип C)
             connector,
@@ -3360,17 +3181,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             будет расширятся
         :param model_name: Модель компонента ("pca9685")
         :returns: Результат типа SigmodPWMExtendToModelResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_ExtendToModel" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_extend_to_model()
         # descriptor - Указатель на компонент ШИМ конкретной модели,
         #    который получится в результате расширения
         descriptor = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_ExtendToModel,
             # name: baseDescriptor; object type: int (тип C)
             base_descriptor,
@@ -3398,16 +3216,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMGetFreqResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_GetFreq" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_get_freq()
         # freq - Указатель на частоту ШИМ
         freq = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_GetFreq,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3438,20 +3253,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого читается частота
         :returns: Результат типа SigmodPWMGetPortDutyCycleResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_GetPortDutyCycle" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_get_port_duty_cycle()
         # on - Указатель на количество тактов до перевода выхода в
         #    состояние логической «1»
         on = ctypes.c_int()
         # off - Указатель на количество тактов до перевода выхода в
         #    состояние логического «0»
         off = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_GetPortDutyCycle,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3486,16 +3298,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого читается частота
         :returns: Результат типа SigmodPWMGetPortFreqResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_GetPortFreq" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_get_port_freq()
         # freq - Указатель на частоту ШИМ на порту port
         freq = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_GetPortFreq,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3523,16 +3332,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMGetResolutionResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_GetResolution" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_get_resolution()
         # resolution - Указатель на разрешение ШИМ
         resolution = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_GetResolution,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3562,27 +3368,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             производиться чтение
         :param reg: Регистр, по которому будет производиться чтение
         :returns: Результат типа SigmodPWMReadByteResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # value - Указатель на байт для чтения
-        value = ctypes.c_ulonglong()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.RI_SDK_sigmod_PWM_ReadByte,
-            # name: descriptor; object type: int (тип C)
-            descriptor,
-            # name: reg; object type: uint8_t (тип C)
-            ctypes.c_uint8(reg),
-            # name: value; object type: *long long unsigned (тип C)
-            value,
-        )
+        # SDK 1.0.0.405 ReadByte returns an address on the native stack.
+        result = self.sigmod_pwm_read_reg_bytes(descriptor, reg, 1)
         return types.SigmodPWMReadByteResult(
-            error_code,
-            utils.convert_c_ulonglong_to_python_bytes(value),
+            result.error_code, utils.single_byte(result.buf)
         )
 
     def sigmod_pwm_read_reg_bytes(
@@ -3605,36 +3396,33 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg: Регистр, по которому будет производиться чтение
         :param length: Длина массива buf
         :returns: Результат типа SigmodPWMReadRegBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_ReadRegBytes" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_read_reg_bytes()
         # buf - Указатель на массив байт для чтения
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество записанных байтов
         read_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.RI_SDK_sigmod_PWM_ReadRegBytes,
-            # name: descriptor; object type: int (тип C)
-            descriptor,
-            # name: reg; object type: uint8_t (тип C)
-            ctypes.c_uint8(reg),
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            buf,
-            # name: len; object type: int (тип C)
-            length,
-            # name: readBytesLen; object type: *int (тип C)
-            read_bytes_len,
-        )
+        utils.check_length(length)
+        with self._read_lock:
+            error_code = self.call_sdk_method(
+                self.lib.RI_SDK_sigmod_PWM_ReadRegBytes,
+                # name: descriptor; object type: int (тип C)
+                descriptor,
+                # name: reg; object type: uint8_t (тип C)
+                ctypes.c_uint8(reg),
+                # name: buf; object type: *long long unsigned[len] (тип C)
+                buf,
+                # name: len; object type: int (тип C)
+                length,
+                # name: readBytesLen; object type: *int (тип C)
+                read_bytes_len,
+            )
+            data = utils.copy_read(buf.value, read_bytes_len.value, length)
         return types.SigmodPWMReadRegBytesResult(
             error_code,
-            utils.convert_c_ulonglong_of_len_to_python_bytes(
-                buf,
-                read_bytes_len,
-            ),
+            data,
             read_bytes_len.value,
         )
 
@@ -3650,13 +3438,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMResetAllResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_ResetAll" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_reset_all()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_ResetAll,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3679,13 +3465,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, на котором будет сброшено соединение
         :returns: Результат типа SigmodPWMResetPortResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_ResetPort" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_reset_port()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_ResetPort,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3712,13 +3496,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param descriptor: Дескриптор компонента ШИМ
         :param freq: Частота ШИМ
         :returns: Результат типа SigmodPWMSetFreqResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_SetFreq" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_set_freq()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_SetFreq,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3761,13 +3543,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param off: Количество тактов до перевода выхода в состояние
             логического «0»
         :returns: Результат типа SigmodPWMSetPortDutyCycleResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_SetPortDutyCycle" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_set_port_duty_cycle()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_SetPortDutyCycle,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3802,13 +3582,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param port: Порт, для которого устанавливается частота
         :param freq: Частота ШИМ, устанавливаема на порту port
         :returns: Результат типа SigmodPWMSetPortFreqResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_SetPortFreq" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_set_port_freq()
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_SetPortFreq,
             # name: descriptor; object type: int (тип C)
             descriptor,
@@ -3840,20 +3618,19 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg: Регистр, по которому будет производиться запись
         :param value: Указатель на байт для записи
         :returns: Результат типа SigmodPWMWriteByteResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
+        if "RI_SDK_sigmod_PWM_WriteByte" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_write_byte()
+        write_buffer = utils.prepare_write(value, single=True)
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_WriteByte,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8(reg),
             # name: value; object type: *long long unsigned (тип C)
-            utils.convert_python_bytes_to_c_ulonglong(value),
+            ctypes.addressof(write_buffer),
         )
         return types.SigmodPWMWriteByteResult(
             error_code,
@@ -3878,24 +3655,21 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param reg: Регистр, по которому будет производиться запись
         :param buf: Указатель на массив байт для записи
         :returns: Результат типа SigmodPWMWriteRegBytesResult
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
-        # Инициализация получателей
-
+        if "RI_SDK_sigmod_PWM_WriteRegBytes" not in self._configured:
+            self.setup_arg_types_for_sigmod_pwm_write_reg_bytes()
+        write_buffer = utils.prepare_write(buf, single=False)
         # wroteBytesLen - Указатель на количество записанных байтов
         wrote_bytes_len = ctypes.c_int()
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
         error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
             self.lib.RI_SDK_sigmod_PWM_WriteRegBytes,
             # name: descriptor; object type: int (тип C)
             descriptor,
             # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8(reg),
             # name: buf; object type: *long long unsigned[len] (тип C)
-            utils.convert_python_bytes_to_c_ulonglong(buf),
-            # length - Длина массива buf
+            ctypes.addressof(write_buffer),
             # name: len; object type: int (тип C)
             len(buf),
             # name: wroteBytesLen; object type: *int (тип C)
@@ -3903,7 +3677,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         )
         return types.SigmodPWMWriteRegBytesResult(
             error_code,
-            wrote_bytes_len.value,
+            utils.checked_count(wrote_bytes_len.value, len(buf)),
         )
 
     def setup_arg_types_for_create_basic(self) -> None:
@@ -3915,12 +3689,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/178
         """
-        self.lib.RI_SDK_CreateBasic.argtypes = [
-            # name: descriptor; object type: *int (тип C)
+        method = self.lib.RI_SDK_CreateBasic
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_CreateBasic")
 
     def setup_arg_types_for_create_device_component(self) -> None:
         """
@@ -3931,16 +3706,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/180
         """
-        self.lib.RI_SDK_CreateDeviceComponent.argtypes = [
-            # name: group; object type: char[] (тип C)
+        method = self.lib.RI_SDK_CreateDeviceComponent
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_char_p,
-            # name: deviceName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_CreateDeviceComponent")
 
     def setup_arg_types_for_create_group_component(self) -> None:
         """
@@ -3951,14 +3725,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/179
         """
-        self.lib.RI_SDK_CreateGroupComponent.argtypes = [
-            # name: group; object type: char[] (тип C)
+        method = self.lib.RI_SDK_CreateGroupComponent
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_CreateGroupComponent")
 
     def setup_arg_types_for_create_model_component(self) -> None:
         """
@@ -3969,18 +3743,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/181
         """
-        self.lib.RI_SDK_CreateModelComponent.argtypes = [
-            # name: group; object type: char[] (тип C)
+        method = self.lib.RI_SDK_CreateModelComponent
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_char_p,
-            # name: deviceName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_CreateModelComponent")
 
     def setup_arg_types_for_destroy_component(self) -> None:
         """
@@ -3991,12 +3763,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/189
         """
-        self.lib.RI_SDK_DestroyComponent.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_DestroyComponent
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_DestroyComponent")
 
     def setup_arg_types_for_destroy_sdk(self) -> None:
         """
@@ -4007,12 +3780,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/191
         """
-        self.lib.RI_SDK_DestroySDK.argtypes = [
-            # name: isForce; object type: bool (тип C)
+        method = self.lib.RI_SDK_DestroySDK
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_DestroySDK")
 
     def setup_arg_types_for_device_model_list(self) -> None:
         """
@@ -4023,14 +3797,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/175
         """
-        self.lib.RI_SDK_Device_ModelList.argtypes = [
-            # name: deviceType; object type: char[] (тип C)
+        method = self.lib.RI_SDK_Device_ModelList
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_char_p,
-            # name: modelList; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_Device_ModelList")
 
     def setup_arg_types_for_init_sdk(self) -> None:
         """
@@ -4041,12 +3815,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/174
         """
-        self.lib.RI_SDK_InitSDK.argtypes = [
-            # name: logLevel; object type: int (тип C)
+        method = self.lib.RI_SDK_InitSDK
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_InitSDK")
 
     def setup_arg_types_for_link_led_to_controller(self) -> None:
         """
@@ -4057,20 +3832,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/186
         """
-        self.lib.RI_SDK_LinkLedToController.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_LinkLedToController
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pwm; object type: int (тип C)
             ctypes.c_int,
-            # name: rport; object type: int (тип C)
             ctypes.c_int,
-            # name: gport; object type: int (тип C)
             ctypes.c_int,
-            # name: bport; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_LinkLedToController")
 
     def setup_arg_types_for_link_pwm_to_controller(self) -> None:
         """
@@ -4081,16 +3853,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/183
         """
-        self.lib.RI_SDK_LinkPWMToController.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_LinkPWMToController
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: to; object type: int (тип C)
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_LinkPWMToController")
 
     def setup_arg_types_for_link_r_servodrive_to_controller(self) -> None:
         """
@@ -4101,16 +3872,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/185
         """
-        self.lib.RI_SDK_LinkRServodriveToController.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_LinkRServodriveToController
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pwm; object type: int (тип C)
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_LinkRServodriveToController")
 
     def setup_arg_types_for_link_servodrive_to_controller(self) -> None:
         """
@@ -4121,16 +3891,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/184
         """
-        self.lib.RI_SDK_LinkServodriveToController.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_LinkServodriveToController
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pwm; object type: int (тип C)
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_LinkServodriveToController")
 
     def setup_arg_types_for_link_voltage_sensor_to_controller(self) -> None:
         """
@@ -4141,16 +3910,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/187
         """
-        self.lib.RI_SDK_LinkVoltageSensorToController.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_LinkVoltageSensorToController
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: to; object type: int (тип C)
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_LinkVoltageSensorToController")
 
     def setup_arg_types_for_sensor_extend(self) -> None:
         """
@@ -4161,14 +3929,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/262
         """
-        self.lib.RI_SDK_Sensor_Extend.argtypes = [
-            # name: basic; object type: int (тип C)
+        method = self.lib.RI_SDK_Sensor_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_Sensor_Extend")
 
     def setup_arg_types_for_connector_extend(self) -> None:
         """
@@ -4179,14 +3947,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/193
         """
-        self.lib.RI_SDK_connector_Extend.argtypes = [
-            # name: basic; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_Extend")
 
     def setup_arg_types_for_connector_i2c_close(self) -> None:
         """
@@ -4197,14 +3965,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/199
         """
-        self.lib.RI_SDK_connector_i2c_Close.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_Close
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_Close")
 
     def setup_arg_types_for_connector_i2c_close_all(self) -> None:
         """
@@ -4215,12 +3983,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/200
         """
-        self.lib.RI_SDK_connector_i2c_CloseAll.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_CloseAll
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_CloseAll")
 
     def setup_arg_types_for_connector_i2c_extend(self) -> None:
         """
@@ -4231,14 +4000,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/195
         """
-        self.lib.RI_SDK_connector_i2c_Extend.argtypes = [
-            # name: connectorDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_Extend")
 
     def setup_arg_types_for_connector_i2c_extend_to_model(self) -> None:
         """
@@ -4249,16 +4018,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/196
         """
-        self.lib.RI_SDK_connector_i2c_ExtendToModel.argtypes = [
-            # name: baseDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_ExtendToModel")
 
     def setup_arg_types_for_connector_i2c_open(self) -> None:
         """
@@ -4269,14 +4037,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/198
         """
-        self.lib.RI_SDK_connector_i2c_Open.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_Open
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_Open")
 
     def setup_arg_types_for_connector_i2c_read_byte(self) -> None:
         """
@@ -4287,16 +4055,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/202
         """
-        self.lib.RI_SDK_connector_i2c_ReadByte.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_ReadByte
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: value; object type: *long long unsigned (тип C)
             ctypes.POINTER(ctypes.c_ulonglong),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_ReadByte")
 
     def setup_arg_types_for_connector_i2c_read_bytes(self) -> None:
         """
@@ -4307,20 +4074,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/204
         """
-        self.lib.RI_SDK_connector_i2c_ReadBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_ReadBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
             ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
             ctypes.c_int,
-            # name: readBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_ReadBytes")
 
     def setup_arg_types_for_connector_i2c_set_bus(self) -> None:
         """
@@ -4331,18 +4095,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/197
         """
-        self.lib.RI_SDK_connector_i2c_SetBus.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_SetBus
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: bus; object type: int (тип C)
             ctypes.c_int,
-            # name: nextBus; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: prevBus; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_SetBus")
 
     def setup_arg_types_for_connector_i2c_state(self) -> None:
         """
@@ -4353,14 +4115,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/201
         """
-        self.lib.RI_SDK_connector_i2c_State.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_State
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: state; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_State")
 
     def setup_arg_types_for_connector_i2c_write_byte(self) -> None:
         """
@@ -4371,16 +4133,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/203
         """
-        self.lib.RI_SDK_connector_i2c_WriteByte.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_WriteByte
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: value; object type: *long long unsigned (тип C)
-            ctypes.POINTER(ctypes.c_ulonglong),
-            # name: errorText; object type: char[1000] (тип C)
+            ctypes.c_ulonglong,
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_WriteByte")
 
     def setup_arg_types_for_connector_i2c_write_bytes(self) -> None:
         """
@@ -4391,20 +4152,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/205
         """
-        self.lib.RI_SDK_connector_i2c_WriteBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_connector_i2c_WriteBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: addr; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
+            ctypes.c_ulonglong,
             ctypes.c_int,
-            # name: wroteBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_connector_i2c_WriteBytes")
 
     def setup_arg_types_for_exec_rgb_led_extend(self) -> None:
         """
@@ -4415,14 +4173,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/252
         """
-        self.lib.RI_SDK_exec_RGB_LED_Extend.argtypes = [
-            # name: exec; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_Extend")
 
     def setup_arg_types_for_exec_rgb_led_extend_to_model(self) -> None:
         """
@@ -4433,16 +4191,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/253
         """
-        self.lib.RI_SDK_exec_RGB_LED_ExtendToModel.argtypes = [
-            # name: baseDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_ExtendToModel")
 
     def setup_arg_types_for_exec_rgb_led_flashing_with_frequency(self) -> None:
         """
@@ -4453,24 +4210,19 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/255
         """
-        self.lib.RI_SDK_exec_RGB_LED_FlashingWithFrequency.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_FlashingWithFrequency
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: r; object type: int (тип C)
             ctypes.c_int,
-            # name: g; object type: int (тип C)
             ctypes.c_int,
-            # name: b; object type: int (тип C)
             ctypes.c_int,
-            # name: frequency; object type: int (тип C)
             ctypes.c_int,
-            # name: qty; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_FlashingWithFrequency")
 
     def setup_arg_types_for_exec_rgb_led_flashing_with_pause(self) -> None:
         """
@@ -4481,26 +4233,20 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/256
         """
-        self.lib.RI_SDK_exec_RGB_LED_FlashingWithPause.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_FlashingWithPause
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: r; object type: int (тип C)
             ctypes.c_int,
-            # name: g; object type: int (тип C)
             ctypes.c_int,
-            # name: b; object type: int (тип C)
             ctypes.c_int,
-            # name: duration; object type: int (тип C)
             ctypes.c_int,
-            # name: pause; object type: int (тип C)
             ctypes.c_int,
-            # name: qty; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_FlashingWithPause")
 
     def setup_arg_types_for_exec_rgb_led_flicker(self) -> None:
         """
@@ -4511,24 +4257,19 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/257
         """
-        self.lib.RI_SDK_exec_RGB_LED_Flicker.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_Flicker
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: r; object type: int (тип C)
             ctypes.c_int,
-            # name: g; object type: int (тип C)
             ctypes.c_int,
-            # name: b; object type: int (тип C)
             ctypes.c_int,
-            # name: duration; object type: int (тип C)
             ctypes.c_int,
-            # name: qty; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_Flicker")
 
     def setup_arg_types_for_exec_rgb_led_get_color(self) -> None:
         """
@@ -4539,18 +4280,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/260
         """
-        self.lib.RI_SDK_exec_RGB_LED_GetColor.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_GetColor
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: r; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: g; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: b; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_GetColor")
 
     def setup_arg_types_for_exec_rgb_led_get_state(self) -> None:
         """
@@ -4561,14 +4300,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/259
         """
-        self.lib.RI_SDK_exec_RGB_LED_GetState.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_GetState
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: state; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_GetState")
 
     def setup_arg_types_for_exec_rgb_led_single_pulse(self) -> None:
         """
@@ -4579,22 +4318,18 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/254
         """
-        self.lib.RI_SDK_exec_RGB_LED_SinglePulse.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_SinglePulse
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: r; object type: int (тип C)
             ctypes.c_int,
-            # name: g; object type: int (тип C)
             ctypes.c_int,
-            # name: b; object type: int (тип C)
             ctypes.c_int,
-            # name: duration; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_SinglePulse")
 
     def setup_arg_types_for_exec_rgb_led_stop(self) -> None:
         """
@@ -4605,12 +4340,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/258
         """
-        self.lib.RI_SDK_exec_RGB_LED_Stop.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RGB_LED_Stop
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RGB_LED_Stop")
 
     def setup_arg_types_for_exec_r_servo_drive_custom_device_init(self) -> None:
         """
@@ -4621,20 +4357,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/244
         """
-        self.lib.RI_SDK_exec_RServoDrive_CustomDeviceInit.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_CustomDeviceInit
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: minPulseClockwise; object type: int (тип C)
             ctypes.c_int,
-            # name: maxPulseClockwise; object type: int (тип C)
             ctypes.c_int,
-            # name: minPulseCounterClockwise; object type: int (тип C)
             ctypes.c_int,
-            # name: maxPulseCounterClockwise; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_CustomDeviceInit")
 
     def setup_arg_types_for_exec_r_servo_drive_extend(self) -> None:
         """
@@ -4645,14 +4378,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/242
         """
-        self.lib.RI_SDK_exec_RServoDrive_Extend.argtypes = [
-            # name: exec; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_Extend")
 
     def setup_arg_types_for_exec_r_servo_drive_extend_to_model(self) -> None:
         """
@@ -4663,16 +4396,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/243
         """
-        self.lib.RI_SDK_exec_RServoDrive_ExtendToModel.argtypes = [
-            # name: baseDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_ExtendToModel")
 
     def setup_arg_types_for_exec_r_servo_drive_get_state(self) -> None:
         """
@@ -4683,14 +4415,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/245
         """
-        self.lib.RI_SDK_exec_RServoDrive_GetState.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_GetState
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: state; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_GetState")
 
     def setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse(self) -> None:
         """
@@ -4701,16 +4433,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/246
         """
-        self.lib.RI_SDK_exec_RServoDrive_RotateByPulse.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_RotateByPulse
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pulse; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_RotateByPulse")
 
     def setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse_over_time(self) -> None:
         """
@@ -4721,18 +4452,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/247
         """
-        self.lib.RI_SDK_exec_RServoDrive_RotateByPulseOverTime.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_RotateByPulseOverTime
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pulse; object type: int (тип C)
             ctypes.c_int,
-            # name: timeout; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_RotateByPulseOverTime")
 
     def setup_arg_types_for_exec_r_servo_drive_rotate_with_relative_speed(self) -> None:
         """
@@ -4743,18 +4472,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/248
         """
-        self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: direction; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed")
 
     def setup_arg_types_for_exec_r_servo_drive_rotate_with_relative_speed_over_time(
         self,
@@ -4767,20 +4494,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/249
         """
-        self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: direction; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: timeout; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime")
 
     def setup_arg_types_for_exec_r_servo_drive_stop(self) -> None:
         """
@@ -4791,12 +4515,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/250
         """
-        self.lib.RI_SDK_exec_RServoDrive_Stop.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_RServoDrive_Stop
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_RServoDrive_Stop")
 
     def setup_arg_types_for_exec_servo_drive_custom_device_init(self) -> None:
         """
@@ -4807,20 +4532,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/229
         """
-        self.lib.RI_SDK_exec_ServoDrive_CustomDeviceInit.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_CustomDeviceInit
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: maxImpulse; object type: int (тип C)
             ctypes.c_int,
-            # name: minImpulse; object type: int (тип C)
             ctypes.c_int,
-            # name: maxSpeed; object type: int (тип C)
             ctypes.c_int,
-            # name: rangeAngle; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_CustomDeviceInit")
 
     def setup_arg_types_for_exec_servo_drive_extend(self) -> None:
         """
@@ -4831,14 +4553,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/227
         """
-        self.lib.RI_SDK_exec_ServoDrive_Extend.argtypes = [
-            # name: exec; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_Extend")
 
     def setup_arg_types_for_exec_servo_drive_extend_to_model(self) -> None:
         """
@@ -4849,16 +4571,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/228
         """
-        self.lib.RI_SDK_exec_ServoDrive_ExtendToModel.argtypes = [
-            # name: baseDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_ExtendToModel")
 
     def setup_arg_types_for_exec_servo_drive_get_current_angle(self) -> None:
         """
@@ -4869,14 +4590,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/232
         """
-        self.lib.RI_SDK_exec_ServoDrive_GetCurrentAngle.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_GetCurrentAngle
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: angle; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_GetCurrentAngle")
 
     def setup_arg_types_for_exec_servo_drive_get_state(self) -> None:
         """
@@ -4887,14 +4608,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/233
         """
-        self.lib.RI_SDK_exec_ServoDrive_GetState.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_GetState
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: state; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_GetState")
 
     def setup_arg_types_for_exec_servo_drive_min_step_rotate(self) -> None:
         """
@@ -4905,18 +4626,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/234
         """
-        self.lib.RI_SDK_exec_ServoDrive_MinStepRotate.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_MinStepRotate
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: direction; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_MinStepRotate")
 
     def setup_arg_types_for_exec_servo_drive_rotate(self) -> None:
         """
@@ -4927,18 +4646,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/236
         """
-        self.lib.RI_SDK_exec_ServoDrive_Rotate.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_Rotate
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: direction; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_Rotate")
 
     def setup_arg_types_for_exec_servo_drive_rotate_with_relative_speed(self) -> None:
         """
@@ -4949,18 +4666,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/238
         """
-        self.lib.RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: direction; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed")
 
     def setup_arg_types_for_exec_servo_drive_set_position_to_mid_working_range(
         self,
@@ -4973,12 +4688,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/240
         """
-        self.lib.RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange")
 
     def setup_arg_types_for_exec_servo_drive_stop(self) -> None:
         """
@@ -4989,12 +4705,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/239
         """
-        self.lib.RI_SDK_exec_ServoDrive_Stop.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_Stop
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_Stop")
 
     def setup_arg_types_for_exec_servo_drive_turn(self) -> None:
         """
@@ -5005,18 +4722,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/235
         """
-        self.lib.RI_SDK_exec_ServoDrive_Turn.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_Turn
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: angle; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_Turn")
 
     def setup_arg_types_for_exec_servo_drive_turn_by_duty_cycle(self) -> None:
         """
@@ -5027,14 +4742,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/230
         """
-        self.lib.RI_SDK_exec_ServoDrive_TurnByDutyCycle.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_TurnByDutyCycle
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: steps; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_TurnByDutyCycle")
 
     def setup_arg_types_for_exec_servo_drive_turn_by_pulse(self) -> None:
         """
@@ -5045,14 +4760,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/231
         """
-        self.lib.RI_SDK_exec_ServoDrive_TurnByPulse.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_TurnByPulse
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: pulse; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_TurnByPulse")
 
     def setup_arg_types_for_exec_servo_drive_turn_with_relative_speed(self) -> None:
         """
@@ -5063,18 +4778,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/237
         """
-        self.lib.RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: angle; object type: int (тип C)
             ctypes.c_int,
-            # name: speed; object type: int (тип C)
             ctypes.c_int,
-            # name: async; object type: bool (тип C)
             ctypes.c_bool,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed")
 
     def setup_arg_types_for_executor_extend(self) -> None:
         """
@@ -5085,14 +4798,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/224
         """
-        self.lib.RI_SDK_executor_Extend.argtypes = [
-            # name: basic; object type: int (тип C)
+        method = self.lib.RI_SDK_executor_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_executor_Extend")
 
     def setup_arg_types_for_executor_state(self) -> None:
         """
@@ -5103,14 +4816,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/225
         """
-        self.lib.RI_SDK_executor_State.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_executor_State
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: state; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_executor_State")
 
     def setup_arg_types_for_sensor_voltage_sensor_current(self) -> None:
         """
@@ -5121,14 +4834,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/271
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_Current.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_Current
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: current; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_Current")
 
     def setup_arg_types_for_sensor_voltage_sensor_custom_device_init(self) -> None:
         """
@@ -5139,22 +4852,18 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/266
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_CustomDeviceInit.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_CustomDeviceInit
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: lsbBus; object type: float (тип C)
             ctypes.c_float,
-            # name: lsbShunt; object type: float (тип C)
             ctypes.c_float,
-            # name: shuntResist; object type: float (тип C)
             ctypes.c_float,
-            # name: regVoltageShunt; object type: uint8_t (тип C)
-            ctypes.c_uint8,
-            # name: regVoltageBus; object type: uint8_t (тип C)
-            ctypes.c_uint8,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
+            ctypes.c_uint8,
+            ctypes.c_uint8,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_CustomDeviceInit")
 
     def setup_arg_types_for_sensor_voltage_sensor_extend(self) -> None:
         """
@@ -5165,14 +4874,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/264
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_Extend.argtypes = [
-            # name: sensor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_Extend")
 
     def setup_arg_types_for_sensor_voltage_sensor_extend_to_model(self) -> None:
         """
@@ -5183,16 +4892,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/265
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_ExtendToModel.argtypes = [
-            # name: base; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_ExtendToModel")
 
     def setup_arg_types_for_sensor_voltage_sensor_power(self) -> None:
         """
@@ -5203,14 +4911,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/270
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_Power.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_Power
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: power; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_Power")
 
     def setup_arg_types_for_sensor_voltage_sensor_read_reg_bytes(self) -> None:
         """
@@ -5221,20 +4929,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/272
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
             ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
             ctypes.c_int,
-            # name: readBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_ReadRegBytes")
 
     def setup_arg_types_for_sensor_voltage_sensor_sense(self) -> None:
         """
@@ -5245,20 +4950,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/269
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_Sense.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_Sense
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: voltage; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: voltageShunt; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: current; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: power; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_Sense")
 
     def setup_arg_types_for_sensor_voltage_sensor_voltage(self) -> None:
         """
@@ -5269,14 +4971,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/267
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_Voltage.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_Voltage
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: voltage; object type: float (тип C)
-            ctypes.c_float,
-            # name: errorText; object type: char[1000] (тип C)
+            ctypes.POINTER(ctypes.c_float),
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_Voltage")
 
     def setup_arg_types_for_sensor_voltage_sensor_voltage_shunt(self) -> None:
         """
@@ -5287,14 +4989,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/268
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_VoltageShunt.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_VoltageShunt
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: voltageShunt; object type: *float (тип C)
             ctypes.POINTER(ctypes.c_float),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_VoltageShunt")
 
     def setup_arg_types_for_sensor_voltage_sensor_write_reg_bytes(self) -> None:
         """
@@ -5305,20 +5007,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/273
         """
-        self.lib.RI_SDK_sensor_VoltageSensor_WriteRegBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sensor_VoltageSensor_WriteRegBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
+            ctypes.c_ulonglong,
             ctypes.c_int,
-            # name: wroteBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sensor_VoltageSensor_WriteRegBytes")
 
     def setup_arg_types_for_sigmod_pwm_close(self) -> None:
         """
@@ -5329,12 +5028,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/222
         """
-        self.lib.RI_SDK_sigmod_PWM_Close.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_Close
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_Close")
 
     def setup_arg_types_for_sigmod_pwm_extend(self) -> None:
         """
@@ -5345,14 +5045,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/207
         """
-        self.lib.RI_SDK_sigmod_PWM_Extend.argtypes = [
-            # name: connector; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_Extend
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_Extend")
 
     def setup_arg_types_for_sigmod_pwm_extend_to_model(self) -> None:
         """
@@ -5363,16 +5063,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/208
         """
-        self.lib.RI_SDK_sigmod_PWM_ExtendToModel.argtypes = [
-            # name: baseDescriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_ExtendToModel
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: modelName; object type: char[] (тип C)
             ctypes.c_char_p,
-            # name: descriptor; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_ExtendToModel")
 
     def setup_arg_types_for_sigmod_pwm_get_freq(self) -> None:
         """
@@ -5383,14 +5082,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/210
         """
-        self.lib.RI_SDK_sigmod_PWM_GetFreq.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_GetFreq
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: freq; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_GetFreq")
 
     def setup_arg_types_for_sigmod_pwm_get_port_duty_cycle(self) -> None:
         """
@@ -5401,18 +5100,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/220
         """
-        self.lib.RI_SDK_sigmod_PWM_GetPortDutyCycle.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_GetPortDutyCycle
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: on; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: off; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_GetPortDutyCycle")
 
     def setup_arg_types_for_sigmod_pwm_get_port_freq(self) -> None:
         """
@@ -5423,16 +5120,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/216
         """
-        self.lib.RI_SDK_sigmod_PWM_GetPortFreq.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_GetPortFreq
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: freq; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_GetPortFreq")
 
     def setup_arg_types_for_sigmod_pwm_get_resolution(self) -> None:
         """
@@ -5443,14 +5139,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/209
         """
-        self.lib.RI_SDK_sigmod_PWM_GetResolution.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_GetResolution
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: resolution; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_GetResolution")
 
     def setup_arg_types_for_sigmod_pwm_read_byte(self) -> None:
         """
@@ -5461,16 +5157,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/215
         """
-        self.lib.RI_SDK_sigmod_PWM_ReadByte.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_ReadByte
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: value; object type: *long long unsigned (тип C)
             ctypes.POINTER(ctypes.c_ulonglong),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_ReadByte")
 
     def setup_arg_types_for_sigmod_pwm_read_reg_bytes(self) -> None:
         """
@@ -5481,20 +5176,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/213
         """
-        self.lib.RI_SDK_sigmod_PWM_ReadRegBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_ReadRegBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
             ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
             ctypes.c_int,
-            # name: readBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_ReadRegBytes")
 
     def setup_arg_types_for_sigmod_pwm_reset_all(self) -> None:
         """
@@ -5505,12 +5197,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/219
         """
-        self.lib.RI_SDK_sigmod_PWM_ResetAll.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_ResetAll
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_ResetAll")
 
     def setup_arg_types_for_sigmod_pwm_reset_port(self) -> None:
         """
@@ -5521,14 +5214,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/218
         """
-        self.lib.RI_SDK_sigmod_PWM_ResetPort.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_ResetPort
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_ResetPort")
 
     def setup_arg_types_for_sigmod_pwm_set_freq(self) -> None:
         """
@@ -5539,14 +5232,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/211
         """
-        self.lib.RI_SDK_sigmod_PWM_SetFreq.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_SetFreq
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: freq; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_SetFreq")
 
     def setup_arg_types_for_sigmod_pwm_set_port_duty_cycle(self) -> None:
         """
@@ -5557,18 +5250,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/221
         """
-        self.lib.RI_SDK_sigmod_PWM_SetPortDutyCycle.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_SetPortDutyCycle
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: on; object type: int (тип C)
             ctypes.c_int,
-            # name: off; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_SetPortDutyCycle")
 
     def setup_arg_types_for_sigmod_pwm_set_port_freq(self) -> None:
         """
@@ -5579,16 +5270,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/217
         """
-        self.lib.RI_SDK_sigmod_PWM_SetPortFreq.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_SetPortFreq
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: port; object type: int (тип C)
             ctypes.c_int,
-            # name: freq; object type: int (тип C)
             ctypes.c_int,
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_SetPortFreq")
 
     def setup_arg_types_for_sigmod_pwm_write_byte(self) -> None:
         """
@@ -5599,16 +5289,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/214
         """
-        self.lib.RI_SDK_sigmod_PWM_WriteByte.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_WriteByte
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: value; object type: *long long unsigned (тип C)
-            ctypes.POINTER(ctypes.c_ulonglong),
-            # name: errorText; object type: char[1000] (тип C)
+            ctypes.c_ulonglong,
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_WriteByte")
 
     def setup_arg_types_for_sigmod_pwm_write_reg_bytes(self) -> None:
         """
@@ -5619,17 +5308,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         https://robointellect.ru/docs/212
         """
-        self.lib.RI_SDK_sigmod_PWM_WriteRegBytes.argtypes = [
-            # name: descriptor; object type: int (тип C)
+        method = self.lib.RI_SDK_sigmod_PWM_WriteRegBytes
+        method.restype = ctypes.c_int
+        method.argtypes = [
             ctypes.c_int,
-            # name: reg; object type: uint8_t (тип C)
             ctypes.c_uint8,
-            # name: buf; object type: *long long unsigned[len] (тип C)
-            ctypes.POINTER(ctypes.c_ulonglong),
-            # name: len; object type: int (тип C)
+            ctypes.c_ulonglong,
             ctypes.c_int,
-            # name: wroteBytesLen; object type: *int (тип C)
             ctypes.POINTER(ctypes.c_int),
-            # name: errorText; object type: char[1000] (тип C)
             ctypes.c_char_p,
         ]
+        self._configured.add("RI_SDK_sigmod_PWM_WriteRegBytes")

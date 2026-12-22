@@ -18,6 +18,13 @@ class MethodSDK(BaseModel):
     description_blocks: list[DescriptionBlock]
     params: list[MethodParamSDK]
 
+    # Reviewed ABI and compatibility exceptions, independent of scraped tables.
+    abi: list[str] = Field(default_factory=list, exclude=True)
+    error_index: int = Field(default=-1, exclude=True)
+    legacy_output: str = Field(default="", exclude=True)
+    buffer_size: int = Field(default=0, exclude=True)
+    bulk_read: str = Field(default="", exclude=True)
+
     # service info, not method info
     options: MethodOptions = Field(
         default_factory=MethodOptions,
@@ -50,29 +57,20 @@ class MethodSDK(BaseModel):
         raise ValueError(msg)
 
     def is_receive_type(self, param: MethodParamSDK) -> bool:
+        if param.py_name == self.legacy_output:
+            return True
         if param.name not in self.options.params:
             return param.is_pointer
         opt: ParamOptions = self.options.params[param.name]
         return opt.direction == "output"
 
-    def param_u_long_long_length_param(
-        self,
-        param: MethodParamSDK,
-    ) -> MethodParamSDK:
-        """
-        If needed, can be overridden in options.yaml
-        (not needed right now)
+    @cached_property
+    def write_buffer(self) -> MethodParamSDK | None:
+        return next((p for p in self.func_call_params if p.python_type == "bytes"), None)
 
-        :param param:
-        :return:
-        """
-        for p in self.func_sdk_receivers:
-            # hardcoded for now, because there's no other name
-            if p.name == "readBytesLen":
-                return p
-
-        msg = f"No len param for param {param.name} {param} on method {self}"
-        raise ValueError(msg)
+    @cached_property
+    def reads_buffer(self) -> bool:
+        return "readBytesLen" in self.params_by_names
 
     @cached_property
     def func_call_params(self) -> list[MethodParamSDK]:
@@ -83,7 +81,10 @@ class MethodSDK(BaseModel):
             if (
                 not param.is_service_param
                 # check if is not receive type
-                and not self.is_receive_type(param)
+                and (
+                    not self.is_receive_type(param)
+                    or param.py_name == self.legacy_output
+                )
                 # wrapper call, skip auto param
                 and not self.is_auto_len_param(param)
             )

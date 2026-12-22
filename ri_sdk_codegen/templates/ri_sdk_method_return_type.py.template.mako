@@ -2,6 +2,7 @@ import dataclasses
 <%!
 from ri_sdk_codegen.rendering.render_helpers import (
     receiver_var_comment,
+    legacy_default,
 )
 %>
 
@@ -11,5 +12,5 @@ class ${method.py_return_type_cls_name}:
     error_code: int
     % for param in method.func_sdk_receivers:
 ${receiver_var_comment(param, indent_size=1)}
-    ${param.py_name}: ${param.python_type}
+    ${param.py_name}: ${param.python_type}${legacy_default(method, param)}
     % endfor

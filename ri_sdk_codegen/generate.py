@@ -59,6 +59,18 @@ def validate_method(method: MethodSDK, spec: dict[str, str]) -> None:
         ):
             msg = f"Stale override for {method.name}.{name}"
             raise ValueError(msg)
+    method.abi = spec["abi"].split(", ")
+    method.error_index = int(spec.get("error_index", len(method.func_sdk_call_args)))
+    method.legacy_output = spec.get("legacy_output", "")
+    method.buffer_size = int(spec.get("buffer_size", 0))
+    method.bulk_read = spec.get("bulk_read", "")
+    if (
+        len(method.abi) != len(method.func_sdk_call_args) + 1
+        or not 0 <= method.error_index < len(method.abi)
+        or method.abi[method.error_index] != "char*"
+    ):
+        msg = f"Invalid native signature for {method.name}"
+        raise ValueError(msg)
     inputs = [p.py_name for p in method.func_call_params]
     outputs = ["error_code", *(p.py_name for p in method.func_sdk_receivers)]
     if (

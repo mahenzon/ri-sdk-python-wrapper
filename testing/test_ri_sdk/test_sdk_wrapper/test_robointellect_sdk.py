@@ -1,3 +1,4 @@
+import ctypes
 import inspect
 
 import pytest
@@ -6,6 +7,7 @@ from ri_sdk import RoboIntellectSDK
 from testing.conftest import (
     ALL_METHOD_CALL_NAMES,
     ALL_SETUP_METHODS_NAMES,
+    API,
     RI_SDK_METHOD_NAMES,
 )
 
@@ -23,7 +25,20 @@ def sdk(sdk_lib):
 @pytest.fixture()
 def sdk_method(request, sdk):
     name = request.param
+    bulk = API[name].get("bulk_read")
+    if bulk:
+        name = next(key for key, spec in API.items() if spec["method"] == bulk)
     method = getattr(sdk.lib, name)
+    if "read_bytes_len" in API[name]["outputs"]:
+        data = ctypes.create_string_buffer(b"a")
+
+        def read(_descriptor, _reg, buf, length, count, _error) -> int:
+            assert length == 1
+            buf.value = ctypes.addressof(data)
+            count.value = 1
+            return 0
+
+        method.side_effect = read
     method.__name__ = name
     # successful result status code
     method.return_value = 0
@@ -92,10 +107,31 @@ class TestCallMethodsRoboIntellectSDK:
         # create values from args types, only for those who don't have defaults
         # noinspection PyUnresolvedReferences
         args_values = {
-            name: param.annotation()
+            name: {"length": 1, "buf": b"a", "value": b"a"}.get(name, param.annotation())
             for name, param in inspect.signature(method).parameters.items()
             if param.default is inspect._empty
         }
         result = method(**args_values)
         assert isinstance(result, return_type)
         sdk_method.assert_called_once()
+        assert sdk_method.restype is ctypes.c_int
+        assert len(sdk_method.argtypes) == len(sdk_method.call_args[0])
+
+
+def test_all_native_signatures(sdk):
+    sdk.setup_all_methods_args_types()
+    types = {
+        ctypes.c_int: "int",
+        ctypes.c_float: "float",
+        ctypes.c_uint8: "uint8_t",
+        ctypes.c_char_p: "char*",
+        ctypes.c_bool: "_Bool",
+        ctypes.c_ulonglong: "uint64_t",
+        ctypes.POINTER(ctypes.c_int): "int*",
+        ctypes.POINTER(ctypes.c_float): "float*",
+        ctypes.POINTER(ctypes.c_ulonglong): "uint64_t*",
+    }
+    for name, spec in API.items():
+        native = getattr(sdk.lib, name)
+        assert native.restype is ctypes.c_int
+        assert [types[t] for t in native.argtypes] == spec["abi"].split(", "), name

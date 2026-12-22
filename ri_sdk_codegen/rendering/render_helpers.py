@@ -37,11 +37,24 @@ def comment_ctype_param(p: "MethodParamSDK") -> str:
     return f"# name: {p.name}; object type: {p.shared_object_type}"
 
 
-def lib_ctype_param(p: "MethodParamSDK") -> str:
-    line = f"ctypes.{p.py_ctype}"
-    if p.is_pointer:
-        line = f"ctypes.{p.pointer_py_ctype}({line})"
-    return line
+def lib_ctype_param(abi: str) -> str:
+    types = {
+        "int": "ctypes.c_int",
+        "float": "ctypes.c_float",
+        "uint8_t": "ctypes.c_uint8",
+        "uint64_t": "ctypes.c_ulonglong",
+        "_Bool": "ctypes.c_bool",
+        "char*": "ctypes.c_char_p",
+    }
+    if abi.endswith("*") and abi != "char*":
+        return f"ctypes.POINTER({types[abi[:-1]]})"
+    return types[abi]
+
+
+def legacy_default(m: "MethodSDK", p: "MethodParamSDK") -> str:
+    if p.py_name == m.legacy_output:
+        return {"str": ' = ""', "float": " = 0.0"}[p.python_type]
+    return ""
 
 
 def function_param(p: "MethodParamSDK") -> str:
@@ -99,43 +112,34 @@ def receiver_var_comment(
 
 
 def prepare_param_for_sdk_call(m: "MethodSDK", p: "MethodParamSDK") -> str:
+    if p.py_name == m.legacy_output:
+        return f"out_{p.py_name}"
     if m.is_auto_len_param(p):
         param_to_take_len = m.param_to_take_len_from(p)
         return f"len({param_to_take_len.py_name})"
     if p.py_ctype in ("c_uint8", "c_bool"):
         return f"ctypes.{p.py_ctype}({p.py_name})"
-    if p.python_type in ("bool", "int", "float"):
-        return p.py_name
     if p.python_type == "str":
         return f"{p.py_name}.encode()"
-    if p.python_type == "bytes":
-        if m.is_receive_type(p):
-            return p.py_name
-        else:
-            return f"utils.convert_python_bytes_to_c_ulonglong({p.py_name})"
-    msg = f"Unexpected python type {p.python_type!r} for method {m.name} param {p}"
-    raise AssertionError(msg)
+    if p.python_type == "bytes" and not m.is_receive_type(p):
+        return "ctypes.addressof(write_buffer)"
+    return p.py_name
 
 
 def prepare_param_for_sdk_call_result(
     m: "MethodSDK",
     p: "MethodParamSDK",
 ) -> str:
+    if p.py_name == m.legacy_output:
+        value = f"out_{p.py_name}.value"
+        return value + '.decode(errors="replace")' if p.python_type == "str" else value
+    if p.name == "wroteBytesLen":
+        return f"utils.checked_count({p.py_name}.value, len(buf))"
+    if p.python_type == "bytes":
+        return "data"
     if p.python_type == "bool":
         return f"bool({p.py_name})"
-    if p.python_type in ("int", "float"):
-        return f"{p.py_name}.value"
-    if p.python_type == "bytes":
-        if "[len]" in p.shared_object_type:
-            # convert using len (as in docs)
-            len_param: "MethodParamSDK" = m.param_u_long_long_length_param(p)
-            return f"""utils.convert_c_ulonglong_of_len_to_python_bytes(
-                {p.py_name},
-                {len_param.py_name},
-            )"""
-        else:
-            return f"utils.convert_c_ulonglong_to_python_bytes({p.py_name})"
-    return p.py_name
+    return f"{p.py_name}.value"
 
 
 def method_description(

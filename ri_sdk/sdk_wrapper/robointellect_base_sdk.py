@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ctypes
+from threading import Lock
 from typing import TYPE_CHECKING, Union
 
 from ri_sdk import loggers
@@ -39,6 +40,7 @@ log = loggers.wrapper
 
 class RoboIntellectBaseSDK:
     error_string_buffer_size = 1000
+    _read_lock = Lock()  # Copy borrowed read buffers before another read.
 
     def __init__(
         self,
@@ -77,7 +79,8 @@ class RoboIntellectBaseSDK:
     def call_sdk_method(
         self,
         method: MethodProtocol,
-        *args: ArgsType,
+        *args: ArgsType | ctypes.Array[ctypes.c_char],
+        error_index: int | None = None,
     ) -> int:
         """
         Вызывает метод, передавая ему все прокинутые аргументы.
@@ -93,7 +96,8 @@ class RoboIntellectBaseSDK:
         # если происходит ошибка, метод записывает текст в этот параметр
         error_text_c = ctypes.create_string_buffer(self.error_string_buffer_size)
         # Код ошибки. Получаем по результату вызова метода
-        error_code = method(*args, error_text_c)
+        index = len(args) if error_index is None else error_index
+        error_code = method(*args[:index], error_text_c, *args[index:])
         self.process_result(
             error_code=error_code,
             error_text_c=error_text_c,

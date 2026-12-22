@@ -6,6 +6,7 @@ Do not edit manually.
 <%!
 from ri_sdk_codegen.rendering.render_helpers import (
     lib_ctype_param,
+    legacy_default,
     function_param,
     param_text_doc,
     receiver_var_comment,
@@ -38,6 +39,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :param setup_methods_args: whether to configure methods args on init
         """
         super().__init__(lib)
+        self._configured = set()  # type: set[str]
         if setup_methods_args:
             self.setup_all_methods_args_types()
 
@@ -60,7 +62,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     def ${sdk_method.py_method_name}(
         self,
     % for param in sdk_method.func_call_params:
-        ${function_param(param)},
+        ${function_param(param)}${legacy_default(sdk_method, param)},
     % endfor
     ) -> ${sdk_method.py_method_return_type}:
         ${'"""'}
@@ -69,39 +71,62 @@ ${method_description(sdk_method)}
         ${sdk_method.url}
 
     % for param in sdk_method.func_call_params:
+        % if param.py_name == sdk_method.legacy_output:
+        :param ${param.py_name}: Для совместимости. Значение возвращается в результате.
+        % else:
 ${param_text_doc(param)}
+        % endif
     % endfor
         :returns: Результат типа ${sdk_method.py_return_type_cls_name}
-        :raises ValueError: если полученный код ошибки не ноль
+        :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         ${'"""'}
-        # Инициализация получателей
+        % if sdk_method.legacy_output:
+        del ${sdk_method.legacy_output}  # Legacy placeholder, never pass it as writable memory.
+        % endif
+        % if sdk_method.bulk_read:
+        # SDK 1.0.0.405 ReadByte returns an address on the native stack.
+        result = self.${sdk_method.bulk_read}(descriptor, ${sdk_method.func_call_params[1].py_name}, 1)
+        return ${sdk_method.py_method_return_type}(result.error_code, utils.single_byte(result.buf))
+        % else:
+        if "${sdk_method.name}" not in self._configured:
+            self.${SETUP_ARGS_METHOD_NAME_PREFIX}${sdk_method.py_method_name}()
+        % if sdk_method.write_buffer:
+        write_buffer = utils.prepare_write(${sdk_method.write_buffer.py_name}, single=${not bool(sdk_method.len_params_to_be_replaced)})
+        % endif
         % for param in sdk_method.func_sdk_receivers:
-% if loop.first:
-## empty line for spacing
-
-% endif
 ${receiver_var_comment(param)}
+        % if param.python_type == "str":
+        out_${param.py_name} = ctypes.create_string_buffer(${sdk_method.buffer_size})
+        % elif param.py_name == sdk_method.legacy_output:
+        out_${param.py_name} = ctypes.${param.py_ctype}()
+        % else:
         ${param.py_name} = ctypes.${param.py_ctype}()
+        % endif
         % endfor
-
-        # Код ошибки. Вернётся 0, или будет выброшено исключение
-        error_code = self.call_sdk_method(
-            # SDK метод. будет вызван внутри (плюс обработка ошибки)
-            self.lib.${sdk_method.name},
+        % if sdk_method.reads_buffer:
+        utils.check_length(length)
+        with self._read_lock:
+        % endif
+<% indent = "    " if sdk_method.reads_buffer else "" %>        ${indent}error_code = self.call_sdk_method(
+            ${indent}self.lib.${sdk_method.name},
         % for param in sdk_method.func_sdk_call_args:
-            % if sdk_method.is_auto_len_param(param):
-    ${param_text_doc(param, add_param_prefix=False)}
-            % endif
-            ${comment_ctype_param(param)}
-            ${prepare_param_for_sdk_call(sdk_method, param)},
+            ${indent}${comment_ctype_param(param)}
+            ${indent}${prepare_param_for_sdk_call(sdk_method, param)},
         % endfor
-        )
+        % if sdk_method.error_index != len(sdk_method.func_sdk_call_args):
+            error_index=${sdk_method.error_index},
+        % endif
+        ${indent})
+        % if sdk_method.reads_buffer:
+            data = utils.copy_read(buf.value, read_bytes_len.value, length)
+        % endif
         return ${sdk_method.py_method_return_type}(
             error_code,
             % for param in sdk_method.func_sdk_receivers:
             ${prepare_param_for_sdk_call_result(sdk_method, param)},
             % endfor
         )
+        % endif
 % endfor
 % for sdk_method in sdk_methods:
 
@@ -114,12 +139,12 @@ ${receiver_var_comment(param)}
 
         ${sdk_method.url}
         ${'"""'}
-        self.lib.${sdk_method.name}.argtypes = [
-        % for param in sdk_method.params:
-        % if param.name != 'errorCode':
-            ${comment_ctype_param(param)}
-            ${lib_ctype_param(param)},
-        % endif
+        method = self.lib.${sdk_method.name}
+        method.restype = ctypes.c_int
+        method.argtypes = [
+        % for abi in sdk_method.abi:
+            ${lib_ctype_param(abi)},
         % endfor
         ]
+        self._configured.add("${sdk_method.name}")
 % endfor
