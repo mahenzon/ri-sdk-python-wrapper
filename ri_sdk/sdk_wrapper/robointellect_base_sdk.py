@@ -8,17 +8,14 @@ from ri_sdk import loggers
 from ri_sdk.exceptions import MethodCallError
 
 if TYPE_CHECKING:
-    from typing import Protocol, TypeVar
+    from typing import Protocol
 
-    ErrorBufferType = TypeVar("ErrorBufferType", bound=ctypes.Array[ctypes.c_char])
+    ErrorBufferType = ctypes.Array[ctypes.c_char]
 
     class MethodProtocol(Protocol):
-        # method definitely has __name__ attribute
         __name__: str
 
-        # method's call protocol looks like this:
-        def __call__(self, *args: ArgsType | ErrorBufferType) -> int:
-            pass
+        def __call__(self, *args: ArgsType | ErrorBufferType) -> int: ...
 
 
 ArgsType = Union[
@@ -42,13 +39,7 @@ class RoboIntellectBaseSDK:
     error_string_buffer_size = 1000
     _read_lock = Lock()  # Copy borrowed read buffers before another read.
 
-    def __init__(
-        self,
-        lib: ctypes.CDLL,
-    ) -> None:
-        """
-        :param lib: RI SDK library .dll or .so
-        """
+    def __init__(self, lib: ctypes.CDLL) -> None:
         self.lib = lib
         log.debug("Initialized RI SDK")
 
@@ -59,13 +50,7 @@ class RoboIntellectBaseSDK:
         error_text_c: ErrorBufferType,
         method_name: str,
     ) -> None:
-        """
-        :param error_code:
-        :param error_text_c:
-        :param method_name:
-        :return: None if error code is 0. otherwise raises
-        :raises: MethodCallError
-        """
+        """Preserve the complete native error buffer on failure."""
         if not error_code:
             return
 
@@ -79,23 +64,11 @@ class RoboIntellectBaseSDK:
     def call_sdk_method(
         self,
         method: MethodProtocol,
-        *args: ArgsType | ctypes.Array[ctypes.c_char],
+        *args: ArgsType | ErrorBufferType,
         error_index: int | None = None,
     ) -> int:
-        """
-        Вызывает метод, передавая ему все прокинутые аргументы.
-        Если статус 0, возвращает этот статус.
-        Если статус не 0, выкидывает исключение MethodCallError
-
-        :param method: метод RI SDK
-        :param args: all method args to be passed
-        :return: error code
-        :raises: MethodCallError
-        """
-        # error_text_c - Текст ошибки. Передается как параметр
-        # если происходит ошибка, метод записывает текст в этот параметр
+        """Insert the writable error buffer in the slot specified by the native ABI."""
         error_text_c = ctypes.create_string_buffer(self.error_string_buffer_size)
-        # Код ошибки. Получаем по результату вызова метода
         index = len(args) if error_index is None else error_index
         error_code = method(*args[:index], error_text_c, *args[index:])
         self.process_result(

@@ -18,20 +18,8 @@ class MethodCallError(BaseRiSDKException):
 
     @classmethod
     def stripped_bytes(cls, error: bytes) -> bytes:
-        """
-        Читаем байты до первого нулевого.
-        Изначально строка задаётся длиной 1000 символов.
-        Текст ошибки займёт 100-200-300 символов. Остальное -- нули.
-
-        Читаем до первого нуля, остальное нас не интересует.
-
-        :param error:
-        :return: Bytes until zero
-        """
-        for idx, byte in enumerate(error):
-            if byte == 0:
-                return error[:idx]
-        return error
+        """Return the message before the first NUL in the SDK error buffer."""
+        return error.partition(b"\0")[0]
 
     @property
     def message_as_text(self) -> str:

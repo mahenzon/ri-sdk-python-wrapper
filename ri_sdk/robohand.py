@@ -101,17 +101,18 @@ class Servo(_LiveHandle):
     def _move(self, angle: int, speed: int, *, relative: bool) -> None:
         with self._hand._command():
             _check("speed", speed, 1, 100)
+            current = self._angle or 0  # An unknown position will be homed first.
             if relative:
                 _check("angle", angle, -219, 219)
                 if angle == 0:
                     return
-                angle += self._angle or 0
+                angle += current
             _check(
                 "angle", angle, self._calibration.min_angle, self._calibration.max_angle
             )
             if self._angle is None:
                 self._home()
-            delta = angle - (self._angle or 0)
+            delta = angle - current
             if delta:
                 # After an interrupted motion we must establish neutral again.
                 self._angle = None
