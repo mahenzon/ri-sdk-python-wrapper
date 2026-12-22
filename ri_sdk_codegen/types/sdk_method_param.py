@@ -5,7 +5,7 @@ from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, field_validator
 
-from ri_sdk_codegen.rendering.render_helpers import create_param_python_name
+from ri_sdk_codegen.utils import create_param_python_name
 
 PythonType = Literal["bool", "int", "float", "str", "bytes"]
 CType = Literal["c_bool", "c_uint8", "c_int", "c_float", "c_char_p", "c_ulonglong"]

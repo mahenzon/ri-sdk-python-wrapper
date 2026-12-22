@@ -97,7 +97,7 @@ ${param_text_doc(param)}
         if "${sdk_method.name}" not in self._configured:
             self.${SETUP_ARGS_METHOD_NAME_PREFIX}${sdk_method.py_method_name}()
         % if sdk_method.write_buffer:
-        write_buffer = utils.prepare_write(${sdk_method.write_buffer.py_name}, single=${not bool(sdk_method.len_params_to_be_replaced)})
+        write_buffer = utils.prepare_write(${sdk_method.write_buffer.py_name}, single=${not bool(sdk_method.length_sources)})
         % endif
         % for param in sdk_method.func_sdk_receivers:
 ${receiver_var_comment(param)}

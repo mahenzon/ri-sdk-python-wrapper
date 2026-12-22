@@ -11,13 +11,9 @@ def camel_case_to_snake_case(input_str: str) -> str:
     for c_idx, char in enumerate(input_str):
         if c_idx and char.isupper():
             nxt_idx = c_idx + 1
-            # idea of the flag is to separate abbreviations
-            # as new words, show them in lower case
-            flag = nxt_idx >= len(input_str) or input_str[nxt_idx].isupper()
-            prev_char = input_str[c_idx - 1]
-            if prev_char.isupper() and flag:
-                pass
-            else:
+            # Split at the end of an acronym, as in SDKDemo -> sdk_demo.
+            continues_acronym = nxt_idx == len(input_str) or input_str[nxt_idx].isupper()
+            if not input_str[c_idx - 1].isupper() or not continues_acronym:
                 chars.append("_")
         chars.append(char.lower())
     return "".join(chars)
@@ -53,3 +49,13 @@ def method_name_to_upper_camel_case(input_str: str) -> str:
         prefix_size = len("ri_sdk_")
         input_str = input_str[prefix_size:]
     return "".join(w[0].upper() + w[1:] for w in input_str.split("_"))
+
+
+def create_param_python_name(name: str) -> str:
+    if name == "exec":
+        return "executor"
+    if name == "async":
+        return "run_async"
+    if name == "len":
+        return "length"
+    return camel_case_to_snake_case(name)

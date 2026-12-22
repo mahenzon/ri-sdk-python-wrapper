@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 from ri_sdk_codegen.config import TYPES_MODULE_NAME
 from ri_sdk_codegen.rendering.text_blocks import DescriptionBlock
-from ri_sdk_codegen.types.options_override import MethodOptions, ParamOptions
+from ri_sdk_codegen.types.options_override import MethodOptions
 from ri_sdk_codegen.types.sdk_method_param import MethodParamSDK
 from ri_sdk_codegen.utils import (
     method_name_to_upper_camel_case,
@@ -25,44 +25,26 @@ class MethodSDK(BaseModel):
     buffer_size: int = Field(default=0, exclude=True)
     bulk_read: str = Field(default="", exclude=True)
 
-    # service info, not method info
-    options: MethodOptions = Field(
-        default_factory=MethodOptions,
-        exclude=True,
-    )
+    options: MethodOptions = Field(default_factory=MethodOptions, exclude=True)
 
     @cached_property
     def params_by_names(self) -> dict[str, MethodParamSDK]:
         return {param.name: param for param in self.params}
 
     @cached_property
-    def len_params_to_be_replaced(self) -> dict[str, MethodParamSDK]:
+    def length_sources(self) -> dict[str, MethodParamSDK]:
+        """Map each implicit length argument to the buffer it measures."""
         return {
-            # example "len": buff_param
-            param_options.auto_len: self.params_by_names[param_name]
-            for param_name, param_options in self.options.params.items()
-            if param_options.auto_len
+            option.auto_len: self.params_by_names[name]
+            for name, option in self.options.params.items()
+            if option.auto_len
         }
-
-    def is_auto_len_param(self, param: MethodParamSDK) -> bool:
-        return param.name in self.len_params_to_be_replaced
-
-    def param_to_take_len_from(self, len_param: MethodParamSDK) -> MethodParamSDK:
-        if len_param.name in self.len_params_to_be_replaced:
-            return self.len_params_to_be_replaced[len_param.name]
-        msg = (
-            f"Cannot find len of what param is {len_param!r}"
-            f" on method {self.name!r}, {self!r}"
-        )
-        raise ValueError(msg)
 
     def is_receive_type(self, param: MethodParamSDK) -> bool:
         if param.py_name == self.legacy_output:
             return True
-        if param.name not in self.options.params:
-            return param.is_pointer
-        opt: ParamOptions = self.options.params[param.name]
-        return opt.direction == "output"
+        override = self.options.params.get(param.name)
+        return override.direction == "output" if override else param.is_pointer
 
     @cached_property
     def write_buffer(self) -> MethodParamSDK | None:
@@ -73,44 +55,22 @@ class MethodSDK(BaseModel):
         return "readBytesLen" in self.params_by_names
 
     @cached_property
+    def func_sdk_call_args(self) -> list[MethodParamSDK]:
+        return [p for p in self.params if not p.is_service_param]
+
+    @cached_property
     def func_call_params(self) -> list[MethodParamSDK]:
+        """Legacy output placeholders remain optional Python arguments."""
         return [
-            param
-            for param in self.params
-            # skip service param
-            if (
-                not param.is_service_param
-                # check if is not receive type
-                and (
-                    not self.is_receive_type(param)
-                    or param.py_name == self.legacy_output
-                )
-                # wrapper call, skip auto param
-                and not self.is_auto_len_param(param)
-            )
+            p
+            for p in self.func_sdk_call_args
+            if p.name not in self.length_sources
+            and (p.py_name == self.legacy_output or not self.is_receive_type(p))
         ]
 
     @cached_property
     def func_sdk_receivers(self) -> list[MethodParamSDK]:
-        return [
-            param
-            for param in self.params
-            # skip service param
-            if (
-                not param.is_service_param
-                # check if is of receive type
-                and self.is_receive_type(param)
-            )
-        ]
-
-    @cached_property
-    def func_sdk_call_args(self) -> list[MethodParamSDK]:
-        return [
-            param
-            for param in self.params
-            # skip service param
-            if not param.is_service_param
-        ]
+        return [p for p in self.func_sdk_call_args if self.is_receive_type(p)]
 
     @cached_property
     def py_method_name(self) -> str:
@@ -131,8 +91,3 @@ class MethodSDK(BaseModel):
     @cached_property
     def py_method_return_type(self) -> str:
         return f"{TYPES_MODULE_NAME}.{self.py_return_type_cls_name}"
-
-    @cached_property
-    def py_method_return_value(self) -> str:
-        # TODO: if getter, set real return value
-        return "None"
