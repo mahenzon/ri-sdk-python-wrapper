@@ -57,6 +57,22 @@ class HandCalibration:
                 raise TypeError(msg)
 
 
+def _validated_settings(settings: HandCalibration) -> HandCalibration:
+    # Validate a snapshot even when a subclass overrides __post_init__.
+    def snapshot(joint: Calibration) -> Calibration:
+        if not isinstance(joint, Calibration):
+            msg = "Expected a Calibration for each joint"
+            raise TypeError(msg)
+        return Calibration(joint.neutral_pulse, joint.min_angle, joint.max_angle)
+
+    return HandCalibration(
+        base=snapshot(settings.base),
+        claw=snapshot(settings.claw),
+        pull=snapshot(settings.pull),
+        arm=snapshot(settings.arm),
+    )
+
+
 class _LiveHandle:
     def __copy__(self) -> NoReturn:
         msg = "Cannot copy a live RoboHand or component. Use the original handle."
@@ -167,15 +183,19 @@ def _create(sdk: SDK, cleanup: ExitStack, group: str, device: str, model: str) -
 
 
 def _connect_pwm(sdk: SDK, cleanup: ExitStack, adapter: str | None, address: int) -> int:
+    first_error = None
     for model in (adapter,) if adapter else ("ch341", "cp2112"):
         with ExitStack() as attempt:
             try:
                 controller = _create(sdk, attempt, "connector", "i2c_adapter", model)
                 pwm = _create(sdk, attempt, "connector", "pwm", "pca9685")
                 sdk.link_pwm_to_controller(pwm, controller, address)
-            except MethodCallError:
-                if adapter or model == "cp2112":
+            except MethodCallError as exc:
+                if adapter:
                     raise
+                if first_error is not None:
+                    raise exc from first_error
+                first_error = exc
                 continue
             attempt.callback(sdk.sigmod_pwm_reset_all, pwm)
             cleanup.enter_context(attempt.pop_all())
@@ -228,6 +248,7 @@ class RoboHand(_LiveHandle):
         if not isinstance(calibration, HandCalibration):
             msg = "calibration must be a HandCalibration"
             raise TypeError(msg)
+        calibration = _validated_settings(calibration)
         _check("I2C address", address, 0x08, 0x77)
         if adapter not in (None, "ch341", "cp2112"):
             msg = "Expected adapter ch341 or cp2112"
@@ -270,11 +291,7 @@ class RoboHand(_LiveHandle):
                 self._command_active = False
 
     def close(self) -> None:
-        with self._lock:
-            if not self._closed:
-                self._ensure_available()
-                self._closed = True
-                self._cleanup.close()
+        self.__exit__(None, None, None)
 
     def __enter__(self) -> RoboHand:
         with self._lock:
@@ -287,4 +304,8 @@ class RoboHand(_LiveHandle):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        self.close()
+        with self._lock:
+            if not self._closed:
+                self._ensure_available()
+                self._closed = True
+                self._cleanup.__exit__(exc_type, exc_value, traceback)

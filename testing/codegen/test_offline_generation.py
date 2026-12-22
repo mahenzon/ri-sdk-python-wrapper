@@ -89,6 +89,26 @@ def test_stale_parameter_override_is_rejected(cached):
         generate(cached)
 
 
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        "buf: {direction: input}, descriptor: {auto_len: len}",
+        "buf: {direction: input, auto_len: len}, descriptor: {auto_len: len}",
+        "buf: {direction: output, auto_len: len}",
+        "buf: {direction: input, auto_len: wroteBytesLen}",
+        "buf: {direction: input, auto_len: descriptor}",
+    ],
+)
+def test_auto_len_must_measure_one_input_buffer(cached, overrides):
+    directory = (
+        cached.ri_sdk_codegen_methods_cache_dir / "RI_SDK_connector_i2c_WriteBytes"
+    )
+    (directory / "options.yaml").write_text(f"params: {{{overrides}}}")
+    with pytest.raises(ValueError, match="auto_len.*WriteBytes"):
+        generate(cached)
+    assert not cached.output_py_script.exists()
+
+
 def test_changed_parameter_table_is_rejected(cached):
     path = cached.ri_sdk_codegen_methods_cache_dir / "RI_SDK_InitSDK/method.json"
     data = json.loads(path.read_bytes())
@@ -131,3 +151,22 @@ def test_wrapper_cannot_replace_the_offline_index(offline, tmp_path):
     with pytest.raises(ValueError, match="destination"):
         generate(params)
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("filename", ["sdk.py", "__init__.py", "create_basic_result.py"])
+def test_index_refresh_cannot_replace_python_outputs(offline, mocker, filename):
+    target = offline.ri_sdk_python_types_dir / filename
+    if filename == "sdk.py":
+        target = offline.output_py_script
+    target.parent.mkdir()
+    target.write_text("original")
+    mocker.patch(
+        "ri_sdk_codegen.generate.discover_methods",
+        return_value=read_pages(offline.ri_sdk_pages_file_path),
+    )
+    params = replace(
+        offline, update_links=True, generate_sdk=False, ri_sdk_pages_file_path=target
+    )
+    with pytest.raises(ValueError, match="destination"):
+        generate(params)
+    assert target.read_text() == "original"

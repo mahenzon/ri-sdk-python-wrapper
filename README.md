@@ -57,6 +57,12 @@ default to simulation. You can also pass a `SimulatedSDK()` instance to
 records commands and tracks requested positions. It cannot predict collisions,
 mechanical stops or actual servo feedback.
 
+When using `SimulatedSDK` directly, both components must exist before you link
+them. As in Linux RI SDK 1.0.0.405, once a session has created a component,
+`destroy_sdk(is_force=False)` raises `MethodCallError` 110005 even after you
+destroy the component. The session remains active. Use `is_force=True` to
+clear the registry and shut down. `RoboHand.close()` does this automatically.
+
 ## Connect a robot
 
 **Check the assembly, wiring and calibration before moving any servo.** The
@@ -75,7 +81,8 @@ command, independent of the requested turn speed.
 `RoboHand.connect()` tries CH341 then CP2112 at PCA9685 address `0x40`.
 Use `adapter="cp2112"` or `address=...` to select explicitly. Connection links
 the four MG90S servos and the KY016 RGB LED on ports 15, 14 and 13.
-Hardware errors propagate. Simulation is always explicit.
+If both adapters fail, the second error retains the first as its cause.
+Simulation is always explicit.
 
 ```python
 from ri_sdk import Calibration, HandCalibration, RoboHand
@@ -98,11 +105,13 @@ Each turn checks the position after the preceding command finishes. A callback
 that tries to issue another command or close the hand during a command gets
 `RuntimeError`. Share the original hand and joint objects across callers.
 Copying a live handle raises `TypeError`. Supply a `HandCalibration` containing
-one `Calibration` per joint. Invalid calibration objects fail before SDK access.
+one `Calibration` per joint. Connection validates a snapshot of all four joints
+before SDK access, including values supplied by subclasses.
 
 Use one hardware session at a time and give it exclusive control of the SDK
 and PWM board. Closing waits for an in-flight command, stops the LED, resets **all**
 PWM channels and releases the SDK, including when a command raises an exception.
+If cleanup also fails, the original exception remains in the traceback.
 The examples require the full `--hardware` flag to move a real robot.
 
 ## Check the native installation
@@ -176,7 +185,10 @@ The index stores a heading and URL per line. The generator verifies each page an
 parameter table against `.ri_sdk_codegen/api.json` before updating files.
 Check native declarations with
 `uv run python -m ri_sdk_codegen.check_header /path/to/librisdk.h`.
-The inventory records types in native order. Two extra Linux exports,
+The inventory records types in native order. When a C type appears more than
+once, `native_order` also records the exact header parameter names. Review
+spelling changes as well as reordered arguments before updating that field.
+Two extra Linux exports,
 `RI_SDK_FreeMemorySDK` and `RI_SDK_connector_i2c_Check_Connection`, have no
 public binding. The byte readers copy borrowed buffers immediately and do not
 free them. The single-byte readers use the matching bulk operation with length
@@ -184,6 +196,8 @@ one, so they require that symbol on partial installations.
 
 Keep spelling corrections and description overrides in
 `.ri_sdk_codegen/options.yaml` and per-method input overrides next to the cached JSON.
+For buffer writes, set `auto_len` on the byte input to the integer length
+named in its declaration. Only one buffer can supply each length.
 The cache retains the vendor's original descriptions and C parameter types.
 The generator derives Python types, ctypes and pointer flags at load time.
 Both offline and online generation apply the current overrides. If method URLs
@@ -191,4 +205,7 @@ change or you have an older local cache, refresh it with `--parse-docs`
 before generating offline. Cleanup only removes
 obsolete result modules that carry the generator's marker.
 Only use `--remove-unknown-methods-cache` after reviewing intentional removals.
-The flag preserves handwritten options. Run pre-commit separately to check the final tree.
+Pruning skips symlinked entries and preserves handwritten options. Refreshes
+reject symlinked cache roots and active method entries. Keep the page index
+separate from Python outputs even when running `--update-links` alone.
+Run pre-commit separately to check the final tree.

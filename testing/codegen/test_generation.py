@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ from ri_sdk_codegen.codegen_params import CodegenParams, get_params
 from ri_sdk_codegen.crawl_for_urls import discover_methods
 from ri_sdk_codegen.doc_page_crawler import DocPageCrawler
 from ri_sdk_codegen.generate import check_inventory, generate, publish, read_pages
+from ri_sdk_codegen.types import MethodSDK
 from testing.contract import API
 
 PAGES = CodegenParams().ri_sdk_pages_file_path
@@ -176,6 +178,58 @@ def test_wrong_heading_cannot_prune_cache(tmp_path, mocker, expected, received):
     }
 
 
+def test_cache_pruning_skips_symlinks_and_preserves_overrides(tmp_path, mocker):
+    name = "RI_SDK_InitSDK"
+    original = CodegenParams().ri_sdk_codegen_methods_cache_dir / name / "method.json"
+    method = MethodSDK.model_validate_json(original.read_bytes())
+    mocker.patch.object(DocPageCrawler, "prepare_method_sdk_info", return_value=method)
+    (tmp_path / "api.json").write_text(json.dumps({name: API[name]}))
+    (tmp_path / "pages.txt").write_text(f"{name} {method.url}")
+    (tmp_path / "options.yaml").write_text("methods: {}")
+    cache = tmp_path / "methods"
+    stale = cache / "RI_SDK_Stale"
+    stale.mkdir(parents=True)
+    (stale / "method.json").write_text("stale")
+    (stale / "options.yaml").write_text("preserve")
+    outside = tmp_path / "method.json"
+    outside.write_text("unrelated")
+    (cache / "RI_SDK_LinkedDir").symlink_to(tmp_path, target_is_directory=True)
+    linked = cache / "RI_SDK_LinkedFile" / "method.json"
+    linked.parent.mkdir()
+    linked.symlink_to(outside)
+
+    generate(
+        CodegenParams(
+            parse_docs=True,
+            remove_unknown_methods_cache=True,
+            ri_sdk_codegen_dir=tmp_path,
+            ri_sdk_codegen_methods_cache_dir=cache,
+            methods_options_filepath=tmp_path / "options.yaml",
+            ri_sdk_pages_file_path=tmp_path / "pages.txt",
+        )
+    )
+    assert outside.read_text() == "unrelated"
+    assert linked.is_symlink()
+    assert not (stale / "method.json").exists()
+    assert (stale / "options.yaml").read_text() == "preserve"
+    assert (cache / name / "method.json").is_file()
+
+
+@pytest.mark.parametrize("linked", [".", "RI_SDK_InitSDK", "RI_SDK_InitSDK/method.json"])
+def test_refresh_rejects_symlinked_cache_entries_before_fetching(
+    tmp_path, mocker, linked
+):
+    cache = tmp_path / "cache"
+    link = cache / linked
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.symlink_to(tmp_path / "outside", target_is_directory=link.suffix != ".json")
+    fetch = mocker.patch("requests.get", side_effect=AssertionError)
+    with pytest.raises(ValueError, match="symlinked cache"):
+        generate(CodegenParams(parse_docs=True, ri_sdk_codegen_methods_cache_dir=cache))
+    fetch.assert_not_called()
+    assert link.is_symlink()
+
+
 def test_rollback(tmp_path, mocker):
     original = tmp_path / "original"
     original.write_text("before")
@@ -204,15 +258,36 @@ def test_header_comparison_catches_output_pointer_changes():
     name = "RI_SDK_connector_i2c_ReadBytes"
     api = {name: API[name]}
     header = (
-        f"extern int {name}(int d, uint8_t a, long long unsigned int* b, "
-        "int n, int* read, char* err);\n"
+        f"extern int {name}(int descriptorC, uint8_t addrC, "
+        "long long unsigned int* bufferPtrC, int lengthC, "
+        "int* readedBytesLengthC, char* errorTextC);\n"
         "extern void RI_SDK_FreeMemorySDK(char* pointer);"
     )
     assert check_header(header, api) == ["RI_SDK_FreeMemorySDK"]
     with pytest.raises(ValueError, match="Unexpected declaration"):
-        check_header(header.replace("int* b", "int b"), api)
+        check_header(header.replace("int* bufferPtrC", "int bufferPtrC"), api)
     with pytest.raises(ValueError, match="Missing declarations"):
         check_header("", api)
+
+
+def test_repeated_abi_types_have_a_reviewed_native_order():
+    for symbol, spec in API.items():
+        types = spec["abi"].split(", ")
+        if len(types) != len(set(types)):
+            names = spec["native_order"].split()
+            assert len(set(names)) == len(names) == len(types), symbol
+
+
+def test_header_comparison_rejects_reordered_integer_arguments():
+    name = "RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed"
+    api = {name: API[name]}
+    header = (
+        f"extern int {name}(int descriptor, int angle, int speed, "
+        "_Bool async, char* errorTextC);"
+    )
+    assert check_header(header, api) == []
+    with pytest.raises(ValueError, match="order.*TurnWithRelativeSpeed"):
+        check_header(header.replace("int angle, int speed", "int speed, int angle"), api)
 
 
 def test_duplicate_after_alias_is_rejected(mocker, tmp_path):

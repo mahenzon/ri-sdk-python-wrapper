@@ -34,11 +34,25 @@ class MethodSDK(BaseModel):
     @cached_property
     def length_sources(self) -> dict[str, MethodParamSDK]:
         """Map each implicit length argument to the buffer it measures."""
-        return {
-            option.auto_len: self.params_by_names[name]
-            for name, option in self.options.params.items()
-            if option.auto_len
-        }
+        sources = {}
+        for name, option in self.options.params.items():
+            if option.auto_len is None:
+                continue
+            buffer = self.params_by_names[name]
+            length = self.params_by_names[option.auto_len]
+            if (
+                length.name in sources
+                or buffer.python_type != "bytes"
+                or option.direction != "input"
+                or f"[{length.name}]" not in buffer.shared_object_type
+                or length.py_ctype != "c_int"
+                or length.is_pointer
+                or self.is_receive_type(length)
+            ):
+                msg = f"Invalid auto_len for {self.name}.{name}: {length.name}"
+                raise ValueError(msg)
+            sources[length.name] = buffer
+        return sources
 
     def is_receive_type(self, param: MethodParamSDK) -> bool:
         if param.py_name == self.legacy_output:

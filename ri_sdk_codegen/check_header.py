@@ -25,13 +25,22 @@ def check_header(header: str, api: dict[str, dict[str, str]]) -> list[str]:
         found.add(name)
         if name not in api:
             continue
-        abi = ", ".join(
-            arg.strip().rsplit(" ", 1)[0].replace("long long unsigned int", "uint64_t")
-            for arg in args.split(",")
-        )
+        types = []
+        labels = []
+        for arg in args.split(","):
+            ctype, label = arg.rsplit(None, 1)
+            types.append(ctype.strip().replace("long long unsigned int", "uint64_t"))
+            labels.append(label)
+        abi = ", ".join(types)
         if result != "int" or abi != api[name]["abi"]:
             msg = f"Unexpected declaration for {name}: {result} ({abi})"
             raise ValueError(msg)
+        # Types alone cannot distinguish e.g. (angle, speed) from (speed, angle).
+        if len(set(types)) != len(types):
+            order = " ".join(labels)
+            if order != api[name].get("native_order"):
+                msg = f"Unexpected parameter order for {name}: {order}"
+                raise ValueError(msg)
     if missing := api.keys() - found:
         msg = f"Missing declarations: {sorted(missing)}"
         raise ValueError(msg)

@@ -10,6 +10,7 @@
     "method": "create_device_component",
     "table": "group:char[], deviceName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "char*, char*, int*, char*",
+    "native_order": "group device descriptor errorTextC",
     "inputs": "group device_name",
     "outputs": "error_code descriptor"
   },
@@ -17,6 +18,7 @@
     "method": "create_group_component",
     "table": "group:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "char*, int*, char*",
+    "native_order": "group descriptor errorTextC",
     "inputs": "group",
     "outputs": "error_code descriptor"
   },
@@ -24,6 +26,7 @@
     "method": "create_model_component",
     "table": "group:char[], deviceName:char[], modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "char*, char*, char*, int*, char*",
+    "native_order": "group device model descriptor errorTextC",
     "inputs": "group device_name model_name",
     "outputs": "error_code descriptor"
   },
@@ -45,6 +48,7 @@
     "method": "device_model_list",
     "table": "deviceType:char[], modelList:char[], errorText:char[1000], errorCode:int",
     "abi": "char*, char*, char*",
+    "native_order": "deviceTypeC modelListC errorTextC",
     "inputs": "device_type model_list",
     "outputs": "error_code model_list",
     "legacy_output": "model_list",
@@ -61,6 +65,7 @@
     "method": "link_led_to_controller",
     "table": "descriptor:int, pwm:int, rport:int, gport:int, bport:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, char*",
+    "native_order": "ledDescriptor pwmDescriptor rport gport bport errorTextC",
     "inputs": "descriptor pwm rport gport bport",
     "outputs": "error_code"
   },
@@ -68,6 +73,7 @@
     "method": "link_pwm_to_controller",
     "table": "descriptor:int, to:int, addr:uint8_t, errorText:char[1000], errorCode:int",
     "abi": "int, int, uint8_t, char*",
+    "native_order": "pwmDescriptor controllerDescriptor addr errorTextC",
     "inputs": "descriptor to addr",
     "outputs": "error_code"
   },
@@ -75,6 +81,7 @@
     "method": "link_r_servodrive_to_controller",
     "table": "descriptor:int, pwm:int, port:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, char*",
+    "native_order": "servodriveDescriptor pwmDescriptor port errorTextC",
     "inputs": "descriptor pwm port",
     "outputs": "error_code"
   },
@@ -82,6 +89,7 @@
     "method": "link_servodrive_to_controller",
     "table": "descriptor:int, pwm:int, port:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, char*",
+    "native_order": "servodriveDescriptor pwmDescriptor port errorTextC",
     "inputs": "descriptor pwm port",
     "outputs": "error_code"
   },
@@ -89,6 +97,7 @@
     "method": "link_voltage_sensor_to_controller",
     "table": "descriptor:int, to:int, addr:uint8_t, errorText:char[1000], errorCode:int",
     "abi": "int, int, uint8_t, char*",
+    "native_order": "sensorDescriptor i2cAdapterDescriptor addr errorTextC",
     "inputs": "descriptor to addr",
     "outputs": "error_code"
   },
@@ -131,6 +140,7 @@
     "method": "connector_i2c_extend_to_model",
     "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base_descriptor model_name",
     "outputs": "error_code descriptor"
   },
@@ -153,6 +163,7 @@
     "method": "connector_i2c_read_bytes",
     "table": "descriptor:int, addr:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "native_order": "descriptorC addrC bufferPtrC lengthC readedBytesLengthC errorTextC",
     "inputs": "descriptor addr length",
     "outputs": "error_code buf read_bytes_len"
   },
@@ -160,6 +171,7 @@
     "method": "connector_i2c_set_bus",
     "table": "descriptor:int, bus:int, nextBus:*int, prevBus:*int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int*, int*, char*",
+    "native_order": "descriptorC busC nextBusC prevBusC errorTextC",
     "inputs": "descriptor bus",
     "outputs": "error_code next_bus prev_bus"
   },
@@ -181,6 +193,7 @@
     "method": "connector_i2c_write_bytes",
     "table": "descriptor:int, addr:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "native_order": "descriptorC addrC bufferPtrC lengthC wroteBytesLengthC errorTextC",
     "inputs": "descriptor addr buf",
     "outputs": "error_code wrote_bytes_len"
   },
@@ -195,6 +208,7 @@
     "method": "exec_rgb_led_extend_to_model",
     "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base_descriptor model_name",
     "outputs": "error_code descriptor"
   },
@@ -202,6 +216,7 @@
     "method": "exec_rgb_led_flashing_with_frequency",
     "table": "descriptor:int, r:int, g:int, b:int, frequency:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, int, _Bool, char*",
+    "native_order": "descriptor r g b frequency qty async errorTextC",
     "inputs": "descriptor r g b frequency qty run_async",
     "outputs": "error_code"
   },
@@ -209,6 +224,7 @@
     "method": "exec_rgb_led_flashing_with_pause",
     "table": "descriptor:int, r:int, g:int, b:int, duration:int, pause:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, int, int, _Bool, char*",
+    "native_order": "descriptor r g b duration pause qty async errorTextC",
     "inputs": "descriptor r g b duration pause qty run_async",
     "outputs": "error_code"
   },
@@ -216,6 +232,7 @@
     "method": "exec_rgb_led_flicker",
     "table": "descriptor:int, r:int, g:int, b:int, duration:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, int, _Bool, char*",
+    "native_order": "descriptor r g b duration qty async errorTextC",
     "inputs": "descriptor r g b duration qty run_async",
     "outputs": "error_code"
   },
@@ -223,6 +240,7 @@
     "method": "exec_rgb_led_get_color",
     "table": "descriptor:int, r:*int, g:*int, b:*int, errorText:char[1000], errorCode:int",
     "abi": "int, int*, int*, int*, char*",
+    "native_order": "descriptor rC gC bC errorTextC",
     "inputs": "descriptor",
     "outputs": "error_code r g b"
   },
@@ -237,6 +255,7 @@
     "method": "exec_rgb_led_single_pulse",
     "table": "descriptor:int, r:int, g:int, b:int, duration:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, _Bool, char*",
+    "native_order": "descriptor r g b duration async errorTextC",
     "inputs": "descriptor r g b duration run_async",
     "outputs": "error_code"
   },
@@ -251,6 +270,7 @@
     "method": "exec_r_servo_drive_custom_device_init",
     "table": "descriptor:int, minPulseClockwise:int, maxPulseClockwise:int, minPulseCounterClockwise:int, maxPulseCounterClockwise:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, char*",
+    "native_order": "descriptor minPulseClockwise maxPulseClockwise minPulseCounterClockwise maxPulseCounterClockwise errorTextC",
     "inputs": "descriptor min_pulse_clockwise max_pulse_clockwise min_pulse_counter_clockwise max_pulse_counter_clockwise",
     "outputs": "error_code"
   },
@@ -265,6 +285,7 @@
     "method": "exec_r_servo_drive_extend_to_model",
     "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base_descriptor model_name",
     "outputs": "error_code descriptor"
   },
@@ -279,6 +300,7 @@
     "method": "exec_r_servo_drive_rotate_by_pulse",
     "table": "descriptor:int, pulse:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, _Bool, char*",
+    "native_order": "descriptor pulse async errorTextC",
     "inputs": "descriptor pulse run_async",
     "outputs": "error_code"
   },
@@ -286,6 +308,7 @@
     "method": "exec_r_servo_drive_rotate_by_pulse_over_time",
     "table": "descriptor:int, pulse:int, timeout:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "descriptor pulse timeout async errorTextC",
     "inputs": "descriptor pulse timeout run_async",
     "outputs": "error_code"
   },
@@ -293,6 +316,7 @@
     "method": "exec_r_servo_drive_rotate_with_relative_speed",
     "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "descriptor direction speed async errorTextC",
     "inputs": "descriptor direction speed run_async",
     "outputs": "error_code"
   },
@@ -300,6 +324,7 @@
     "method": "exec_r_servo_drive_rotate_with_relative_speed_over_time",
     "table": "descriptor:int, direction:int, speed:int, timeout:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, _Bool, char*",
+    "native_order": "descriptor direction speed timeout async errorTextC",
     "inputs": "descriptor direction speed timeout run_async",
     "outputs": "error_code"
   },
@@ -314,6 +339,7 @@
     "method": "exec_servo_drive_custom_device_init",
     "table": "descriptor:int, maxImpulse:int, minImpulse:int, maxSpeed:int, rangeAngle:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, int, char*",
+    "native_order": "desrciptor maxImpulse minImpulse maxSpeed rangeAngle errorTextC",
     "inputs": "descriptor max_impulse min_impulse max_speed range_angle",
     "outputs": "error_code"
   },
@@ -328,6 +354,7 @@
     "method": "exec_servo_drive_extend_to_model",
     "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base_descriptor model_name",
     "outputs": "error_code descriptor"
   },
@@ -349,6 +376,7 @@
     "method": "exec_servo_drive_min_step_rotate",
     "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "desrciptor direction speed async errorTextC",
     "inputs": "descriptor direction speed run_async",
     "outputs": "error_code"
   },
@@ -356,6 +384,7 @@
     "method": "exec_servo_drive_rotate",
     "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "desrciptor direction speed async errorTextC",
     "inputs": "descriptor direction speed run_async",
     "outputs": "error_code"
   },
@@ -363,6 +392,7 @@
     "method": "exec_servo_drive_rotate_with_relative_speed",
     "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "descriptor direction speed async errorTextC",
     "inputs": "descriptor direction speed run_async",
     "outputs": "error_code"
   },
@@ -384,6 +414,7 @@
     "method": "exec_servo_drive_turn",
     "table": "descriptor:int, angle:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "desrciptor angle speed async errorTextC",
     "inputs": "descriptor angle speed run_async",
     "outputs": "error_code"
   },
@@ -391,6 +422,7 @@
     "method": "exec_servo_drive_turn_by_duty_cycle",
     "table": "descriptor:int, steps:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, char*",
+    "native_order": "desrciptor steps errorTextC",
     "inputs": "descriptor steps",
     "outputs": "error_code"
   },
@@ -398,6 +430,7 @@
     "method": "exec_servo_drive_turn_by_pulse",
     "table": "descriptor:int, pulse:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, char*",
+    "native_order": "desrciptor pulse errorTextC",
     "inputs": "descriptor pulse",
     "outputs": "error_code"
   },
@@ -405,6 +438,7 @@
     "method": "exec_servo_drive_turn_with_relative_speed",
     "table": "descriptor:int, angle:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, _Bool, char*",
+    "native_order": "descriptor angle speed async errorTextC",
     "inputs": "descriptor angle speed run_async",
     "outputs": "error_code"
   },
@@ -433,6 +467,7 @@
     "method": "sensor_voltage_sensor_custom_device_init",
     "table": "descriptor:int, lsbBus:float, lsbShunt:float, shuntResist:float, regVoltageShunt:uint8_t, regVoltageBus:uint8_t, errorText:char[1000], errorCode:int",
     "abi": "int, float, float, float, char*, uint8_t, uint8_t",
+    "native_order": "desrciptor lsbBus lsbShunt shuntResist errorTextC regVoltageShunt regVoltageBus",
     "inputs": "descriptor lsb_bus lsb_shunt shunt_resist reg_voltage_shunt reg_voltage_bus",
     "outputs": "error_code",
     "error_index": "4"
@@ -448,6 +483,7 @@
     "method": "sensor_voltage_sensor_extend_to_model",
     "table": "base:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base model_name",
     "outputs": "error_code descriptor"
   },
@@ -462,6 +498,7 @@
     "method": "sensor_voltage_sensor_read_reg_bytes",
     "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "native_order": "descriptorC regC bufferPtrC lengthC readedBytesLengthC errorTextC",
     "inputs": "descriptor reg length",
     "outputs": "error_code buf read_bytes_len"
   },
@@ -469,6 +506,7 @@
     "method": "sensor_voltage_sensor_sense",
     "table": "descriptor:int, voltage:*float, voltageShunt:*float, current:*float, power:*float, errorText:char[1000], errorCode:int",
     "abi": "int, float*, float*, float*, float*, char*",
+    "native_order": "desrciptor voltage shunt current power errorTextC",
     "inputs": "descriptor",
     "outputs": "error_code voltage voltage_shunt current power"
   },
@@ -491,6 +529,7 @@
     "method": "sensor_voltage_sensor_write_reg_bytes",
     "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "native_order": "descriptorC regC bufferPtrC lengthC wroteBytesLengthC errorTextC",
     "inputs": "descriptor reg buf",
     "outputs": "error_code wrote_bytes_len"
   },
@@ -512,6 +551,7 @@
     "method": "sigmod_pwm_extend_to_model",
     "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
     "abi": "int, char*, int*, char*",
+    "native_order": "baseDescriptor modelName descriptorC errorTextC",
     "inputs": "base_descriptor model_name",
     "outputs": "error_code descriptor"
   },
@@ -526,6 +566,7 @@
     "method": "sigmod_pwm_get_port_duty_cycle",
     "table": "descriptor:int, port:int, on:*int, off:*int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int*, int*, char*",
+    "native_order": "descriptorC portC onC offC errorTextC",
     "inputs": "descriptor port",
     "outputs": "error_code on off"
   },
@@ -533,6 +574,7 @@
     "method": "sigmod_pwm_get_port_freq",
     "table": "descriptor:int, port:int, freq:*int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int*, char*",
+    "native_order": "descriptorC portC freqC errorTextC",
     "inputs": "descriptor port",
     "outputs": "error_code freq"
   },
@@ -555,6 +597,7 @@
     "method": "sigmod_pwm_read_reg_bytes",
     "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "native_order": "descriptorC regC bufferPtrC lengthC readedBytesLengthC errorTextC",
     "inputs": "descriptor reg length",
     "outputs": "error_code buf read_bytes_len"
   },
@@ -569,6 +612,7 @@
     "method": "sigmod_pwm_reset_port",
     "table": "descriptor:int, port:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, char*",
+    "native_order": "descriptorC portC errorTextC",
     "inputs": "descriptor port",
     "outputs": "error_code"
   },
@@ -576,6 +620,7 @@
     "method": "sigmod_pwm_set_freq",
     "table": "descriptor:int, freq:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, char*",
+    "native_order": "descriptorC freqC errorTextC",
     "inputs": "descriptor freq",
     "outputs": "error_code"
   },
@@ -583,6 +628,7 @@
     "method": "sigmod_pwm_set_port_duty_cycle",
     "table": "descriptor:int, port:int, on:int, off:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, int, char*",
+    "native_order": "descriptorC portC on off errorTextC",
     "inputs": "descriptor port on off",
     "outputs": "error_code"
   },
@@ -590,6 +636,7 @@
     "method": "sigmod_pwm_set_port_freq",
     "table": "descriptor:int, port:int, freq:int, errorText:char[1000], errorCode:int",
     "abi": "int, int, int, char*",
+    "native_order": "descriptorC portC freqC errorTextC",
     "inputs": "descriptor port freq",
     "outputs": "error_code"
   },
@@ -604,6 +651,7 @@
     "method": "sigmod_pwm_write_reg_bytes",
     "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
     "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "native_order": "descriptorC regC bufferPtrC lengthC wroteBytesLengthC errorTextC",
     "inputs": "descriptor reg buf",
     "outputs": "error_code wrote_bytes_len"
   }

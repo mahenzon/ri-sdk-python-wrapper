@@ -58,7 +58,7 @@ def validate_method(method: MethodSDK, spec: dict[str, str]) -> None:
         raise ValueError(msg)
     for name, opt in method.options.params.items():
         if name not in method.params_by_names or (
-            opt.auto_len and opt.auto_len not in method.params_by_names
+            opt.auto_len is not None and opt.auto_len not in method.params_by_names
         ):
             msg = f"Stale override for {method.name}.{name}"
             raise ValueError(msg)
@@ -181,8 +181,11 @@ def load_methods(
         msg = "Duplicate Python method or result name"
         raise ValueError(msg)
     if params.parse_docs and params.remove_unknown_methods_cache:
-        for path in cache.glob("RI_SDK_*/method.json"):
-            if path.parent.name not in api:
+        for directory in cache.glob("RI_SDK_*"):
+            if directory.name in api or directory.is_symlink():
+                continue
+            path = directory / "method.json"
+            if not path.is_symlink() and path.is_file():
                 files[path] = None  # Never delete a directory or handwritten overrides.
     return sorted(methods, key=lambda m: m.name)
 
@@ -290,11 +293,34 @@ def generate(params: CodegenParams) -> None:
         params.method_return_type_template_filepath,
         params.method_return_types_init_filepath,
     ]
+    cache = params.ri_sdk_codegen_methods_cache_dir
+    if params.parse_docs and cache.is_symlink():
+        msg = f"Cannot refresh a symlinked cache: {cache}"
+        raise ValueError(msg)
     for symbol in api:
-        directory = params.ri_sdk_codegen_methods_cache_dir / symbol
-        inputs.extend((directory / "method.json", directory / "options.yaml"))
+        directory = cache / symbol
+        source = directory / "method.json"
+        if params.parse_docs and (directory.is_symlink() or source.is_symlink()):
+            msg = f"Cannot refresh a symlinked cache entry: {source}"
+            raise ValueError(msg)
+        inputs.extend((source, directory / "options.yaml"))
     check_destinations(inputs)
     methods = load_methods(params, api, files)
+    if params.update_links:
+        # Reserve Python paths even for an index-only refresh or a custom wrapper.
+        target = params.ri_sdk_python_types_dir
+        wrappers = {
+            params.output_py_script.resolve(),
+            CodegenParams.output_py_script.resolve(),
+        }
+        check_destinations(
+            [
+                params.ri_sdk_pages_file_path,
+                *wrappers,
+                target / "__init__.py",
+                *(target / method.py_module_filename for method in methods),
+            ]
+        )
     if params.generate_sdk:
         outputs = render(params, methods)
         check_destinations([*inputs, *outputs])

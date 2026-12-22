@@ -136,6 +136,18 @@ def test_explicit_adapter_does_not_fall_back(mocker):
     assert not sdk.components
 
 
+def test_failed_discovery_preserves_both_adapter_errors(mocker):
+    sdk = SimulatedSDK()
+    ch341, cp2112 = failure(), failure()
+    mocker.patch.object(sdk, "link_pwm_to_controller", side_effect=[ch341, cp2112])
+    with pytest.raises(MethodCallError) as exc:
+        RoboHand.connect(sdk=sdk)
+    assert exc.value is cp2112
+    assert exc.value.__cause__ is ch341
+    assert not sdk.active
+    assert not sdk.components
+
+
 def test_partial_connection_rolls_back(mocker):
     sdk = SimulatedSDK()
     destroy = mocker.spy(sdk, "destroy_component")
@@ -156,6 +168,24 @@ def test_exit_still_cleans_up_if_led_stop_fails(mocker):
         hand.close()
     assert sdk.commands[-1][0] == "reset_pwm"
     assert not sdk.active
+    hand.close()
+
+
+def test_cleanup_errors_keep_the_failed_command_in_context(mocker):
+    sdk = SimulatedSDK()
+    turn, stop, reset = failure(), failure(), failure()
+    mocker.patch.object(
+        sdk, "exec_servo_drive_turn_with_relative_speed", side_effect=turn
+    )
+    mocker.patch.object(sdk, "exec_rgb_led_stop", side_effect=stop)
+    mocker.patch.object(sdk, "sigmod_pwm_reset_all", side_effect=reset)
+    with pytest.raises(MethodCallError) as exc, RoboHand.connect(sdk=sdk) as hand:
+        hand.arm.turn(10)
+    assert exc.value is reset
+    assert reset.__context__ is stop
+    assert stop.__context__ is turn
+    assert not sdk.active
+    assert not sdk.components
     hand.close()
 
 
@@ -213,6 +243,32 @@ def test_invalid_hand_calibration_rejected_before_hardware_access(mocker):
     with pytest.raises(TypeError, match="HandCalibration"):
         RoboHand.connect(calibration={})
     library.assert_not_called()
+
+
+def test_connect_revalidates_derived_calibrations_before_sdk_access(mocker):
+    class CustomJoint(Calibration):
+        def __post_init__(self) -> None:
+            pass
+
+    class CustomHand(HandCalibration):
+        def __post_init__(self) -> None:
+            pass
+
+    sdk = SimulatedSDK()
+    init = mocker.spy(sdk, "init_sdk")
+    invalid = HandCalibration(base=CustomJoint(9000, -500, 500))
+    with pytest.raises(ValueError, match="neutral_pulse"):
+        RoboHand.connect(sdk=sdk, calibration=invalid)
+    with pytest.raises(TypeError, match="Calibration"):
+        RoboHand.connect(sdk=sdk, calibration=CustomHand(arm=None))
+    init.assert_not_called()
+
+    settings = CustomHand(arm=CustomJoint(1350, -15, 15))
+    with RoboHand.connect(sdk=sdk, calibration=settings) as hand:
+        hand.arm.move_to(-15)
+        assert sdk.commands[-2:] == [("pulse", 6, (1350,)), ("turn", 6, (-15, 30))]
+        with pytest.raises(ValueError, match="angle"):
+            hand.arm.turn(-1)
 
 
 def test_live_handles_do_not_duplicate_state():
