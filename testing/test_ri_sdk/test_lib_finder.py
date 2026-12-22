@@ -8,91 +8,54 @@ from ri_sdk.contrib.lib_finder import get_lib_path, validate_lib_filepath
 
 
 @pytest.fixture()
-def lib_filepath(tmpdir):
-    path = tmpdir.mkdir("libpath").join("lib.so")
-    path.write("")
-    return path
-
-
-@pytest.fixture()
 def mocked_load_library(mocker):
     return mocker.patch.object(cdll, "LoadLibrary", autospec=True)
 
 
-class TestGetLib:
-    @pytest.mark.parametrize("platform_name", ["Darwin"])
-    def test_get_lib_unsupported_platform(self, platform_name, mocker):
-        mocker.patch(
-            "ri_sdk.contrib.lib_finder.platform.system",
-            return_value=platform_name,
-        )
-        with pytest.raises(
-            RuntimeError,
-            match=f"Unsupported platform {platform_name!r}",
-        ):
-            get_lib()
-
-    def test_get_predefined_lib(self, lib_filepath, mocked_load_library):
-        res = get_lib(library_filepath=lib_filepath)
-        assert res is mocked_load_library.return_value
-        mocked_load_library.assert_called_once_with(str(lib_filepath))
-
-    @pytest.mark.parametrize("platform_name", ["Linux", "Windows"])
-    def test_library_dir_defined(
-        self,
-        mocker,
-        tmpdir,
-        mocked_load_library,
-        platform_name,
-    ):
-        mocker.patch(
-            "ri_sdk.contrib.lib_finder.platform.system",
-            return_value=platform_name,
-        )
-        mock_validate_lib_filepath = mocker.patch(
-            "ri_sdk.contrib.lib_finder.validate_lib_filepath",
-        )
-        # Create a temporary directory for the library_dir
-        library_dir = tmpdir.mkdir("library_dir")
-
-        # Call the get_lib function with the library_dir parameter
-        res = get_lib(library_dir=str(library_dir))
-        assert res is mocked_load_library.return_value
-
-        mock_validate_lib_filepath.assert_called_once()
+def test_unsupported_platform(mocker):
+    mocker.patch("ri_sdk.contrib.lib_finder.platform.system", return_value="Darwin")
+    with pytest.raises(RuntimeError, match="Unsupported platform 'Darwin'"):
+        get_lib()
 
 
-class TestValidateLibFilepath:
-    def test_valid_lib_filepath_raises(self):
-        lib_filepath = Path("path/to/nonexistent_lib.so")
-        assert lib_filepath.is_file() is False
+def test_explicit_file_takes_precedence(tmp_path, mocked_load_library):
+    library = tmp_path / "custom.so"
+    library.touch()
+    result = get_lib(library_filepath=library, library_dir=tmp_path / "missing")
+    assert result is mocked_load_library.return_value
+    mocked_load_library.assert_called_once_with(str(library))
 
-        with pytest.raises(FileNotFoundError):
-            validate_lib_filepath(lib_filepath)
+
+@pytest.mark.parametrize(
+    ("system", "filename"), [("Linux", "librisdk.so"), ("Windows", "librisdk.dll")]
+)
+def test_library_dir_uses_platform_filename(
+    system, filename, tmp_path, mocked_load_library, mocker, monkeypatch
+):
+    mocker.patch("ri_sdk.contrib.lib_finder.platform.system", return_value=system)
+    monkeypatch.delenv("LIB_RISDK_SO_FILENAME", raising=False)
+    monkeypatch.delenv("LIB_RISDK_DLL_FILENAME", raising=False)
+    library = tmp_path / filename
+    library.touch()
+    result = get_lib(library_dir=str(tmp_path))
+    assert result is mocked_load_library.return_value
+    mocked_load_library.assert_called_once_with(str(library))
 
 
-class TestGetLibPath:
-    def test_lib_path_with_defined_env(self, monkeypatch):
-        new_path = "some/path/to/binary"
-        monkeypatch.setenv("LIB_RISDK_DIR", new_path)
+def test_missing_library_file(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        validate_lib_filepath(tmp_path / "missing.so")
 
-        library_dir = None
-        default_lib_dir_path = Path("/default/path")
 
-        result = get_lib_path(library_dir, default_lib_dir_path)
-
-        assert result == Path(new_path)
-
-    def test_lib_path_not_defined_in_env(self, monkeypatch):
-        monkeypatch.delenv("LIB_RISDK_DIR", raising=False)
-        monkeypatch.delenv("LIB_RISDK", raising=False)
-
-        library_dir = None
-        default_lib_dir_path = Path("/default/path")
-
-        result = get_lib_path(library_dir, default_lib_dir_path)
-
-        assert result == default_lib_dir_path
+def test_lib_path_precedence(tmp_path, monkeypatch):
+    monkeypatch.delenv("LIB_RISDK_DIR", raising=False)
+    monkeypatch.delenv("LIB_RISDK", raising=False)
+    assert get_lib_path(None, tmp_path) == tmp_path
+    monkeypatch.setenv("LIB_RISDK", str(tmp_path / "vendor"))
+    assert get_lib_path(None, tmp_path) == tmp_path / "vendor"
+    monkeypatch.setenv("LIB_RISDK_DIR", str(tmp_path / "configured"))
+    assert get_lib_path(None, tmp_path) == tmp_path / "configured"
+    assert get_lib_path("explicit", tmp_path) == Path("explicit")
 
 
 @pytest.fixture()

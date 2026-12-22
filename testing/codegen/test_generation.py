@@ -10,7 +10,7 @@ from ri_sdk_codegen.codegen_params import CodegenParams, get_params
 from ri_sdk_codegen.crawl_for_urls import discover_methods
 from ri_sdk_codegen.doc_page_crawler import DocPageCrawler
 from ri_sdk_codegen.generate import check_inventory, generate, publish, read_pages
-from testing.conftest import API
+from testing.contract import API
 
 PAGES = CodegenParams().ri_sdk_pages_file_path
 
