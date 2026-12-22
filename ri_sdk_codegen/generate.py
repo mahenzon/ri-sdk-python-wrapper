@@ -71,6 +71,12 @@ def validate_method(method: MethodSDK, spec: dict[str, str]) -> None:
     ):
         msg = f"Invalid native signature for {method.name}"
         raise ValueError(msg)
+    if (
+        any(p.python_type == "str" for p in method.func_sdk_receivers)
+        and method.buffer_size <= 0
+    ):
+        msg = f"Missing output buffer size for {method.name}"
+        raise ValueError(msg)
     inputs = [p.py_name for p in method.func_call_params]
     outputs = ["error_code", *(p.py_name for p in method.func_sdk_receivers)]
     if (

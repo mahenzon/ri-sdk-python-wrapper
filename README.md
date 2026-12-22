@@ -146,7 +146,15 @@ uv run python main.py --update-links --parse-docs --generate-sdk
 
 The index stores a heading and URL per line. The generator verifies each page and
 parameter table against `.ri_sdk_codegen/api.json` before updating files.
-Review changes against the matching vendor header. Keep spelling corrections in
+Check native declarations with
+`uv run python -m ri_sdk_codegen.check_header /path/to/librisdk.h`.
+The inventory records types in native order. Two extra Linux exports,
+`RI_SDK_FreeMemorySDK` and `RI_SDK_connector_i2c_Check_Connection`, have no
+public binding. The byte readers copy borrowed buffers immediately and do not
+free them. The single-byte readers use the matching bulk operation with length
+one, so they require that symbol on partial installations.
+
+Keep spelling corrections in
 `.ri_sdk_codegen/options.yaml` and per-method input overrides next to the cached JSON.
 Only use `--remove-unknown-methods-cache` after reviewing intentional removals.
 The flag preserves handwritten options. Run pre-commit separately to check the final tree.

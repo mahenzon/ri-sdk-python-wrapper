@@ -20,7 +20,6 @@ class DocPageCrawler:
         self.url = url
         self.request_timeout = request_timeout
         self.h1_method_name_regex = re.compile("^RI_SDK_")
-        # lol cyrillic id
         self.description_h2_tag_id = "описание-метода"
         self.params_h2_tag_id = "параметры-и-возвращаемые-значения"
         # params table col indexes
@@ -103,7 +102,7 @@ class DocPageCrawler:
         if tag.name == "table":
             return self._get_table_description_block(tag)
         log.warning("Unexpected sibling tag %s", tag)
-        return None  # lol mypy
+        return None
 
     @classmethod
     def _get_as_tag(cls, tag: PageElement | Tag | NavigableString | None) -> Tag:
@@ -158,13 +157,6 @@ class DocPageCrawler:
         ]
 
     def _get_params(self, soup: BeautifulSoup) -> list[MethodParamSDK]:
-        """
-        TODO: handle "read" actions like RI_SDK_connector_i2c_ReadByte
-            and return the value
-
-        :param soup:
-        :return:
-        """
         params_h2: Tag = self._get_as_tag(
             # just for MyPy (extra validation)
             soup.find("h2", id=self.params_h2_tag_id),

@@ -91,7 +91,7 @@ class TestSetupArgsRoboIntellectSDK:
 class TestCallMethodsRoboIntellectSDK:
     @pytest.mark.parametrize(
         ("method_name", "sdk_method"),
-        zip(ALL_METHOD_CALL_NAMES, RI_SDK_METHOD_NAMES),
+        list(zip(ALL_METHOD_CALL_NAMES, RI_SDK_METHOD_NAMES)),
         indirect=["sdk_method"],
     )
     def test_call_sdk_method(
