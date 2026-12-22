@@ -78,16 +78,22 @@ class Servo:
             self._angle = 0
 
     def turn(self, angle: int, speed: int = 30) -> None:
-        """Move by signed degrees at 1-100% speed. Home before the first move."""
-        with self._hand._lock:
-            _check("angle", angle, -219, 219)
-            self.move_to((self._angle or 0) + angle, speed)
+        """Move by signed degrees at 1-100% speed. A zero turn never moves."""
+        self._move(angle, speed, relative=True)
 
     def move_to(self, angle: int, speed: int = 30) -> None:
         """Move to a calibrated angle. Zero is neutral."""
+        self._move(angle, speed, relative=False)
+
+    def _move(self, angle: int, speed: int, *, relative: bool) -> None:
         with self._hand._lock:
             self._hand._ensure_open()
             _check("speed", speed, 1, 100)
+            if relative:
+                _check("angle", angle, -219, 219)
+                if angle == 0:
+                    return
+                angle += self._angle or 0
             _check(
                 "angle", angle, self._calibration.min_angle, self._calibration.max_angle
             )
@@ -178,7 +184,7 @@ class RoboHand:
     ) -> None:
         self._sdk = sdk
         self._cleanup = cleanup
-        # A relative turn can call move_to() and home() under the same lock.
+        # A move can call home() under the same lock.
         # Hold it through native dispatch and the corresponding state update.
         self._lock = RLock()
         self._closed = False

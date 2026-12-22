@@ -56,6 +56,31 @@ def test_complete_simulation_and_cleanup(mocker):
         hand.__enter__()
 
 
+def test_zero_turn_preserves_unknown_and_known_positions():
+    sdk = SimulatedSDK()
+    with RoboHand.connect(sdk=sdk) as hand:
+        initial = list(sdk.commands)
+        hand.base.turn(0)
+        assert hand.base.angle is None
+        assert sdk.commands == initial
+
+        hand.base.move_to(0)
+        assert hand.base.angle == 0
+        assert sdk.commands[len(initial) :] == [("pulse", 3, (1500,))]
+
+        angle = 15
+        hand.base.turn(angle)
+        moved = list(sdk.commands)
+        hand.base.turn(0)
+        assert hand.base.angle == angle
+        assert sdk.commands == moved
+        with pytest.raises(ValueError, match="speed"):
+            hand.base.turn(0, speed=0)
+
+    with pytest.raises(RuntimeError, match="closed"):
+        hand.base.turn(0)
+
+
 def test_calibrated_limits():
     sdk = SimulatedSDK()
     settings = HandCalibration(base=Calibration(1350, -20, 10))
@@ -140,6 +165,10 @@ def test_failed_motion_invalidates_position(mocker):
         )
         with pytest.raises(MethodCallError):
             hand.arm.turn(10)
+        assert hand.arm.angle is None
+        interrupted = list(sdk.commands)
+        hand.arm.turn(0)
+        assert sdk.commands == interrupted
         assert hand.arm.angle is None
 
 
