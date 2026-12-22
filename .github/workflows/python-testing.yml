@@ -19,6 +19,18 @@ jobs:
       - run: uv run --locked python main.py --generate-sdk
       - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
       - run: uv run --locked pre-commit run --all-files
+      - name: Test the wheel and source distribution in clean environments
+        run: |
+          uv build --out-dir "$RUNNER_TEMP/dist"
+          for archive in "$RUNNER_TEMP"/dist/*.whl "$RUNNER_TEMP"/dist/*.tar.gz; do
+            venv="$(mktemp -d)"
+            uv venv "$venv"
+            python="$venv/bin/python"
+            uv pip install --python "$python" --no-deps "$archive"
+            uv pip check --python "$python"
+            "$python" -I examples/robohand-class-example.py
+            "$python" -I examples/robohand-example.py
+          done
 
   tests:
     runs-on: ubuntu-latest

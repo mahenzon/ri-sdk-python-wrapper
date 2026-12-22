@@ -153,6 +153,8 @@ The runtime has no third-party Python dependencies. Hatchling builds both distri
 The generator and pre-commit use the same locked Ruff version for formatting.
 
 CI runs the full suite on Python 3.11–3.15 and the runtime tests on 3.7–3.10.
+It also runs both simulated examples in clean installations of the wheel and
+source distribution without installing any runtime dependencies.
 When adding a Python version, update both the test matrix and the PyPI classifiers.
 
 ```sh
