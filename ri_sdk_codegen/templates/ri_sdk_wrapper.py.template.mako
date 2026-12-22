@@ -88,6 +88,17 @@ ${param_text_doc(param)}
         result = self.${sdk_method.bulk_read}(descriptor, ${sdk_method.func_call_params[1].py_name}, 1)
         return ${sdk_method.py_method_return_type}(result.error_code, utils.single_byte(result.buf))
         % else:
+        % for param in sdk_method.func_call_params:
+        % if param.py_ctype == "c_uint8":
+        utils.check_uint8("${param.py_name}", ${param.py_name})
+        % elif param.py_ctype == "c_int":
+        % if sdk_method.reads_buffer and param.name == "len":
+        utils.check_length(${param.py_name})
+        % else:
+        utils.check_int32("${param.py_name}", ${param.py_name})
+        % endif
+        % endif
+        % endfor
         if "${sdk_method.name}" not in self._configured:
             self.${SETUP_ARGS_METHOD_NAME_PREFIX}${sdk_method.py_method_name}()
         % if sdk_method.write_buffer:
@@ -104,7 +115,6 @@ ${receiver_var_comment(param)}
         % endif
         % endfor
         % if sdk_method.reads_buffer:
-        utils.check_length(length)
         with self._read_lock:
         % endif
 <% indent = "    " if sdk_method.reads_buffer else "" %>        ${indent}error_code = self.call_sdk_method(

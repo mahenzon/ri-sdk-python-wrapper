@@ -135,3 +135,41 @@ def test_all_native_signatures(sdk):
         native = getattr(sdk.lib, name)
         assert native.restype is ctypes.c_int
         assert [types[t] for t in native.argtypes] == spec["abi"].split(", "), name
+
+
+@pytest.mark.parametrize(
+    ("method_name", "parameter"),
+    [
+        (spec["method"], name)
+        for spec in API.values()
+        for name in spec["inputs"].split()
+        if name in {"addr", "reg", "reg_voltage_shunt", "reg_voltage_bus"}
+    ],
+)
+def test_byte_inputs_never_wrap(sdk, mocker, method_name, parameter):
+    method = getattr(sdk, method_name)
+    args = {
+        name: {"length": 1, "buf": b"a", "value": b"a"}.get(name, param.annotation())
+        for name, param in inspect.signature(method).parameters.items()
+    }
+    dispatch = mocker.patch.object(sdk, "call_sdk_method", side_effect=AssertionError)
+    for invalid in (-1, 256, 320, True, 1.5):
+        args[parameter] = invalid
+        with pytest.raises(ValueError, match=parameter):
+            method(**args)
+    dispatch.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("method_name", "args", "parameter"),
+    [
+        ("connector_i2c_write_bytes", (2**32 + 7, 0x40, b"data"), "descriptor"),
+        ("link_pwm_to_controller", (1, 2**31, 0x40), "to"),
+        ("exec_servo_drive_turn", (1, -(2**31) - 1, 50), "angle"),
+    ],
+)
+def test_signed_inputs_never_wrap(sdk, mocker, method_name, args, parameter):
+    dispatch = mocker.patch.object(sdk, "call_sdk_method", side_effect=AssertionError)
+    with pytest.raises(ValueError, match=parameter):
+        getattr(sdk, method_name)(*args)
+    dispatch.assert_not_called()

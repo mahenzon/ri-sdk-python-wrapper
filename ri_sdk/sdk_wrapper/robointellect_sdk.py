@@ -236,6 +236,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа DestroyComponentResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_DestroyComponent" not in self._configured:
             self.setup_arg_types_for_destroy_component()
         error_code = self.call_sdk_method(
@@ -322,6 +323,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа InitSDKResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("log_level", log_level)
         if "RI_SDK_InitSDK" not in self._configured:
             self.setup_arg_types_for_init_sdk()
         error_code = self.call_sdk_method(
@@ -361,6 +363,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа LinkLedToControllerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pwm", pwm)
+        utils.check_int32("rport", rport)
+        utils.check_int32("gport", gport)
+        utils.check_int32("bport", bport)
         if "RI_SDK_LinkLedToController" not in self._configured:
             self.setup_arg_types_for_link_led_to_controller()
         error_code = self.call_sdk_method(
@@ -411,6 +418,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа LinkPWMToControllerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("to", to)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_LinkPWMToController" not in self._configured:
             self.setup_arg_types_for_link_pwm_to_controller()
         error_code = self.call_sdk_method(
@@ -450,6 +460,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа LinkRServodriveToControllerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pwm", pwm)
+        utils.check_int32("port", port)
         if "RI_SDK_LinkRServodriveToController" not in self._configured:
             self.setup_arg_types_for_link_r_servodrive_to_controller()
         error_code = self.call_sdk_method(
@@ -489,6 +502,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа LinkServodriveToControllerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pwm", pwm)
+        utils.check_int32("port", port)
         if "RI_SDK_LinkServodriveToController" not in self._configured:
             self.setup_arg_types_for_link_servodrive_to_controller()
         error_code = self.call_sdk_method(
@@ -529,6 +545,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа LinkVoltageSensorToControllerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("to", to)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_LinkVoltageSensorToController" not in self._configured:
             self.setup_arg_types_for_link_voltage_sensor_to_controller()
         error_code = self.call_sdk_method(
@@ -558,6 +577,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("basic", basic)
         if "RI_SDK_Sensor_Extend" not in self._configured:
             self.setup_arg_types_for_sensor_extend()
         # descriptor - Указатель на компонент, который будет создан
@@ -588,6 +608,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("basic", basic)
         if "RI_SDK_connector_Extend" not in self._configured:
             self.setup_arg_types_for_connector_extend()
         # descriptor - Указатель на компонент, который будет создан
@@ -627,6 +648,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cCloseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_connector_i2c_Close" not in self._configured:
             self.setup_arg_types_for_connector_i2c_close()
         error_code = self.call_sdk_method(
@@ -661,6 +684,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cCloseAllResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_connector_i2c_CloseAll" not in self._configured:
             self.setup_arg_types_for_connector_i2c_close_all()
         error_code = self.call_sdk_method(
@@ -688,6 +712,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("connector_descriptor", connector_descriptor)
         if "RI_SDK_connector_i2c_Extend" not in self._configured:
             self.setup_arg_types_for_connector_i2c_extend()
         # descriptor - Указатель на компонент, который будет создан
@@ -723,6 +748,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base_descriptor", base_descriptor)
         if "RI_SDK_connector_i2c_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_connector_i2c_extend_to_model()
         # descriptor - Указатель на компонент, который будет создан
@@ -762,6 +788,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cOpenResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_connector_i2c_Open" not in self._configured:
             self.setup_arg_types_for_connector_i2c_open()
         error_code = self.call_sdk_method(
@@ -819,6 +847,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cReadBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("addr", addr)
+        utils.check_length(length)
         if "RI_SDK_connector_i2c_ReadBytes" not in self._configured:
             self.setup_arg_types_for_connector_i2c_read_bytes()
         # buf - Указатель на массив байт, в который будет записаны
@@ -826,7 +857,6 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество прочитанных байтов
         read_bytes_len = ctypes.c_int()
-        utils.check_length(length)
         with self._read_lock:
             error_code = self.call_sdk_method(
                 self.lib.RI_SDK_connector_i2c_ReadBytes,
@@ -899,6 +929,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cSetBusResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("bus", bus)
         if "RI_SDK_connector_i2c_SetBus" not in self._configured:
             self.setup_arg_types_for_connector_i2c_set_bus()
         # nextBus - Указатель на установленный номер шины
@@ -950,6 +982,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cStateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_connector_i2c_State" not in self._configured:
             self.setup_arg_types_for_connector_i2c_state()
         # state - Указатель на код состояния i2c адаптера
@@ -986,6 +1019,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cWriteByteResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_connector_i2c_WriteByte" not in self._configured:
             self.setup_arg_types_for_connector_i2c_write_byte()
         write_buffer = utils.prepare_write(value, single=True)
@@ -1023,6 +1058,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ConnectorI2cWriteBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("addr", addr)
         if "RI_SDK_connector_i2c_WriteBytes" not in self._configured:
             self.setup_arg_types_for_connector_i2c_write_bytes()
         write_buffer = utils.prepare_write(buf, single=False)
@@ -1063,6 +1100,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("executor", executor)
         if "RI_SDK_exec_RGB_LED_Extend" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_extend()
         # descriptor - Указатель на компонент светодиода, который
@@ -1101,6 +1139,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base_descriptor", base_descriptor)
         if "RI_SDK_exec_RGB_LED_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_extend_to_model()
         # descriptor - Указатель на компонент светодиода конкретной
@@ -1162,6 +1201,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDFlashingWithFrequencyResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("r", r)
+        utils.check_int32("g", g)
+        utils.check_int32("b", b)
+        utils.check_int32("frequency", frequency)
+        utils.check_int32("qty", qty)
         if "RI_SDK_exec_RGB_LED_FlashingWithFrequency" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_flashing_with_frequency()
         error_code = self.call_sdk_method(
@@ -1231,6 +1276,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDFlashingWithPauseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("r", r)
+        utils.check_int32("g", g)
+        utils.check_int32("b", b)
+        utils.check_int32("duration", duration)
+        utils.check_int32("pause", pause)
+        utils.check_int32("qty", qty)
         if "RI_SDK_exec_RGB_LED_FlashingWithPause" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_flashing_with_pause()
         error_code = self.call_sdk_method(
@@ -1305,6 +1357,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDFlickerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("r", r)
+        utils.check_int32("g", g)
+        utils.check_int32("b", b)
+        utils.check_int32("duration", duration)
+        utils.check_int32("qty", qty)
         if "RI_SDK_exec_RGB_LED_Flicker" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_flicker()
         error_code = self.call_sdk_method(
@@ -1345,6 +1403,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDGetColorResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_RGB_LED_GetColor" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_get_color()
         # r - Указатель на значение яркости для красного цвета (0
@@ -1399,6 +1458,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDGetStateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_RGB_LED_GetState" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_get_state()
         # state - Указатель на код состояния светодиода
@@ -1455,6 +1515,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDSinglePulseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("r", r)
+        utils.check_int32("g", g)
+        utils.check_int32("b", b)
+        utils.check_int32("duration", duration)
         if "RI_SDK_exec_RGB_LED_SinglePulse" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_single_pulse()
         error_code = self.call_sdk_method(
@@ -1493,6 +1558,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRGBLEDStopResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_RGB_LED_Stop" not in self._configured:
             self.setup_arg_types_for_exec_rgb_led_stop()
         error_code = self.call_sdk_method(
@@ -1542,6 +1608,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveCustomDeviceInitResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("min_pulse_clockwise", min_pulse_clockwise)
+        utils.check_int32("max_pulse_clockwise", max_pulse_clockwise)
+        utils.check_int32("min_pulse_counter_clockwise", min_pulse_counter_clockwise)
+        utils.check_int32("max_pulse_counter_clockwise", max_pulse_counter_clockwise)
         if "RI_SDK_exec_RServoDrive_CustomDeviceInit" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_custom_device_init()
         error_code = self.call_sdk_method(
@@ -1578,6 +1649,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("executor", executor)
         if "RI_SDK_exec_RServoDrive_Extend" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_extend()
         # descriptor - Указатель на компонент сервопривода вращения,
@@ -1618,6 +1690,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base_descriptor", base_descriptor)
         if "RI_SDK_exec_RServoDrive_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_extend_to_model()
         # descriptor - Указатель на компонент сервопривода вращения
@@ -1661,6 +1734,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveGetStateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_RServoDrive_GetState" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_get_state()
         # state - Указатель код состояния сервопривода
@@ -1729,6 +1803,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveRotateByPulseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pulse", pulse)
         if "RI_SDK_exec_RServoDrive_RotateByPulse" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse()
         error_code = self.call_sdk_method(
@@ -1804,6 +1880,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveRotateByPulseOverTimeResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pulse", pulse)
+        utils.check_int32("timeout", timeout)
         if "RI_SDK_exec_RServoDrive_RotateByPulseOverTime" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_rotate_by_pulse_over_time()
         error_code = self.call_sdk_method(
@@ -1862,6 +1941,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveRotateWithRelativeSpeedResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("direction", direction)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_rotate_with_relative_speed()
         error_code = self.call_sdk_method(
@@ -1926,6 +2008,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveRotateWithRelativeSpeedOverTimeResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("direction", direction)
+        utils.check_int32("speed", speed)
+        utils.check_int32("timeout", timeout)
         if (
             "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime"
             not in self._configured
@@ -1965,6 +2051,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecRServoDriveStopResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_RServoDrive_Stop" not in self._configured:
             self.setup_arg_types_for_exec_r_servo_drive_stop()
         error_code = self.call_sdk_method(
@@ -2014,6 +2101,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveCustomDeviceInitResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("max_impulse", max_impulse)
+        utils.check_int32("min_impulse", min_impulse)
+        utils.check_int32("max_speed", max_speed)
+        utils.check_int32("range_angle", range_angle)
         if "RI_SDK_exec_ServoDrive_CustomDeviceInit" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_custom_device_init()
         error_code = self.call_sdk_method(
@@ -2050,6 +2142,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("executor", executor)
         if "RI_SDK_exec_ServoDrive_Extend" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_extend()
         # descriptor - Указатель на компонент сервопривода, который
@@ -2090,6 +2183,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base_descriptor", base_descriptor)
         if "RI_SDK_exec_ServoDrive_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_extend_to_model()
         # descriptor - Указатель на компонент сервопривода конкретной
@@ -2125,6 +2219,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveGetCurrentAngleResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_ServoDrive_GetCurrentAngle" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_get_current_angle()
         # angle - Указатель на код состояния сервопривода
@@ -2164,6 +2259,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveGetStateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_ServoDrive_GetState" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_get_state()
         # state - Указатель на код состояния сервопривода
@@ -2220,6 +2316,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveMinStepRotateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("direction", direction)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_ServoDrive_MinStepRotate" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_min_step_rotate()
         error_code = self.call_sdk_method(
@@ -2279,6 +2378,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveRotateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("direction", direction)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_ServoDrive_Rotate" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_rotate()
         error_code = self.call_sdk_method(
@@ -2341,6 +2443,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveRotateWithRelativeSpeedResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("direction", direction)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_rotate_with_relative_speed()
         error_code = self.call_sdk_method(
@@ -2375,6 +2480,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveSetPositionToMidWorkingRangeResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_set_position_to_mid_working_range()
         error_code = self.call_sdk_method(
@@ -2402,6 +2508,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveStopResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_exec_ServoDrive_Stop" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_stop()
         error_code = self.call_sdk_method(
@@ -2451,6 +2558,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveTurnResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("angle", angle)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_ServoDrive_Turn" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_turn()
         error_code = self.call_sdk_method(
@@ -2486,6 +2596,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveTurnByDutyCycleResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("steps", steps)
         if "RI_SDK_exec_ServoDrive_TurnByDutyCycle" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_turn_by_duty_cycle()
         error_code = self.call_sdk_method(
@@ -2521,6 +2633,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveTurnByPulseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("pulse", pulse)
         if "RI_SDK_exec_ServoDrive_TurnByPulse" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_turn_by_pulse()
         error_code = self.call_sdk_method(
@@ -2574,6 +2688,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecServoDriveTurnWithRelativeSpeedResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("angle", angle)
+        utils.check_int32("speed", speed)
         if "RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed" not in self._configured:
             self.setup_arg_types_for_exec_servo_drive_turn_with_relative_speed()
         error_code = self.call_sdk_method(
@@ -2605,6 +2722,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecutorExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("basic", basic)
         if "RI_SDK_executor_Extend" not in self._configured:
             self.setup_arg_types_for_executor_extend()
         # descriptor - Указатель на компонент, который будет создан
@@ -2646,6 +2764,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа ExecutorStateResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_executor_State" not in self._configured:
             self.setup_arg_types_for_executor_state()
         # state - Указатель на код состояния исполнителя
@@ -2681,6 +2800,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorCurrentResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sensor_VoltageSensor_Current" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_current()
         # current - Указатель на значение силы тока (Ампер)
@@ -2741,6 +2861,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorCustomDeviceInitResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg_voltage_shunt", reg_voltage_shunt)
+        utils.check_uint8("reg_voltage_bus", reg_voltage_bus)
         if "RI_SDK_sensor_VoltageSensor_CustomDeviceInit" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_custom_device_init()
         error_code = self.call_sdk_method(
@@ -2781,6 +2904,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("sensor", sensor)
         if "RI_SDK_sensor_VoltageSensor_Extend" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_extend()
         # descriptor - Указатель на компонент датчика тока,
@@ -2823,6 +2947,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base", base)
         if "RI_SDK_sensor_VoltageSensor_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_extend_to_model()
         # descriptor - Указатель на компонент датчика тока,
@@ -2862,6 +2987,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorPowerResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sensor_VoltageSensor_Power" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_power()
         # power - Указатель на значение мощности (Ватт)
@@ -2900,13 +3026,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorReadRegBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg", reg)
+        utils.check_length(length)
         if "RI_SDK_sensor_VoltageSensor_ReadRegBytes" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_read_reg_bytes()
         # buf - Указатель на массив байт для чтения
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество прочитанных байтов
         read_bytes_len = ctypes.c_int()
-        utils.check_length(length)
         with self._read_lock:
             error_code = self.call_sdk_method(
                 self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes,
@@ -2948,6 +3076,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorSenseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sensor_VoltageSensor_Sense" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_sense()
         # voltage - Указатель на значение напряжения в цепи (Вольт)
@@ -3002,6 +3131,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
         del voltage  # Legacy placeholder, never pass it as writable memory.
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sensor_VoltageSensor_Voltage" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_voltage()
         # voltage - Указатель на значение напряжения в цепи (Вольт)
@@ -3036,6 +3166,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorVoltageShuntResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sensor_VoltageSensor_VoltageShunt" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_voltage_shunt()
         # voltageShunt - Указатель на значение напряжения на шунте
@@ -3075,6 +3206,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SensorVoltageSensorWriteRegBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg", reg)
         if "RI_SDK_sensor_VoltageSensor_WriteRegBytes" not in self._configured:
             self.setup_arg_types_for_sensor_voltage_sensor_write_reg_bytes()
         write_buffer = utils.prepare_write(buf, single=False)
@@ -3114,6 +3247,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMCloseResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sigmod_PWM_Close" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_close()
         error_code = self.call_sdk_method(
@@ -3143,6 +3277,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMExtendResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("connector", connector)
         if "RI_SDK_sigmod_PWM_Extend" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_extend()
         # descriptor - Указатель на компонент ШИМ, который получится
@@ -3183,6 +3318,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMExtendToModelResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("base_descriptor", base_descriptor)
         if "RI_SDK_sigmod_PWM_ExtendToModel" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_extend_to_model()
         # descriptor - Указатель на компонент ШИМ конкретной модели,
@@ -3218,6 +3354,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMGetFreqResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sigmod_PWM_GetFreq" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_get_freq()
         # freq - Указатель на частоту ШИМ
@@ -3255,6 +3392,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMGetPortDutyCycleResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("port", port)
         if "RI_SDK_sigmod_PWM_GetPortDutyCycle" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_get_port_duty_cycle()
         # on - Указатель на количество тактов до перевода выхода в
@@ -3300,6 +3439,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMGetPortFreqResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("port", port)
         if "RI_SDK_sigmod_PWM_GetPortFreq" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_get_port_freq()
         # freq - Указатель на частоту ШИМ на порту port
@@ -3334,6 +3475,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMGetResolutionResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sigmod_PWM_GetResolution" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_get_resolution()
         # resolution - Указатель на разрешение ШИМ
@@ -3398,13 +3540,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMReadRegBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg", reg)
+        utils.check_length(length)
         if "RI_SDK_sigmod_PWM_ReadRegBytes" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_read_reg_bytes()
         # buf - Указатель на массив байт для чтения
         buf = ctypes.c_ulonglong()
         # readBytesLen - Указатель на количество записанных байтов
         read_bytes_len = ctypes.c_int()
-        utils.check_length(length)
         with self._read_lock:
             error_code = self.call_sdk_method(
                 self.lib.RI_SDK_sigmod_PWM_ReadRegBytes,
@@ -3440,6 +3584,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMResetAllResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
         if "RI_SDK_sigmod_PWM_ResetAll" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_reset_all()
         error_code = self.call_sdk_method(
@@ -3467,6 +3612,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMResetPortResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("port", port)
         if "RI_SDK_sigmod_PWM_ResetPort" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_reset_port()
         error_code = self.call_sdk_method(
@@ -3498,6 +3645,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMSetFreqResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("freq", freq)
         if "RI_SDK_sigmod_PWM_SetFreq" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_set_freq()
         error_code = self.call_sdk_method(
@@ -3545,6 +3694,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMSetPortDutyCycleResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("port", port)
+        utils.check_int32("on", on)
+        utils.check_int32("off", off)
         if "RI_SDK_sigmod_PWM_SetPortDutyCycle" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_set_port_duty_cycle()
         error_code = self.call_sdk_method(
@@ -3584,6 +3737,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMSetPortFreqResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_int32("port", port)
+        utils.check_int32("freq", freq)
         if "RI_SDK_sigmod_PWM_SetPortFreq" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_set_port_freq()
         error_code = self.call_sdk_method(
@@ -3620,6 +3776,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMWriteByteResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg", reg)
         if "RI_SDK_sigmod_PWM_WriteByte" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_write_byte()
         write_buffer = utils.prepare_write(value, single=True)
@@ -3657,6 +3815,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         :returns: Результат типа SigmodPWMWriteRegBytesResult
         :raises ri_sdk.exceptions.MethodCallError: если полученный код ошибки не ноль
         """
+        utils.check_int32("descriptor", descriptor)
+        utils.check_uint8("reg", reg)
         if "RI_SDK_sigmod_PWM_WriteRegBytes" not in self._configured:
             self.setup_arg_types_for_sigmod_pwm_write_reg_bytes()
         write_buffer = utils.prepare_write(buf, single=False)

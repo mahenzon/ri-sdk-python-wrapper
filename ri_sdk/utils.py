@@ -2,11 +2,31 @@ from __future__ import annotations
 
 import ctypes
 
-_MAX_LENGTH = (1 << 31) - 1
+_INT32_MAX = (1 << 31) - 1
+_UINT8_MAX = (1 << 8) - 1
+
+
+def _check_integer(name: str, value: int, minimum: int, maximum: int) -> None:
+    # ctypes silently truncates integers to the native argument width.
+    if (
+        not isinstance(value, int)
+        or isinstance(value, bool)
+        or not minimum <= value <= maximum
+    ):
+        msg = f"{name} must be an integer between {minimum} and {maximum}"
+        raise ValueError(msg)
+
+
+def check_int32(name: str, value: int) -> None:
+    _check_integer(name, value, -_INT32_MAX - 1, _INT32_MAX)
+
+
+def check_uint8(name: str, value: int) -> None:
+    _check_integer(name, value, 0, _UINT8_MAX)
 
 
 def check_length(length: int) -> None:
-    if type(length) is not int or not 1 <= length <= _MAX_LENGTH:
+    if type(length) is not int or not 1 <= length <= _INT32_MAX:
         msg = "Transfer length must be a positive signed 32-bit integer"
         raise ValueError(msg)
 

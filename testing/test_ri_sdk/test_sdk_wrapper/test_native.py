@@ -125,3 +125,17 @@ def test_legacy_integer_helpers():
     assert utils.convert_c_ulonglong_to_python_bytes(ctypes.c_ulonglong()) == b"\0"
     with pytest.raises(OverflowError):
         utils.convert_python_bytes_to_c_ulonglong(b"123456789")
+
+
+@pytest.mark.parametrize(("descriptor", "reg"), [(-(2**31), 0), (2**31 - 1, 255)])
+def test_native_integer_boundaries(sdk, descriptor, reg):
+    sdk.sigmod_pwm_write_byte(descriptor, reg, b"z")
+    assert sdk.sigmod_pwm_read_byte(descriptor, reg).value == b"z"
+
+
+def test_invalid_address_and_descriptor_do_not_overwrite_data(sdk):
+    sdk.connector_i2c_write_bytes(7, 0x40, b"original")
+    for descriptor, addr in [(7, 320), (7, -1), (2**32 + 7, 0x40)]:
+        with pytest.raises(ValueError, match="descriptor|addr"):
+            sdk.connector_i2c_write_bytes(descriptor, addr, b"changed")
+    assert sdk.connector_i2c_read_bytes(7, 0x40, 8).buf == b"original"
