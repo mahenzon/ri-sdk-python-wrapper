@@ -1,6 +1,6 @@
 # RI SDK changelog
 
-## 1.2.1 (unreleased)
+## 1.2.1
 
 - Revalidate derived calibrations before SDK access. Retain the original command error if cleanup fails and the first adapter error if both connection attempts fail.
 - Make the simulator report the same error codes as Linux SDK 1.0.0.405 for missing components, invalid links and non-forced shutdown after component creation.
