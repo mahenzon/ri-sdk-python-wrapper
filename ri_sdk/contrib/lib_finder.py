@@ -3,15 +3,15 @@ from __future__ import annotations
 import os
 import platform
 from ctypes import CDLL, cdll
-from pathlib import Path
-from typing import TYPE_CHECKING
+from pathlib import Path, PureWindowsPath
+from typing import Union
 
-if TYPE_CHECKING:
-    LibDirType = Path | str | None
+LibDirType = Union[Path, str, None]
 
-LIB_RISDK_DLL_FILENAME = os.getenv("LIB_RISDK_DLL_FILENAME", "librisdk.dll")
-LIB_RISDK_SO_FILENAME = os.getenv("LIB_RISDK_SO_FILENAME", "librisdk.so")
+# Retained for callers importing the original directory setting.
 LIB_RISDK_PATH = os.getenv("LIB_RISDK_DIR")
+LIB_RISDK_DLL_FILENAME = "librisdk.dll"
+LIB_RISDK_SO_FILENAME = "librisdk.so"
 WINDOWS_LIB_DEFAULT_PATH = os.getenv(
     "WINDOWS_LIB_DEFAULT_PATH",
     r"C:\Program Files (x86)\RoboIntellect\ri_sdk\ri_sdk_x64",
@@ -31,16 +31,20 @@ def validate_lib_filepath(lib_filepath: Path) -> None:
 def get_lib_path(library_dir: LibDirType, default_lib_dir_path: Path) -> Path:
     if library_dir is not None:
         return Path(library_dir)
-    directory = os.getenv("LIB_RISDK_DIR") or LIB_RISDK_PATH or os.getenv("LIB_RISDK")
+    directory = os.getenv("LIB_RISDK_DIR") or os.getenv("LIB_RISDK")
     return Path(directory) if directory else default_lib_dir_path
 
 
 def get_lib_name_and_default_path() -> tuple[str, Path]:
     system = platform.system()
     if system == "Windows":
-        return LIB_RISDK_DLL_FILENAME, Path(WINDOWS_LIB_DEFAULT_PATH)
+        return os.getenv("LIB_RISDK_DLL_FILENAME", LIB_RISDK_DLL_FILENAME), Path(
+            WINDOWS_LIB_DEFAULT_PATH
+        )
     if system == "Linux":
-        return LIB_RISDK_SO_FILENAME, Path(LINUX_LIB_DEFAULT_PATH)
+        return os.getenv("LIB_RISDK_SO_FILENAME", LIB_RISDK_SO_FILENAME), Path(
+            LINUX_LIB_DEFAULT_PATH
+        )
     msg = f"Unsupported platform {system!r}"
     raise RuntimeError(msg)
 
@@ -49,10 +53,14 @@ def _candidates(library_dir: LibDirType, library_filepath: LibDirType) -> list[P
     if library_filepath is not None:
         return [Path(library_filepath)]
     filename, default = get_lib_name_and_default_path()
+    # Check both slash styles, drive prefixes and parent traversal on all hosts.
+    if filename in {"", ".."} or PureWindowsPath(filename).name != filename:
+        msg = "Expected a filename. For a path, use library_filepath."
+        raise ValueError(msg)
     if library_dir is not None:
         return [Path(library_dir) / filename]
     directories = [
-        os.getenv("LIB_RISDK_DIR") or LIB_RISDK_PATH,
+        os.getenv("LIB_RISDK_DIR"),
         os.getenv("LIB_RISDK"),
         str(default),
     ]

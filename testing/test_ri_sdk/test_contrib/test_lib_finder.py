@@ -72,9 +72,9 @@ class TestValidateLibFilepath:
 
 
 class TestGetLibPath:
-    def test_lib_path_with_defined_env(self, mocker):
+    def test_lib_path_with_defined_env(self, monkeypatch):
         new_path = "some/path/to/binary"
-        mocker.patch("ri_sdk.contrib.lib_finder.LIB_RISDK_PATH", new=new_path)
+        monkeypatch.setenv("LIB_RISDK_DIR", new_path)
 
         library_dir = None
         default_lib_dir_path = Path("/default/path")
@@ -83,8 +83,9 @@ class TestGetLibPath:
 
         assert result == Path(new_path)
 
-    def test_lib_path_not_defined_in_env(self, mocker):
-        mocker.patch("ri_sdk.contrib.lib_finder.LIB_RISDK_PATH", new=None)
+    def test_lib_path_not_defined_in_env(self, monkeypatch):
+        monkeypatch.delenv("LIB_RISDK_DIR", raising=False)
+        monkeypatch.delenv("LIB_RISDK", raising=False)
 
         library_dir = None
         default_lib_dir_path = Path("/default/path")
@@ -100,7 +101,7 @@ def linux(mocker, monkeypatch, tmp_path):
     monkeypatch.delenv("LIB_RISDK_DIR", raising=False)
     monkeypatch.delenv("LIB_RISDK", raising=False)
     module = "ri_sdk.contrib.lib_finder."
-    mocker.patch(module + "LIB_RISDK_PATH", None)
+    monkeypatch.delenv("LIB_RISDK_SO_FILENAME", raising=False)
     mocker.patch(module + "LINUX_LIB_DEFAULT_PATH", str(tmp_path / "default"))
     mocker.patch(module + "LINUX_LEGACY_PATH", str(tmp_path / "legacy"))
     return tmp_path
@@ -137,3 +138,28 @@ def test_attempted_paths(linux, monkeypatch):
         get_lib()
     for name in ("vendor", "default", "legacy"):
         assert str(linux / name / "librisdk.so") in str(err.value)
+
+
+@pytest.mark.parametrize(
+    "filename",
+    ["../outside.so", "/other/outside.so", r"C:\sdk\outside.dll", r"..\outside.dll", ""],
+)
+def test_filename_override_cannot_escape_directory(
+    linux, monkeypatch, mocked_load_library, filename
+):
+    monkeypatch.setenv("LIB_RISDK_SO_FILENAME", filename)
+    with pytest.raises(ValueError, match="filename"):
+        get_lib(library_dir=linux)
+    mocked_load_library.assert_not_called()
+    explicit = linux / "chosen.so"
+    explicit.touch()
+    get_lib(library_filepath=explicit)
+    mocked_load_library.assert_called_once_with(str(explicit))
+
+
+def test_filename_override_is_read_at_load_time(linux, monkeypatch, mocked_load_library):
+    path = linux / "selected.so"
+    path.touch()
+    monkeypatch.setenv("LIB_RISDK_SO_FILENAME", path.name)
+    get_lib(library_dir=linux)
+    mocked_load_library.assert_called_once_with(str(path))
