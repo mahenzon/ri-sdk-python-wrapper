@@ -1,3 +1,4 @@
+${marker}
 import dataclasses
 <%!
 from ri_sdk_codegen.rendering.render_helpers import (
