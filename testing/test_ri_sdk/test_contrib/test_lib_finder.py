@@ -92,3 +92,48 @@ class TestGetLibPath:
         result = get_lib_path(library_dir, default_lib_dir_path)
 
         assert result == default_lib_dir_path
+
+
+@pytest.fixture()
+def linux(mocker, monkeypatch, tmp_path):
+    mocker.patch("ri_sdk.contrib.lib_finder.platform.system", return_value="Linux")
+    monkeypatch.delenv("LIB_RISDK_DIR", raising=False)
+    monkeypatch.delenv("LIB_RISDK", raising=False)
+    module = "ri_sdk.contrib.lib_finder."
+    mocker.patch(module + "LIB_RISDK_PATH", None)
+    mocker.patch(module + "LINUX_LIB_DEFAULT_PATH", str(tmp_path / "default"))
+    mocker.patch(module + "LINUX_LEGACY_PATH", str(tmp_path / "legacy"))
+    return tmp_path
+
+
+def test_vendor_and_legacy_directories(linux, monkeypatch, mocked_load_library):
+    monkeypatch.setenv("LIB_RISDK_DIR", str(linux / "configured"))
+    monkeypatch.setenv("LIB_RISDK", str(linux / "vendor"))
+    for name in ("legacy", "default", "vendor", "configured"):
+        path = linux / name / "librisdk.so"
+        path.parent.mkdir()
+        path.touch()
+        get_lib()
+        mocked_load_library.assert_called_with(str(path))
+
+
+@pytest.mark.parametrize("option", ["library_filepath", "library_dir"])
+def test_explicit_missing_path_never_falls_back(
+    linux,
+    monkeypatch,
+    mocked_load_library,
+    option,
+):
+    monkeypatch.setenv("LIB_RISDK", str(linux))
+    (linux / "librisdk.so").touch()
+    with pytest.raises(FileNotFoundError, match="missing-path"):
+        get_lib(**{option: linux / "missing-path"})
+    mocked_load_library.assert_not_called()
+
+
+def test_attempted_paths(linux, monkeypatch):
+    monkeypatch.setenv("LIB_RISDK", str(linux / "vendor"))
+    with pytest.raises(FileNotFoundError) as err:
+        get_lib()
+    for name in ("vendor", "default", "legacy"):
+        assert str(linux / name / "librisdk.so") in str(err.value)

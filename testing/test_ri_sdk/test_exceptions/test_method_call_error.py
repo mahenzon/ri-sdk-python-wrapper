@@ -29,3 +29,11 @@ class TestMethodCallError:
         assert error.error_message == error_message_encoded
         assert error.method_name == method_name
         assert error.message_as_text == error_message_text
+
+
+def test_invalid_utf8_retains_original_error():
+    raw = b"invalid \xff\x00padding"
+    error = MethodCallError(13, raw, "RI_SDK_InitSDK")
+    assert str(error) == "RI_SDK_InitSDK failed (13): invalid \ufffd"
+    assert error.original_error_message == raw
+    assert error.error_message == raw.split(b"\0")[0]

@@ -35,4 +35,7 @@ class MethodCallError(BaseRiSDKException):
 
     @property
     def message_as_text(self) -> str:
-        return self.error_message.decode()
+        return self.error_message.decode(errors="replace")
+
+    def __str__(self) -> str:
+        return f"{self.method_name} failed ({self.error_code}): {self.message_as_text}"
