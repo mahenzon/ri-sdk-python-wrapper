@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ctypes
+import math
 
 _INT32_MAX = (1 << 31) - 1
 _UINT8_MAX = (1 << 8) - 1
@@ -23,6 +24,30 @@ def check_int32(name: str, value: int) -> None:
 
 def check_uint8(name: str, value: int) -> None:
     _check_integer(name, value, 0, _UINT8_MAX)
+
+
+def check_bool(name: str, value: bool) -> None:
+    if not isinstance(value, bool):
+        msg = f"{name} must be a boolean"
+        raise ValueError(msg)
+
+
+def check_string(name: str, value: str) -> None:
+    if not isinstance(value, str) or "\0" in value:
+        msg = f"{name} must be a string without NUL characters"
+        raise ValueError(msg)
+
+
+def check_float32(name: str, value: float) -> None:
+    msg = f"{name} must be a finite number in the float32 range"
+    if isinstance(value, bool) or not isinstance(value, (float, int)):
+        raise ValueError(msg)
+    try:
+        converted = ctypes.c_float(value).value
+    except OverflowError as exc:
+        raise ValueError(msg) from exc
+    if not math.isfinite(converted) or (converted == 0 and value != 0):
+        raise ValueError(msg)
 
 
 def check_length(length: int) -> None:

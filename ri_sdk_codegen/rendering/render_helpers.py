@@ -111,6 +111,21 @@ def receiver_var_comment(
     )
 
 
+def input_check(m: "MethodSDK", p: "MethodParamSDK") -> str:
+    if p.py_name == m.legacy_output or p.python_type == "bytes":
+        return ""
+    if m.reads_buffer and p.name == "len":
+        return f"utils.check_length({p.py_name})"
+    check = {
+        "c_int": "check_int32",
+        "c_uint8": "check_uint8",
+        "c_bool": "check_bool",
+        "c_float": "check_float32",
+        "c_char_p": "check_string",
+    }[p.py_ctype]
+    return f'utils.{check}("{p.py_name}", {p.py_name})'
+
+
 def prepare_param_for_sdk_call(m: "MethodSDK", p: "MethodParamSDK") -> str:
     if p.py_name == m.legacy_output:
         return f"out_{p.py_name}"

@@ -8,6 +8,7 @@ from ri_sdk_codegen.rendering.render_helpers import (
     lib_ctype_param,
     legacy_default,
     function_param,
+    input_check,
     param_text_doc,
     receiver_var_comment,
     prepare_param_for_sdk_call,
@@ -89,14 +90,8 @@ ${param_text_doc(param)}
         return ${sdk_method.py_method_return_type}(result.error_code, utils.single_byte(result.buf))
         % else:
         % for param in sdk_method.func_call_params:
-        % if param.py_ctype == "c_uint8":
-        utils.check_uint8("${param.py_name}", ${param.py_name})
-        % elif param.py_ctype == "c_int":
-        % if sdk_method.reads_buffer and param.name == "len":
-        utils.check_length(${param.py_name})
-        % else:
-        utils.check_int32("${param.py_name}", ${param.py_name})
-        % endif
+        % if (check := input_check(sdk_method, param)):
+        ${check}
         % endif
         % endfor
         if "${sdk_method.name}" not in self._configured:

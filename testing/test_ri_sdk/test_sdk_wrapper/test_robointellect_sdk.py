@@ -173,3 +173,48 @@ def test_signed_inputs_never_wrap(sdk, mocker, method_name, args, parameter):
     with pytest.raises(ValueError, match=parameter):
         getattr(sdk, method_name)(*args)
     dispatch.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("method_name", "args", "parameter"),
+    [
+        ("destroy_sdk", ("false",), "is_force"),
+        ("exec_servo_drive_turn", (1, 90, 30, "False"), "run_async"),
+        ("exec_rgb_led_single_pulse", (1, 0, 0, 0, 0, 2), "run_async"),
+        (
+            "create_model_component",
+            ("executor", "servodrive", "mg90s\0wrong"),
+            "model_name",
+        ),
+        ("device_model_list", ("servo\0drive",), "device_type"),
+        ("create_group_component", (b"connector",), "group"),
+    ],
+)
+def test_invalid_flags_and_strings_never_reach_sdk(
+    sdk, mocker, method_name, args, parameter
+):
+    dispatch = mocker.patch.object(sdk, "call_sdk_method", side_effect=AssertionError)
+    with pytest.raises(ValueError, match=parameter):
+        getattr(sdk, method_name)(*args)
+    dispatch.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "value", [float("inf"), float("nan"), -3.5e38, 1e-50, 10**400, True, "1"]
+)
+def test_invalid_sensor_values_never_reach_sdk(sdk, mocker, value):
+    dispatch = mocker.patch.object(sdk, "call_sdk_method", side_effect=AssertionError)
+    with pytest.raises(ValueError, match="lsb_bus"):
+        sdk.sensor_voltage_sensor_custom_device_init(1, value, 2, 3, 3, 7)
+    dispatch.assert_not_called()
+
+
+def test_valid_non_integer_inputs_and_output_placeholders(sdk, mocker):
+    dispatch = mocker.patch.object(sdk, "call_sdk_method", return_value=0)
+    sdk.create_group_component("Модель")
+    assert dispatch.call_args[0][1] == "Модель".encode()
+    sdk.destroy_sdk(False)
+    assert dispatch.call_args[0][1].value is False
+    sdk.sensor_voltage_sensor_custom_device_init(1, 1, -0.5, 1e-40, 3, 7)
+    sdk.device_model_list("servodrive", model_list="ignored\0value")
+    sdk.sensor_voltage_sensor_voltage(1, voltage=float("nan"))
