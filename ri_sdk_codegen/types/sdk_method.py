@@ -2,7 +2,7 @@ from functools import cached_property
 
 from pydantic import BaseModel, Field
 
-from ri_sdk_codegen.config import TYPES_MODULE_NAME
+from ri_sdk_codegen.codegen_params import TYPES_MODULE_NAME
 from ri_sdk_codegen.rendering.text_blocks import DescriptionBlock
 from ri_sdk_codegen.types.options_override import MethodOptions
 from ri_sdk_codegen.types.sdk_method_param import MethodParamSDK

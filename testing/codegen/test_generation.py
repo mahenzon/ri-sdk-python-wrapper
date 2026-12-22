@@ -6,13 +6,37 @@ import pytest
 import requests
 
 from ri_sdk_codegen.check_header import check_header
-from ri_sdk_codegen.codegen_params import CodegenParams
+from ri_sdk_codegen.codegen_params import CodegenParams, get_params
 from ri_sdk_codegen.crawl_for_urls import discover_methods
 from ri_sdk_codegen.doc_page_crawler import DocPageCrawler
 from ri_sdk_codegen.generate import check_inventory, generate, publish, read_pages
 from testing.conftest import API
 
 PAGES = CodegenParams().ri_sdk_pages_file_path
+
+
+def test_cli_preserves_defaults_and_explicit_paths(tmp_path):
+    assert get_params([]) == get_params(["--sort-methods"]) == CodegenParams()
+    pages = tmp_path / "pages.txt"
+    wrapper = tmp_path / "sdk.py"
+    params = get_params(
+        [
+            "--generate-sdk",
+            "--base-url",
+            "https://example.org/",
+            "--docs-entry-path",
+            "/api",
+            "--pages-urls-filepath",
+            str(pages),
+            "--output-py-script",
+            str(wrapper),
+        ]
+    )
+    assert params.docs_crawl_start_url == "https://example.org/api"
+    assert params.generate_sdk
+    assert not params.parse_docs
+    assert params.ri_sdk_pages_file_path == pages
+    assert params.output_py_script == wrapper
 
 
 def response(html, code=200):
@@ -75,6 +99,18 @@ def test_reject_duplicate_even_if_method_count_matches():
     names[-1] = names[0]
     with pytest.raises(ValueError, match="API mismatch"):
         check_inventory(names, API)
+
+
+def test_empty_description_does_not_consume_the_next_section(mocker):
+    html = """
+    <meta charset="utf-8"><h1>RI_SDK_InitSDK</h1>
+    <h2 id="описание-метода"></h2>
+    <h2 id="параметры-и-возвращаемые-значения"></h2>
+    <p>Parameter details.</p><table></table>
+    """
+    mocker.patch("requests.get", return_value=response(html))
+    with pytest.raises(ValueError, match="Empty method description"):
+        DocPageCrawler("https://example.org").prepare_method_sdk_info()
 
 
 @pytest.mark.parametrize(
