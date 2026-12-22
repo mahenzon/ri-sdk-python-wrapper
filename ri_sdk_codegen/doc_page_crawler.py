@@ -1,5 +1,6 @@
 import logging
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 import requests
@@ -46,14 +47,18 @@ class DocPageCrawler:
             raise ValueError(msg)
         return element
 
-    def _get_description_blocks(self, soup: BeautifulSoup) -> list[DescriptionBlock]:
-        heading = self._require_tag(soup.find("h2", id=DESCRIPTION_ID), "description")
-        blocks = []
+    def _section(self, soup: BeautifulSoup, section_id: str) -> Iterator[Tag]:
+        heading = self._require_tag(soup.find("h2", id=section_id), section_id)
         for tag in heading.next_siblings:
             if not isinstance(tag, Tag):
                 continue
             if tag.name == "h2":
-                break
+                return
+            yield tag
+
+    def _get_description_blocks(self, soup: BeautifulSoup) -> list[DescriptionBlock]:
+        blocks = []
+        for tag in self._section(soup, DESCRIPTION_ID):
             block = description_block(tag)
             if block:
                 blocks.append(block)
@@ -63,8 +68,11 @@ class DocPageCrawler:
         return blocks
 
     def _get_params(self, soup: BeautifulSoup) -> list[MethodParamSDK]:
-        heading = self._require_tag(soup.find("h2", id=PARAMETERS_ID), "parameters")
-        table = self._require_tag(heading.find_next_sibling("table"), "parameter table")
+        section = self._section(soup, PARAMETERS_ID)
+        table = self._require_tag(
+            next((tag for tag in section if tag.name == "table"), None),
+            "parameter table",
+        )
         params = []
         for row in table.find_all("tr")[1:]:  # Skip the header.
             cells = row.find_all("td")

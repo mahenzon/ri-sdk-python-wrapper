@@ -99,15 +99,22 @@ def test_reject_duplicate_even_if_method_count_matches():
         check_inventory(names, API)
 
 
-def test_empty_description_does_not_consume_the_next_section(mocker):
-    html = """
+@pytest.mark.parametrize(
+    ("description", "error"),
+    [
+        ("", "Empty method description"),
+        ("<p>Initialize.</p>", "Missing parameter table"),
+    ],
+)
+def test_missing_content_cannot_come_from_a_later_section(mocker, description, error):
+    html = f"""
     <meta charset="utf-8"><h1>RI_SDK_InitSDK</h1>
-    <h2 id="описание-метода"></h2>
+    <h2 id="описание-метода"></h2>{description}
     <h2 id="параметры-и-возвращаемые-значения"></h2>
-    <p>Parameter details.</p><table></table>
+    <h2>Examples</h2><p>Example.</p><table></table>
     """
     mocker.patch("requests.get", return_value=response(html))
-    with pytest.raises(ValueError, match="Empty method description"):
+    with pytest.raises(ValueError, match=error):
         DocPageCrawler("https://example.org").prepare_method_sdk_info()
 
 
