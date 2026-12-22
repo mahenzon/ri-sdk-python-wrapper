@@ -88,11 +88,16 @@ with RoboHand.connect(calibration=limits) as hand:
 
 `turn` adds signed degrees to the commanded position. `move_to` targets an
 angle from neutral. Both check cumulative limits before moving and take a
-percentage of maximum speed (1 to 100). `home()` sets the neutral pulse.
-Claw open and close target its maximum and minimum angles. Use one hardware
-session at a time and give it exclusive control of the SDK and PWM board.
-Closing stops the LED, resets **all** PWM channels and releases the SDK,
-including when a command raises an exception. The example scripts require
+percentage of maximum speed (1 to 100). A relative `turn(0)` sends no command
+and leaves the position unchanged. Use `home()` to set the neutral pulse or
+`move_to(0)` to target the neutral angle. Claw open and close target its maximum
+and minimum angles.
+
+Commands on one hand run one at a time, including calls from different threads.
+Each turn checks the position after the preceding command finishes. Use one
+hardware session at a time and give it exclusive control of the SDK and PWM
+board. Closing waits for an in-flight command, stops the LED, resets **all**
+PWM channels and releases the SDK, including when a command raises an exception. The example scripts require
 `--hardware` to move a real robot.
 
 ## Check the native installation
@@ -114,6 +119,13 @@ finally:
 
 Each method configures its native signature on first use. Pass
 `setup_methods_args=True` to check all 86 symbols on construction.
+Generated methods check integer inputs before calling the native library.
+Byte arguments such as `addr` and `reg` must fit in 0–255. Signed integer
+arguments, including descriptors, must fit in 32 bits. Passing a boolean,
+a non-integer or an out-of-range value for these inputs raises `ValueError`.
+The device may have stricter limits. For example, `RoboHand.connect()`
+accepts I²C addresses from `0x08` through `0x77`.
+
 A failed SDK call raises `ri_sdk.exceptions.MethodCallError` with the method,
 numeric code and vendor message. The original bytes remain available.
 

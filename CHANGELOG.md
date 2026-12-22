@@ -1,4 +1,12 @@
-# RI SDK 1.2.0
+# RI SDK changelog
+
+## 1.2.1 (unreleased)
+
+- Serialize commands on each RoboHand. Concurrent turns now check the latest completed position against the joint limits. Closing waits for an in-flight command.
+- Make relative `turn(0)` leave the joint untouched, even before its first move or after an error. Use `home()` or `move_to(0)` to request neutral.
+- Reject out-of-range byte and signed 32-bit inputs before native dispatch. Invalid I²C addresses, register values and descriptors can no longer wrap to a different value.
+
+## 1.2.0
 
 - Refresh all 86 Python bindings from the current RoboIntellect documentation. The generator now rejects wrong redirects, missing methods, duplicate names and unreviewed parameter changes before replacing files.
 - Correct the native signatures against Linux RI SDK 1.0.0.405. Methods configure their signatures on first use. Eager setup is still available.
