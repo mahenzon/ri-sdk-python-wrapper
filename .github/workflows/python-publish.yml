@@ -22,6 +22,8 @@ jobs:
           uv venv
           uv pip install --no-deps dist/*.whl
           .venv/bin/python -I -c 'import os, ri_sdk; assert ri_sdk.__version__ == os.environ["GITHUB_REF_NAME"]'
+          .venv/bin/python -I examples/robohand-class-example.py
+          .venv/bin/python -I examples/robohand-example.py
       - uses: actions/upload-artifact@v4
         with:
           name: distributions
@@ -48,4 +50,4 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes dist/*
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --notes-from-tag dist/*

@@ -118,6 +118,7 @@ path = "ri_sdk/__about__.py"
 include = [
     "/ri_sdk",
     "/examples",
+    "/CHANGELOG.md",
 ]
 
 [tool.hatch.build.targets.wheel]

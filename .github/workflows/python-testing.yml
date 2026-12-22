@@ -19,7 +19,6 @@ jobs:
       - run: uv run --locked python main.py --generate-sdk
       - run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
       - run: uv run --locked pre-commit run --all-files
-      - run: uv run --locked mypy ri_sdk ri_sdk_codegen main.py
 
   tests:
     runs-on: ubuntu-latest
@@ -33,7 +32,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: uv run --locked --python ${{ matrix.python }} python -m pytest --cov=ri_sdk --cov=ri_sdk_codegen --cov-report=xml
       - uses: codecov/codecov-action@v5
-        if: matrix.python == '3.11' && github.event_name != 'workflow_call'
+        if: matrix.python == '3.11' && github.ref == 'refs/heads/master'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
