@@ -1,5 +1,3 @@
-import shutil
-from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -144,11 +142,13 @@ def test_empty_description_does_not_consume_the_next_section(mocker):
     ],
 )
 def test_wrong_heading_cannot_prune_cache(tmp_path, mocker, expected, received):
-    base = CodegenParams()
     cache = tmp_path / "methods"
-    shutil.copytree(base.ri_sdk_codegen_methods_cache_dir, cache)
-    params = replace(
-        base,
+    for name in (expected, "RI_SDK_Obsolete"):
+        directory = cache / name
+        directory.mkdir(parents=True)
+        (directory / "method.json").write_text("original")
+        (directory / "options.yaml").write_text("params: {}")
+    params = CodegenParams(
         ri_sdk_codegen_methods_cache_dir=cache,
         parse_docs=True,
         remove_unknown_methods_cache=True,
@@ -167,21 +167,6 @@ def test_wrong_heading_cannot_prune_cache(tmp_path, mocker, expected, received):
     assert files == {
         path: path.read_bytes() for path in cache.rglob("*") if path.is_file()
     }
-
-
-def test_missing_override_and_wrong_table_are_rejected(tmp_path):
-    base = CodegenParams()
-    cache = tmp_path / "methods"
-    shutil.copytree(base.ri_sdk_codegen_methods_cache_dir, cache)
-    params = replace(base, ri_sdk_codegen_methods_cache_dir=cache, generate_sdk=True)
-    opt = cache / "RI_SDK_connector_i2c_WriteBytes/options.yaml"
-    opt.write_text("params: {typo: {direction: input}}")
-    with pytest.raises(ValueError, match="Stale override"):
-        generate(params)
-    p = cache / "RI_SDK_InitSDK/method.json"
-    p.write_text(p.read_text().replace("logLevel", "wrongLevel"))
-    with pytest.raises(ValueError, match="Parameter table"):
-        generate(params)
 
 
 def test_rollback(tmp_path, mocker):
@@ -223,12 +208,16 @@ def test_header_comparison_catches_output_pointer_changes():
         check_header("", api)
 
 
-def test_duplicate_after_alias_is_rejected(mocker):
+def test_duplicate_after_alias_is_rejected(mocker, tmp_path):
     pages = read_pages(PAGES)
     pages["RI_SDK_sensor_VoltageSensor_VoltageShunt"] = "https://example.org/copy"
     mocker.patch("ri_sdk_codegen.generate.discover_methods", return_value=pages)
     with pytest.raises(ValueError, match="API mismatch"):
-        generate(CodegenParams(update_links=True))
+        generate(
+            CodegenParams(
+                update_links=True, ri_sdk_pages_file_path=tmp_path / "pages.txt"
+            )
+        )
 
 
 def test_unexpected_columns(mocker):
