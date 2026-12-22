@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from contextlib import ExitStack
 from dataclasses import dataclass, field
-from threading import Lock
+from threading import Lock, RLock
 from typing import TYPE_CHECKING, Union
 
 from ri_sdk import contrib
@@ -64,39 +64,45 @@ class Servo:
     @property
     def angle(self) -> int | None:
         """Last commanded angle relative to neutral, unknown until the first motion."""
-        return self._angle
+        with self._hand._lock:
+            return self._angle
 
     def home(self) -> None:
-        self._hand._ensure_open()
-        self._angle = None
-        self._hand._sdk.exec_servo_drive_turn_by_pulse(
-            self._descriptor,
-            self._calibration.neutral_pulse,
-        )
-        self._angle = 0
+        with self._hand._lock:
+            self._hand._ensure_open()
+            self._angle = None
+            self._hand._sdk.exec_servo_drive_turn_by_pulse(
+                self._descriptor,
+                self._calibration.neutral_pulse,
+            )
+            self._angle = 0
 
     def turn(self, angle: int, speed: int = 30) -> None:
         """Move by signed degrees at 1-100% speed. Home before the first move."""
-        _check("angle", angle, -219, 219)
-        self.move_to((self._angle or 0) + angle, speed)
+        with self._hand._lock:
+            _check("angle", angle, -219, 219)
+            self.move_to((self._angle or 0) + angle, speed)
 
     def move_to(self, angle: int, speed: int = 30) -> None:
         """Move to a calibrated angle. Zero is neutral."""
-        self._hand._ensure_open()
-        _check("speed", speed, 1, 100)
-        _check("angle", angle, self._calibration.min_angle, self._calibration.max_angle)
-        if self._angle is None:
-            self.home()
-        delta = angle - (self._angle or 0)
-        if delta:
-            # After an interrupted motion we must establish neutral again.
-            self._angle = None
-            self._hand._sdk.exec_servo_drive_turn_with_relative_speed(
-                self._descriptor,
-                delta,
-                speed,
+        with self._hand._lock:
+            self._hand._ensure_open()
+            _check("speed", speed, 1, 100)
+            _check(
+                "angle", angle, self._calibration.min_angle, self._calibration.max_angle
             )
-            self._angle = angle
+            if self._angle is None:
+                self.home()
+            delta = angle - (self._angle or 0)
+            if delta:
+                # After an interrupted motion we must establish neutral again.
+                self._angle = None
+                self._hand._sdk.exec_servo_drive_turn_with_relative_speed(
+                    self._descriptor,
+                    delta,
+                    speed,
+                )
+                self._angle = angle
 
 
 class Claw(Servo):
@@ -115,23 +121,25 @@ class RGBLed:
 
     @property
     def color(self) -> tuple[int, int, int]:
-        return self._color
+        with self._hand._lock:
+            return self._color
 
     @color.setter
     def color(self, value: tuple[int, int, int]) -> None:
-        self._hand._ensure_open()
-        red, green, blue = value
-        for channel in (red, green, blue):
-            _check("RGB channel", channel, 0, 255)
-        self._hand._sdk.exec_rgb_led_single_pulse(
-            self._descriptor,
-            red,
-            green,
-            blue,
-            duration=0,
-            run_async=True,
-        )
-        self._color = red, green, blue
+        with self._hand._lock:
+            self._hand._ensure_open()
+            red, green, blue = value
+            for channel in (red, green, blue):
+                _check("RGB channel", channel, 0, 255)
+            self._hand._sdk.exec_rgb_led_single_pulse(
+                self._descriptor,
+                red,
+                green,
+                blue,
+                duration=0,
+                run_async=True,
+            )
+            self._color = red, green, blue
 
 
 def _create(sdk: SDK, cleanup: ExitStack, group: str, device: str, model: str) -> int:
@@ -170,6 +178,9 @@ class RoboHand:
     ) -> None:
         self._sdk = sdk
         self._cleanup = cleanup
+        # A relative turn can call move_to() and home() under the same lock.
+        # Hold it through native dispatch and the corresponding state update.
+        self._lock = RLock()
         self._closed = False
         led = _create(sdk, cleanup, "executor", "led", "ky016")
         sdk.link_led_to_controller(led, pwm, 15, 14, 13)
@@ -225,13 +236,15 @@ class RoboHand:
             raise RuntimeError(msg)
 
     def close(self) -> None:
-        if not self._closed:
-            self._closed = True
-            self._cleanup.close()
+        with self._lock:
+            if not self._closed:
+                self._closed = True
+                self._cleanup.close()
 
     def __enter__(self) -> RoboHand:
-        self._ensure_open()
-        return self
+        with self._lock:
+            self._ensure_open()
+            return self
 
     def __exit__(
         self,
