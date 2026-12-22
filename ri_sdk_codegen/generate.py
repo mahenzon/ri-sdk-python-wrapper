@@ -10,11 +10,12 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import yaml
 from mako.template import Template
+from pydantic import ValidationError
 
 from ri_sdk_codegen.codegen_params import BASE_DIR, CodegenParams
 from ri_sdk_codegen.crawl_for_urls import discover_methods
 from ri_sdk_codegen.doc_page_crawler import DocPageCrawler
-from ri_sdk_codegen.types import MethodParamSDK, MethodSDK, MethodsOptions
+from ri_sdk_codegen.types import MethodSDK, MethodsOptions
 from ri_sdk_codegen.types.options_override import MethodOptions
 
 log = logging.getLogger(__name__)
@@ -55,13 +56,6 @@ def validate_method(method: MethodSDK, spec: dict[str, str]) -> None:
     if table != spec["table"]:
         msg = f"Parameter table changed for {method.name}: {table}"
         raise ValueError(msg)
-    for param in method.params:
-        expected = MethodParamSDK.from_info(
-            param.name, param.shared_object_type, param.description
-        )
-        if param != expected:
-            msg = f"Inconsistent parameter type for {method.name}.{param.name}"
-            raise ValueError(msg)
     for name, opt in method.options.params.items():
         if name not in method.params_by_names or (
             opt.auto_len and opt.auto_len not in method.params_by_names
@@ -131,6 +125,21 @@ def resolve_pages(
     return pages, symbols
 
 
+def read_cached_method(source: Path, symbol: str, expected_url: str | None) -> MethodSDK:
+    try:
+        method = MethodSDK.model_validate_json(source.read_bytes())
+    except ValidationError as exc:
+        msg = f"Invalid cache in {source}. Refresh with --parse-docs.\n{exc}"
+        raise ValueError(msg) from exc
+    if method.name != symbol:
+        msg = f"{source}: expected {symbol}, received {method.name}"
+        raise ValueError(msg)
+    if expected_url is not None and method.url != expected_url:
+        msg = f"Stale cached URL for {symbol}. Refresh with --parse-docs."
+        raise ValueError(msg)
+    return method
+
+
 def load_methods(
     params: CodegenParams,
     api: Inventory,
@@ -153,12 +162,9 @@ def load_methods(
             # Keep raw prose in the cache so edits and removals work offline.
             files[source] = method.model_dump_json(indent=2) + "\n"
         else:
-            method = MethodSDK.model_validate_json(source.read_bytes())
-            if method.name != symbol:
-                raise ValueError(source)
-            if params.generate_sdk and method.url != url:
-                msg = f"Stale cached URL for {symbol}. Refresh with --parse-docs."
-                raise ValueError(msg)
+            method = read_cached_method(
+                source, symbol, url if params.generate_sdk else None
+            )
         if symbol in rules.descriptions:
             method.description_blocks = rules.descriptions[symbol]
         override = directory / "options.yaml"

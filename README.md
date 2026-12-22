@@ -179,9 +179,11 @@ one, so they require that symbol on partial installations.
 
 Keep spelling corrections and description overrides in
 `.ri_sdk_codegen/options.yaml` and per-method input overrides next to the cached JSON.
-The cache retains the vendor's original descriptions. Both offline and online
-generation apply the current overrides. If method URLs change, refresh the
-cache with `--parse-docs` before generating offline. Cleanup only removes
+The cache retains the vendor's original descriptions and C parameter types.
+The generator derives Python types, ctypes and pointer flags at load time.
+Both offline and online generation apply the current overrides. If method URLs
+change or you have an older local cache, refresh it with `--parse-docs`
+before generating offline. Cleanup only removes
 obsolete result modules that carry the generator's marker.
 Only use `--remove-unknown-methods-cache` after reviewing intentional removals.
 The flag preserves handwritten options. Run pre-commit separately to check the final tree.

@@ -1,65 +1,66 @@
-from functools import cached_property
-from typing import TypeGuard
+"""Store the vendor's declaration and derive its Python representation."""
 
-from pydantic import BaseModel
+from functools import cached_property
+from typing import Literal, NamedTuple
+
+from pydantic import BaseModel, field_validator
 
 from ri_sdk_codegen.rendering.render_helpers import create_param_python_name
-from ri_sdk_codegen.types.constants import (
-    KNOWN_TYPES,
-    SERVICE_PARAMS_NAMES,
-    TYPES_TO_C_TYPE_MAP,
-    TYPES_TO_PYTHON_TYPE_MAP,
-    KnownCPythonTypes,
-    KnownPythonTypes,
-    KnownSharedTypesType,
-)
+
+PythonType = Literal["bool", "int", "float", "str", "bytes"]
+CType = Literal["c_bool", "c_uint8", "c_int", "c_float", "c_char_p", "c_ulonglong"]
 
 
-def is_known_shared_type(value: str) -> TypeGuard[KnownSharedTypesType]:
-    return value in KNOWN_TYPES
+class BindingType(NamedTuple):
+    python: PythonType
+    ctype: CType
 
 
-class BaseParam(BaseModel):
+# Documentation types describe the public inputs and results. The reviewed
+# inventory separately specifies the actual native ABI, including exceptions.
+BINDINGS = {
+    "bool (тип C)": BindingType("bool", "c_bool"),
+    "uint8_t (тип C)": BindingType("int", "c_uint8"),
+    "int (тип C)": BindingType("int", "c_int"),
+    "*int (тип C)": BindingType("int", "c_int"),
+    "float (тип C)": BindingType("float", "c_float"),
+    "*float (тип C)": BindingType("float", "c_float"),
+    "char[] (тип C)": BindingType("str", "c_char_p"),
+    "char[1000] (тип C)": BindingType("str", "c_char_p"),
+    "*long long unsigned (тип C)": BindingType("bytes", "c_ulonglong"),
+    "*long long unsigned[len] (тип C)": BindingType("bytes", "c_ulonglong"),
+}
+
+
+class MethodParamSDK(BaseModel, extra="forbid"):
     name: str
-    python_type: KnownPythonTypes
-    py_ctype: KnownCPythonTypes
-    shared_object_type: KnownSharedTypesType
+    shared_object_type: str
     description: str
 
+    @field_validator("shared_object_type")
+    @classmethod
+    def validate_shared_type(cls, value: str) -> str:
+        if value not in BINDINGS:
+            msg = f"Unrecognized shared_object_type: {value!r}"
+            raise ValueError(msg)
+        return value
 
-class MethodParamSDK(BaseParam):
-    is_pointer: bool = False
-    pointer_py_ctype: str = "POINTER"
+    @property
+    def python_type(self) -> PythonType:
+        return BINDINGS[self.shared_object_type].python
+
+    @property
+    def py_ctype(self) -> CType:
+        return BINDINGS[self.shared_object_type].ctype
+
+    @property
+    def is_pointer(self) -> bool:
+        return self.shared_object_type.startswith("*")
 
     @cached_property
     def py_name(self) -> str:
         return create_param_python_name(self.name)
 
-    @cached_property
+    @property
     def is_service_param(self) -> bool:
-        return self.name in SERVICE_PARAMS_NAMES
-
-    @classmethod
-    def from_info(
-        cls,
-        name: str,
-        shared_object_type: str,
-        description: str,
-    ) -> "MethodParamSDK":
-        is_pointer = False
-        if shared_object_type.startswith("*"):
-            is_pointer = True
-        if not is_known_shared_type(shared_object_type):
-            msg = f"Unrecognized shared_object_type: {shared_object_type!r}"
-            raise ValueError(msg)
-
-        py_ctype = TYPES_TO_C_TYPE_MAP[shared_object_type]
-        python_type = TYPES_TO_PYTHON_TYPE_MAP[shared_object_type]
-        return cls(
-            name=name,
-            py_ctype=py_ctype,
-            python_type=python_type,
-            shared_object_type=shared_object_type,
-            description=description,
-            is_pointer=is_pointer,
-        )
+        return self.name in {"errorCode", "errorText"}

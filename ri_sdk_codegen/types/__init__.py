@@ -4,6 +4,6 @@ __all__ = (
     "MethodParamSDK",
 )
 
-from .methods_options import MethodsOptions
+from .options_override import MethodsOptions
 from .sdk_method import MethodSDK
 from .sdk_method_param import MethodParamSDK

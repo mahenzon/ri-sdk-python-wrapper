@@ -30,75 +30,43 @@
   "params": [
     {
       "name": "descriptor",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Дескриптор компонента датчика тока, напряжения и мощности",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Дескриптор компонента датчика тока, напряжения и мощности"
     },
     {
       "name": "lsbBus",
-      "python_type": "float",
-      "py_ctype": "c_float",
       "shared_object_type": "float (тип C)",
-      "description": "Значение младшего бита напряжения на шине (Вольт)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Значение младшего бита напряжения на шине (Вольт)"
     },
     {
       "name": "lsbShunt",
-      "python_type": "float",
-      "py_ctype": "c_float",
       "shared_object_type": "float (тип C)",
-      "description": "Значение младшего бита напряжения на шунте (Вольт)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Значение младшего бита напряжения на шунте (Вольт)"
     },
     {
       "name": "shuntResist",
-      "python_type": "float",
-      "py_ctype": "c_float",
       "shared_object_type": "float (тип C)",
-      "description": "Сопротивление шунта (Ом)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Сопротивление шунта (Ом)"
     },
     {
       "name": "regVoltageShunt",
-      "python_type": "int",
-      "py_ctype": "c_uint8",
       "shared_object_type": "uint8_t (тип C)",
-      "description": "Номер регистра для чтения напряжения на шунте",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Номер регистра для чтения напряжения на шунте"
     },
     {
       "name": "regVoltageBus",
-      "python_type": "int",
-      "py_ctype": "c_uint8",
       "shared_object_type": "uint8_t (тип C)",
-      "description": "Номер регистра для чтения напряжения на шине",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Номер регистра для чтения напряжения на шине"
     },
     {
       "name": "errorText",
-      "python_type": "str",
-      "py_ctype": "c_char_p",
       "shared_object_type": "char[1000] (тип C)",
-      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)"
     },
     {
       "name": "errorCode",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Код ошибки",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Код ошибки"
     }
   ]
 }

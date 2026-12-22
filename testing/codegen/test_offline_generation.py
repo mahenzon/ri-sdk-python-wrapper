@@ -51,7 +51,13 @@ def test_cleanup_preserves_handwritten_results(offline):
 
 @pytest.mark.parametrize(
     ("field", "value"),
-    [("py_ctype", "c_int"), ("python_type", "int"), ("is_pointer", False)],
+    [
+        ("py_ctype", "c_int"),
+        ("python_type", "int"),
+        ("is_pointer", False),
+        ("pointer_py_ctype", "POINTER"),
+        ("shared_object_type", "unknown"),
+    ],
 )
 def test_inconsistent_cached_types_are_rejected(offline, tmp_path, field, value):
     cache = tmp_path / "methods"
@@ -61,8 +67,9 @@ def test_inconsistent_cached_types_are_rejected(offline, tmp_path, field, value)
     buf = next(p for p in data["params"] if p["name"] == "buf")
     buf[field] = value
     path.write_text(json.dumps(data))
-    with pytest.raises(ValueError, match=r"ReadBytes\.buf"):
+    with pytest.raises(ValueError, match="ReadBytes") as exc:
         generate(replace(offline, ri_sdk_codegen_methods_cache_dir=cache))
+    assert field in str(exc.value)
     assert not offline.output_py_script.exists()
 
 

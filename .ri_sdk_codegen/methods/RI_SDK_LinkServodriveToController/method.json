@@ -18,48 +18,28 @@
   "params": [
     {
       "name": "descriptor",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Дескриптор сервопривода, который будет подключаться к ШИМ",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Дескриптор сервопривода, который будет подключаться к ШИМ"
     },
     {
       "name": "pwm",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Дескриптор ШИМ, к которому будет подключаться сервопривод",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Дескриптор ШИМ, к которому будет подключаться сервопривод"
     },
     {
       "name": "port",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Порт подключения",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Порт подключения"
     },
     {
       "name": "errorText",
-      "python_type": "str",
-      "py_ctype": "c_char_p",
       "shared_object_type": "char[1000] (тип C)",
-      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)"
     },
     {
       "name": "errorCode",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Код ошибки",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Код ошибки"
     }
   ]
 }

@@ -142,7 +142,7 @@ class DocPageCrawler:
         param_description = table_row[self.param_description_col_idx].get_text(
             strip=True,
         )
-        return MethodParamSDK.from_info(
+        return MethodParamSDK(
             name=param_name,
             shared_object_type=param_shared_object_type,
             description=param_description,

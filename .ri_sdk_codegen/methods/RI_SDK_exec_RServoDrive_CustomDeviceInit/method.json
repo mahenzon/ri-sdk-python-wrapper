@@ -30,66 +30,38 @@
   "params": [
     {
       "name": "descriptor",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Дескриптор компонента сервопривода, который будет инициализирован",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Дескриптор компонента сервопривода, который будет инициализирован"
     },
     {
       "name": "minPulseClockwise",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Минимальное значение импульса (микросекунды) для поворота по часовой",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Минимальное значение импульса (микросекунды) для поворота по часовой"
     },
     {
       "name": "maxPulseClockwise",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Максимальное значение импульса (микросекунды) для поворота по часовой",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Максимальное значение импульса (микросекунды) для поворота по часовой"
     },
     {
       "name": "minPulseCounterClockwise",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Минимальное значение импульса (микросекунды) для поворота против часовой",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Минимальное значение импульса (микросекунды) для поворота против часовой"
     },
     {
       "name": "maxPulseCounterClockwise",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Максимальное значение импульса (микросекунды) для поворота против часовой",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Максимальное значение импульса (микросекунды) для поворота против часовой"
     },
     {
       "name": "errorText",
-      "python_type": "str",
-      "py_ctype": "c_char_p",
       "shared_object_type": "char[1000] (тип C)",
-      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Текст ошибки (передается как параметр, если происходит ошибка метод записывает в этот параметр текст ошибки)"
     },
     {
       "name": "errorCode",
-      "python_type": "int",
-      "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Код ошибки",
-      "is_pointer": false,
-      "pointer_py_ctype": "POINTER"
+      "description": "Код ошибки"
     }
   ]
 }
