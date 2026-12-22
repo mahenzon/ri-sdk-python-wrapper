@@ -36,7 +36,7 @@ def run(sdk: RoboIntellectSDK | SimulatedSDK) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--hardware", action="store_true", help="Move a connected robot")
     run(
         RoboIntellectSDK(contrib.get_lib())

@@ -1,6 +1,8 @@
 import runpy
 import sys
+from copy import copy
 from pathlib import Path
+from types import SimpleNamespace
 from typing import NoReturn
 from unittest.mock import call
 
@@ -197,3 +199,40 @@ def test_example_simulation(name, mocker, monkeypatch):
     path = Path(__file__).resolve().parents[2] / "examples" / name
     runpy.run_path(str(path), run_name="__main__")
     library.assert_not_called()
+
+
+@pytest.mark.parametrize("joint", ["base", "claw", "pull", "arm"])
+def test_hand_calibration_rejects_unvalidated_joints(joint):
+    invalid = SimpleNamespace(neutral_pulse=9000, min_angle=-900, max_angle=900)
+    with pytest.raises(TypeError, match=joint):
+        HandCalibration(**{joint: invalid})
+
+
+def test_invalid_hand_calibration_rejected_before_hardware_access(mocker):
+    library = mocker.patch("ri_sdk.contrib.get_lib", side_effect=AssertionError)
+    with pytest.raises(TypeError, match="HandCalibration"):
+        RoboHand.connect(calibration={})
+    library.assert_not_called()
+
+
+def test_live_handles_do_not_duplicate_state():
+    with RoboHand.simulated() as hand:
+        for handle in (hand, hand.base, hand.claw, hand.led):
+            with pytest.raises(TypeError, match="cop"):
+                copy(handle)
+
+
+@pytest.mark.parametrize("name", ["robohand-example.py", "robohand-class-example.py"])
+def test_example_requires_full_hardware_flag(name, mocker, monkeypatch):
+    library = mocker.patch("ri_sdk.contrib.get_lib", side_effect=AssertionError)
+    path = Path(__file__).resolve().parents[2] / "examples" / name
+    monkeypatch.setattr(sys, "argv", [name, "--hard"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(path), run_name="__main__")
+    usage_error = 2
+    assert exc.value.code == usage_error
+    library.assert_not_called()
+    monkeypatch.setattr(sys, "argv", [name, "--hardware"])
+    with pytest.raises(AssertionError):
+        runpy.run_path(str(path), run_name="__main__")
+    library.assert_called_once_with()

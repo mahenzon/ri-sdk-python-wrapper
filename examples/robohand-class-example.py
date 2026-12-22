@@ -20,7 +20,7 @@ def run(hand: RoboHand) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--hardware", action="store_true", help="Move a connected robot")
     hardware = parser.parse_args().hardware
     with RoboHand.connect() if hardware else RoboHand.simulated() as robot:

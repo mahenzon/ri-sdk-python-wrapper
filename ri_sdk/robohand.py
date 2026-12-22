@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-from contextlib import ExitStack
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field
 from threading import Lock, RLock
-from typing import TYPE_CHECKING, Union
+from types import TracebackType
+from typing import NoReturn, Union
 
 from ri_sdk import contrib
 from ri_sdk.exceptions import MethodCallError
 from ri_sdk.sdk_wrapper import RoboIntellectSDK
 from ri_sdk.simulation import SimulatedSDK
-
-if TYPE_CHECKING:
-    from types import TracebackType
 
 SDK = Union[RoboIntellectSDK, SimulatedSDK]
 _native_session = Lock()
@@ -51,8 +50,20 @@ class HandCalibration:
     pull: Calibration = field(default_factory=lambda: Calibration(2000, -45, 45))
     arm: Calibration = field(default_factory=lambda: Calibration(1000, -45, 45))
 
+    def __post_init__(self) -> None:
+        for joint in ("base", "claw", "pull", "arm"):
+            if not isinstance(getattr(self, joint), Calibration):
+                msg = f"{joint} must be a Calibration"
+                raise TypeError(msg)
 
-class Servo:
+
+class _LiveHandle:
+    def __copy__(self) -> NoReturn:
+        msg = "Cannot copy a live RoboHand or component. Use the original handle."
+        raise TypeError(msg)
+
+
+class Servo(_LiveHandle):
     def __init__(
         self, hand: RoboHand, descriptor: int, calibration: Calibration
     ) -> None:
@@ -68,14 +79,16 @@ class Servo:
             return self._angle
 
     def home(self) -> None:
-        with self._hand._lock:
-            self._hand._ensure_open()
-            self._angle = None
-            self._hand._sdk.exec_servo_drive_turn_by_pulse(
-                self._descriptor,
-                self._calibration.neutral_pulse,
-            )
-            self._angle = 0
+        with self._hand._command():
+            self._home()
+
+    def _home(self) -> None:
+        self._angle = None
+        self._hand._sdk.exec_servo_drive_turn_by_pulse(
+            self._descriptor,
+            self._calibration.neutral_pulse,
+        )
+        self._angle = 0
 
     def turn(self, angle: int, speed: int = 30) -> None:
         """Move by signed degrees at 1-100% speed. A zero turn never moves."""
@@ -86,8 +99,7 @@ class Servo:
         self._move(angle, speed, relative=False)
 
     def _move(self, angle: int, speed: int, *, relative: bool) -> None:
-        with self._hand._lock:
-            self._hand._ensure_open()
+        with self._hand._command():
             _check("speed", speed, 1, 100)
             if relative:
                 _check("angle", angle, -219, 219)
@@ -98,7 +110,7 @@ class Servo:
                 "angle", angle, self._calibration.min_angle, self._calibration.max_angle
             )
             if self._angle is None:
-                self.home()
+                self._home()
             delta = angle - (self._angle or 0)
             if delta:
                 # After an interrupted motion we must establish neutral again.
@@ -119,7 +131,7 @@ class Claw(Servo):
         self.move_to(self._calibration.min_angle, speed)
 
 
-class RGBLed:
+class RGBLed(_LiveHandle):
     def __init__(self, hand: RoboHand, descriptor: int) -> None:
         self._hand = hand
         self._descriptor = descriptor
@@ -132,8 +144,7 @@ class RGBLed:
 
     @color.setter
     def color(self, value: tuple[int, int, int]) -> None:
-        with self._hand._lock:
-            self._hand._ensure_open()
+        with self._hand._command():
             red, green, blue = value
             for channel in (red, green, blue):
                 _check("RGB channel", channel, 0, 255)
@@ -172,7 +183,7 @@ def _connect_pwm(sdk: SDK, cleanup: ExitStack, adapter: str | None, address: int
     raise RuntimeError(msg)
 
 
-class RoboHand:
+class RoboHand(_LiveHandle):
     """Own one SDK session. Use connect() as a context manager."""
 
     def __init__(
@@ -184,9 +195,9 @@ class RoboHand:
     ) -> None:
         self._sdk = sdk
         self._cleanup = cleanup
-        # A move can call home() under the same lock.
-        # Hold it through native dispatch and the corresponding state update.
+        # A callback may read state, but must not interrupt a command or close.
         self._lock = RLock()
+        self._command_active = False
         self._closed = False
         led = _create(sdk, cleanup, "executor", "led", "ky016")
         sdk.link_led_to_controller(led, pwm, 15, 14, 13)
@@ -213,6 +224,9 @@ class RoboHand:
         calibration: HandCalibration = HandCalibration(),
     ) -> RoboHand:
         """Open hardware or use the supplied SDK, including SimulatedSDK."""
+        if not isinstance(calibration, HandCalibration):
+            msg = "calibration must be a HandCalibration"
+            raise TypeError(msg)
         _check("I2C address", address, 0x08, 0x77)
         if adapter not in (None, "ch341", "cp2112"):
             msg = "Expected adapter ch341 or cp2112"
@@ -236,20 +250,34 @@ class RoboHand:
     def simulated(cls, *, calibration: HandCalibration = HandCalibration()) -> RoboHand:
         return cls.connect(sdk=SimulatedSDK(), calibration=calibration)
 
-    def _ensure_open(self) -> None:
+    def _ensure_available(self) -> None:
         if self._closed:
             msg = "RoboHand is closed"
             raise RuntimeError(msg)
+        if self._command_active:
+            msg = "A RoboHand command is already in progress"
+            raise RuntimeError(msg)
+
+    @contextmanager
+    def _command(self) -> Iterator[None]:
+        with self._lock:
+            self._ensure_available()
+            self._command_active = True
+            try:
+                yield
+            finally:
+                self._command_active = False
 
     def close(self) -> None:
         with self._lock:
             if not self._closed:
+                self._ensure_available()
                 self._closed = True
                 self._cleanup.close()
 
     def __enter__(self) -> RoboHand:
         with self._lock:
-            self._ensure_open()
+            self._ensure_available()
             return self
 
     def __exit__(

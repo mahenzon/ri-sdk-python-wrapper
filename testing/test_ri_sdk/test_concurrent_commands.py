@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
+from unittest.mock import patch
 
 import pytest
 
@@ -79,3 +80,46 @@ def test_close_waits_for_in_flight_commands():
         assert not sdk.active
         with pytest.raises(RuntimeError, match="closed"):
             hand.arm.turn(1)
+
+
+def test_reentrant_turn_cannot_change_the_cached_position():
+    sdk = SimulatedSDK()
+    limits = HandCalibration(base=Calibration(1500, -20, 20))
+    first_angle = 15
+    turn = sdk.exec_servo_drive_turn_with_relative_speed
+    with RoboHand.connect(sdk=sdk, calibration=limits) as hand:
+
+        def callback(*args: int) -> None:
+            turn(*args)
+            if args[1] == first_angle:
+                with pytest.raises(RuntimeError, match="in progress"):
+                    hand.base.turn(10)
+
+        with patch.object(
+            sdk, "exec_servo_drive_turn_with_relative_speed", side_effect=callback
+        ):
+            hand.base.turn(first_angle)
+        assert hand.base.angle == first_angle
+        hand.base.move_to(-20)
+        assert sdk.commands[-3:] == [
+            ("pulse", 3, (1500,)),
+            ("turn", 3, (15, 30)),
+            ("turn", 3, (-35, 30)),
+        ]
+
+
+def test_reentrant_close_during_homing_keeps_descriptors_alive(mocker):
+    sdk = SimulatedSDK()
+    with RoboHand.connect(sdk=sdk) as hand:
+
+        def close_during_pulse(*_args: int) -> None:
+            with pytest.raises(RuntimeError, match="in progress"):
+                hand.close()
+            assert sdk.active
+
+        mocker.patch.object(
+            sdk, "exec_servo_drive_turn_by_pulse", side_effect=close_during_pulse
+        )
+        hand.base.turn(5)
+        assert sdk.commands[-1] == ("turn", 3, (5, 30))
+    assert not sdk.active
