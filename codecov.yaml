@@ -21,4 +21,3 @@ comment:
   require_changes: no
   branches:
     - master
-  after_n_builds: 6  # 6 python versions for now: 3.7..3.12

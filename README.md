@@ -152,6 +152,9 @@ Install [uv](https://docs.astral.sh/uv/) and use Python 3.11 or newer for develo
 The runtime has no third-party Python dependencies. Hatchling builds both distributions.
 The generator and pre-commit use the same locked Ruff version for formatting.
 
+CI runs the full suite on Python 3.11–3.15 and the runtime tests on 3.7–3.10.
+When adding a Python version, update both the test matrix and the PyPI classifiers.
+
 ```sh
 uv sync --locked
 uv run python main.py --generate-sdk
