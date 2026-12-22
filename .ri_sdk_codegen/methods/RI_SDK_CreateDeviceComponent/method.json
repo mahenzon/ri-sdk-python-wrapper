@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_CreateDeviceComponent",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateDeviceComponent",
+  "url": "https://robointellect.ru/docs/180",
   "description_blocks": [
     {
       "values": [
@@ -22,7 +22,7 @@
     },
     {
       "values": [
-        "i2c_adapter - i2c адаптер ",
+        "i2c_adapter - i2c адаптер",
         "pwm - ШИМ модулятор",
         "servodrive - сервопривод",
         "servodrive_rotate - сервопривод вращения",

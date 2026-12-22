@@ -12,7 +12,7 @@ RI_SDK_CODEGEN_METHODS_CACHE_DIR = RI_SDK_CODEGEN_DIR / "methods"
 
 ALL_RI_SDK_PAGES_FILENAME = "ri_sdk_pages.txt"
 RI_SDK_PAGES_FILEPATH = RI_SDK_CODEGEN_DIR / ALL_RI_SDK_PAGES_FILENAME
-URL_BASE = "https://docs.robointellect.ru"
+URL_BASE = "https://robointellect.ru"
 
 ROBOINTELLECT_BASE_SDK_FILENAME = "sdk_wrapper/robointellect_sdk.py"
 ROBOINTELLECT_SDK_OUTPUT_FILEPATH = Path(
@@ -34,7 +34,7 @@ MAKO_TEMPLATE_RI_SDK_METHOD_RETURN_TYPE_FILEPATH = (
 MAKO_TEMPLATE_RI_SDK_METHOD_RETURN_TYPES_INIT_FILEPATH = (
     TEMPLATE_FOLDER_DIR / MAKO_TEMPLATE_RI_SDK_METHOD_RETURN_TYPES_INIT_FILENAME
 )
-DOCS_ENTRY_PATH = "/docs/category/ri-sdk-api"
+DOCS_ENTRY_PATH = "/docs/172"
 
 parser = argparse.ArgumentParser(
     description="Generate SDK for RI SDK based on docs.",
@@ -42,12 +42,12 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "--update-links",
     action="store_true",
-    help="Update links (default: False). Crawls RI SDK docs for all RI_SDK_ pages.",
+    help="Update links (default: False). Read the API sidebar.",
 )
 parser.add_argument(
     "--parse-docs",
     action="store_true",
-    help="Pars SDK docs and create json files w/ info (default: False). "
+    help="Parse SDK docs and create json files w/ info (default: False). "
     "Rewrites existing json files.",
 )
 parser.add_argument(
@@ -127,7 +127,7 @@ class CodegenParams:
 
     @property
     def docs_crawl_start_url(self) -> str:
-        return self.base_url + self.docs_entry_path
+        return self.base_url.rstrip("/") + "/" + self.docs_entry_path.lstrip("/")
 
 
 def get_params() -> CodegenParams:
@@ -140,6 +140,7 @@ def get_params() -> CodegenParams:
         sort_methods=args.sort_methods,
         remove_unknown_methods_cache=args.remove_unknown_methods_cache,
         base_url=args.base_url,
+        docs_entry_path=args.docs_entry_path,
         ri_sdk_pages_file_path=args.pages_urls_filepath,
         output_py_script=args.output_py_script,
     )

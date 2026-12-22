@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RGB_LED_GetColor",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetColor",
+  "url": "https://robointellect.ru/docs/260",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Получает значения текущих яркостей красного, зеленого и синего цветов у сервопривода с дескриптором descriptor и записывает эти значения в  r, g, b."
+        "Получает значения текущих яркостей красного, зеленого и синего цветов у сервопривода с дескриптором descriptor и записывает эти значения в r, g, b."
       ],
       "type": "block"
     }

@@ -1,86 +1,86 @@
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_InitSDK
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_Device_ModelList
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Open
-https://docs.robointellect.ru/docs/main/risdk/api-connector/RI_SDK_connector_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_SetBus
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Close
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_CloseAll
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_State
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadByte
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteByte
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadBytes
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteBytes
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkPWMToController
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkServodriveToController
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkRServodriveToController
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkLedToController
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkVoltageSensorToController
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortDutyCycle
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetResolution
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetFreq
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetFreq
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteRegBytes
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadRegBytes
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteByte
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadByte
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortFreq
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortFreq
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetPort
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetAll
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortDutyCycle
-https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Close
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByDutyCycle
-https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_State
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_CustomDeviceInit
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByPulse
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetCurrentAngle
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetState
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_MinStepRotate
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Turn
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Rotate
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Stop
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_CustomDeviceInit
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_GetState
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulse
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulseOverTime
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Stop
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_SinglePulse
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithFrequency
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithPause
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Flicker
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Stop
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetState
-https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetColor
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_WriteRegBytes
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/RI_SDK_Sensor_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Extend
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ExtendToModel
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_CustomDeviceInit
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Voltage
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Shunt
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Sense
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Power
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Current
-https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ReadRegBytes
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateBasic
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateGroupComponent
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateDeviceComponent
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateModelComponent
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-destroy-functions/RI_SDK_DestroyComponent
-https://docs.robointellect.ru/docs/main/risdk/api-basic/api-end-functions/RI_SDK_DestroySDK
+RI_SDK_InitSDK https://robointellect.ru/docs/174
+RI_SDK_Device_ModelList https://robointellect.ru/docs/175
+RI_SDK_CreateBasic https://robointellect.ru/docs/178
+RI_SDK_CreateGroupComponent https://robointellect.ru/docs/179
+RI_SDK_CreateDeviceComponent https://robointellect.ru/docs/180
+RI_SDK_CreateModelComponent https://robointellect.ru/docs/181
+RI_SDK_LinkPWMToController https://robointellect.ru/docs/183
+RI_SDK_LinkServodriveToController https://robointellect.ru/docs/184
+RI_SDK_LinkRServodriveToController https://robointellect.ru/docs/185
+RI_SDK_LinkLedToController https://robointellect.ru/docs/186
+RI_SDK_LinkVoltageSensorToController https://robointellect.ru/docs/187
+RI_SDK_DestroyComponent https://robointellect.ru/docs/189
+RI_SDK_DestroySDK https://robointellect.ru/docs/191
+RI_SDK_connector_Extend https://robointellect.ru/docs/193
+RI_SDK_connector_i2c_Extend https://robointellect.ru/docs/195
+RI_SDK_connector_i2c_ExtendToModel https://robointellect.ru/docs/196
+RI_SDK_connector_i2c_SetBus https://robointellect.ru/docs/197
+RI_SDK_connector_i2c_Open https://robointellect.ru/docs/198
+RI_SDK_connector_i2c_Close https://robointellect.ru/docs/199
+RI_SDK_connector_i2c_CloseAll https://robointellect.ru/docs/200
+RI_SDK_connector_i2c_State https://robointellect.ru/docs/201
+RI_SDK_connector_i2c_ReadByte https://robointellect.ru/docs/202
+RI_SDK_connector_i2c_WriteByte https://robointellect.ru/docs/203
+RI_SDK_connector_i2c_ReadBytes https://robointellect.ru/docs/204
+RI_SDK_connector_i2c_WriteBytes https://robointellect.ru/docs/205
+RI_SDK_sigmod_PWM_Extend https://robointellect.ru/docs/207
+RI_SDK_sigmod_PWM_ExtendToModel https://robointellect.ru/docs/208
+RI_SDK_sigmod_PWM_GetResolution https://robointellect.ru/docs/209
+RI_SDK_sigmod_PWM_GetFreq https://robointellect.ru/docs/210
+RI_SDK_sigmod_PWM_SetFreq https://robointellect.ru/docs/211
+RI_SDK_sigmod_PWM_WriteRegBytes https://robointellect.ru/docs/212
+RI_SDK_sigmod_PWM_ReadRegBytes https://robointellect.ru/docs/213
+RI_SDK_sigmod_PWM_WriteByte https://robointellect.ru/docs/214
+RI_SDK_sigmod_PWM_ReadByte https://robointellect.ru/docs/215
+RI_SDK_sigmod_PWM_GetPortFreq https://robointellect.ru/docs/216
+RI_SDK_sigmod_PWM_SetPortFreq https://robointellect.ru/docs/217
+RI_SDK_sigmod_PWM_ResetPort https://robointellect.ru/docs/218
+RI_SDK_sigmod_PWM_ResetAll https://robointellect.ru/docs/219
+RI_SDK_sigmod_PWM_GetPortDutyCycle https://robointellect.ru/docs/220
+RI_SDK_sigmod_PWM_SetPortDutyCycle https://robointellect.ru/docs/221
+RI_SDK_sigmod_PWM_Close https://robointellect.ru/docs/222
+RI_SDK_executor_Extend https://robointellect.ru/docs/224
+RI_SDK_executor_State https://robointellect.ru/docs/225
+RI_SDK_exec_ServoDrive_Extend https://robointellect.ru/docs/227
+RI_SDK_exec_ServoDrive_ExtendToModel https://robointellect.ru/docs/228
+RI_SDK_exec_ServoDrive_CustomDeviceInit https://robointellect.ru/docs/229
+RI_SDK_exec_ServoDrive_TurnByDutyCycle https://robointellect.ru/docs/230
+RI_SDK_exec_ServoDrive_TurnByPulse https://robointellect.ru/docs/231
+RI_SDK_exec_ServoDrive_GetCurrentAngle https://robointellect.ru/docs/232
+RI_SDK_exec_ServoDrive_GetState https://robointellect.ru/docs/233
+RI_SDK_exec_ServoDrive_MinStepRotate https://robointellect.ru/docs/234
+RI_SDK_exec_ServoDrive_Turn https://robointellect.ru/docs/235
+RI_SDK_exec_ServoDrive_Rotate https://robointellect.ru/docs/236
+RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed https://robointellect.ru/docs/237
+RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed https://robointellect.ru/docs/238
+RI_SDK_exec_ServoDrive_Stop https://robointellect.ru/docs/239
+RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange https://robointellect.ru/docs/240
+RI_SDK_exec_RServoDrive_Extend https://robointellect.ru/docs/242
+RI_SDK_exec_RServoDrive_ExtendToModel https://robointellect.ru/docs/243
+RI_SDK_exec_RServoDrive_CustomDeviceInit https://robointellect.ru/docs/244
+RI_SDK_exec_RServoDrive_GetState https://robointellect.ru/docs/245
+RI_SDK_exec_RServoDrive_RotateByPulse https://robointellect.ru/docs/246
+RI_SDK_exec_RServoDrive_RotateByPulseOverTime https://robointellect.ru/docs/247
+RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed https://robointellect.ru/docs/248
+RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime https://robointellect.ru/docs/249
+RI_SDK_exec_RServoDrive_Stop https://robointellect.ru/docs/250
+RI_SDK_exec_RGB_LED_Extend https://robointellect.ru/docs/252
+RI_SDK_exec_RGB_LED_ExtendToModel https://robointellect.ru/docs/253
+RI_SDK_exec_RGB_LED_SinglePulse https://robointellect.ru/docs/254
+RI_SDK_exec_RGB_LED_FlashingWithFrequency https://robointellect.ru/docs/255
+RI_SDK_exec_RGB_LED_FlashingWithPause https://robointellect.ru/docs/256
+RI_SDK_exec_RGB_LED_Flicker https://robointellect.ru/docs/257
+RI_SDK_exec_RGB_LED_Stop https://robointellect.ru/docs/258
+RI_SDK_exec_RGB_LED_GetState https://robointellect.ru/docs/259
+RI_SDK_exec_RGB_LED_GetColor https://robointellect.ru/docs/260
+RI_SDK_Sensor_Extend https://robointellect.ru/docs/262
+RI_SDK_sensor_VoltageSensor_Extend https://robointellect.ru/docs/264
+RI_SDK_sensor_VoltageSensor_ExtendToModel https://robointellect.ru/docs/265
+RI_SDK_sensor_VoltageSensor_CustomDeviceInit https://robointellect.ru/docs/266
+RI_SDK_sensor_VoltageSensor_Voltage https://robointellect.ru/docs/267
+RI_SDK_sensor_VoltageSensor_Shunt https://robointellect.ru/docs/268
+RI_SDK_sensor_VoltageSensor_Sense https://robointellect.ru/docs/269
+RI_SDK_sensor_VoltageSensor_Power https://robointellect.ru/docs/270
+RI_SDK_sensor_VoltageSensor_Current https://robointellect.ru/docs/271
+RI_SDK_sensor_VoltageSensor_ReadRegBytes https://robointellect.ru/docs/272
+RI_SDK_sensor_VoltageSensor_WriteRegBytes https://robointellect.ru/docs/273

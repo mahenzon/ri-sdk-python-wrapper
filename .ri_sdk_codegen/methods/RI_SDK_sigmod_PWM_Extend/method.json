@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_sigmod_PWM_Extend",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Extend",
+  "url": "https://robointellect.ru/docs/207",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент группы коннекторов с дескриптором  connector,  Записывает в параметр descriptor дескриптор нового компонента (ШИМ модулятора)"
+        "Расширяет компонент группы коннекторов с дескриптором connector, Записывает в параметр descriptor дескриптор нового компонента (ШИМ модулятора)"
       ],
       "type": "block"
     }

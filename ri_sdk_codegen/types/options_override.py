@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-class ParamOptions(BaseModel):
+class ParamOptions(BaseModel, extra="forbid"):
     direction: Literal["input", "output"] | None = None
     auto_len: str | None = Field(
         default=None,
@@ -12,5 +12,5 @@ class ParamOptions(BaseModel):
     )
 
 
-class MethodOptions(BaseModel):
+class MethodOptions(BaseModel, extra="forbid"):
     params: dict[str, ParamOptions] = {}

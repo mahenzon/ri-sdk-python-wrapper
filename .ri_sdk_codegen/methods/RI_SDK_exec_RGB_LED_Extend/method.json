@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RGB_LED_Extend",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Extend",
+  "url": "https://robointellect.ru/docs/252",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент группы исполнителей с дескриптором  exec,  Записывает в параметр descriptor дескриптор нового компонента (светодиод)"
+        "Расширяет компонент группы исполнителей с дескриптором exec, Записывает в параметр descriptor дескриптор нового компонента (светодиод)"
       ],
       "type": "block"
     }

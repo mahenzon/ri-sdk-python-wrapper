@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_executor_Extend",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_Extend",
+  "url": "https://robointellect.ru/docs/224",
   "description_blocks": [
     {
       "values": [
-        "Расширяет базовый компонент с дескриптором  basic.  Записывает в параметр descriptor дескриптор нового компонента"
+        "Расширяет базовый компонент с дескриптором basic. Записывает в параметр descriptor дескриптор нового компонента"
       ],
       "type": "block"
     }

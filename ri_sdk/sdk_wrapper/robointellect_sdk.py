@@ -48,7 +48,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Этот компонент не имеет своих собственных методов. Его можно
         расширить до компонента уровня группы
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateBasic
+        https://robointellect.ru/docs/178
 
         :returns: Результат типа CreateBasicResult
         :raises ValueError: если полученный код ошибки не ноль
@@ -95,7 +95,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         5. led - светодиод
         6. voltage_sensor - датчик тока, напряжения и мощности
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateDeviceComponent
+        https://robointellect.ru/docs/180
 
         :param group: Тип компонента ("executor", "connector",
             "sensor")
@@ -144,7 +144,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             (i2c адаптер, ШИМ модулятор)
         3. sensor - датчики (Датчик напряжения и силы тока)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateGroupComponent
+        https://robointellect.ru/docs/179
 
         :param group: Тип компонента ("executor", "connector",
             "sensor")
@@ -193,7 +193,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         5. светодиоды: ky016
         6. датчик тока, напряжения и мощности: ina219
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateModelComponent
+        https://robointellect.ru/docs/181
 
         :param group: Тип компонента ("executor", "connector",
             "sensor")
@@ -240,7 +240,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         Доступны следующие группы компонентов:
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-destroy-functions/RI_SDK_DestroyComponent
+        https://robointellect.ru/docs/189
 
         :param descriptor: Дескриптор компонента, который будет
             удален
@@ -265,12 +265,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         is_force: bool,
     ) -> types.DestroySDKResult:
         """
-        Функция удаляет компонент с дескриптором равным параметру,
-        переданному в функцию
+        Завершает работу RI SDK. При isForce очищает реестр
+        компонентов.
 
-        Доступны следующие группы компонентов:
-
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-end-functions/RI_SDK_DestroySDK
+        https://robointellect.ru/docs/191
 
         :param is_force: Признак полного очищения реестра
         :returns: Результат типа DestroySDKResult
@@ -298,7 +296,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Метод получает все доступные модели для устройства
         (modelList) по его названию (deviceType)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_Device_ModelList
+        https://robointellect.ru/docs/175
 
         :param device_type: Тип устройства : servodrive, rservodrive,
             i2c_adapter, pwm, led, voltage_sensor
@@ -330,7 +328,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Инициализацию необходимо выполнять в самом начале выполнения
         программы. Иначе остальные функции будут возвращать ошибку.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_InitSDK
+        https://robointellect.ru/docs/174
 
         :param log_level: Уровень глубины логирования (0 - только
             верхний уровень, 1, 2, 3 - более подробная трассировка)
@@ -361,12 +359,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Сообщает библиотеке, что необходимо программно связать
         компонент светодиода с дескриптором descriptor и ШИМ
-        модулятором  с дескриптором  pwm по порту port.
+        модулятором с дескриптором pwm по порту port.
 
         Эту функцию необходимо вызывать перед вызовом функций
         управления соответствующим светодиодом.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkLedToController
+        https://robointellect.ru/docs/186
 
         :param descriptor: Дескриптор светодиода, который будет
             подключаться к ШИМ
@@ -374,7 +372,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             светодиод
         :param rport: Порт подключения красного цвета
         :param gport: Порт подключения зеленого цвета
-        :param bport: Порт подключения синего  цвета
+        :param bport: Порт подключения синего цвета
         :returns: Результат типа LinkLedToControllerResult
         :raises ValueError: если полученный код ошибки не ноль
         """
@@ -406,8 +404,8 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         addr: int,
     ) -> types.LinkPWMToControllerResult:
         """
-        Сообщает библиотеки, что необходимо программно связать pwm  с
-        дескриптором descriptor с i2c адаптером с дескриптором  to по
+        Сообщает библиотеки, что необходимо программно связать pwm с
+        дескриптором descriptor с i2c адаптером с дескриптором to по
         адресу addr
 
         Эту функцию необходимо вызывать перед вызовом функций
@@ -420,7 +418,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         необходимо перед вызовом функции RI_SDK_LinkPWMToController
         вызвать функцию RI_SDK_connector_i2c_SetBus.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkPWMToController
+        https://robointellect.ru/docs/183
 
         :param descriptor: Дескриптор ШИМ, который будет подключаться
             к i2c адаптеру
@@ -461,7 +459,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Эту функцию необходимо вызывать перед вызовом функций
         управления соответствующим сервоприводом вращения.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkRServodriveToController
+        https://robointellect.ru/docs/185
 
         :param descriptor: Дескриптор сервопривода вращения, который
             будет подключаться к ШИМ
@@ -502,7 +500,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Эту функцию необходимо вызывать перед вызовом функций
         управления соответствующим сервоприводом.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkServodriveToController
+        https://robointellect.ru/docs/184
 
         :param descriptor: Дескриптор сервопривода, который будет
             подключаться к ШИМ
@@ -538,13 +536,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Сообщает библиотеке, что необходимо программно связать датчик
         тока, напряжения и мощности с дескриптором descriptor с i2c
-        адаптером с дескриптором  to по адресу addr
+        адаптером с дескриптором to по адресу addr
 
         Эту функцию необходимо вызывать перед вызовом функций
         управления соответствующим датчиком тока, напряжения и
         мощности.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkVoltageSensorToController
+        https://robointellect.ru/docs/187
 
         :param descriptor: Дескриптор датчика тока, напряжения и
             мощности, который будет подключаться к i2c адаптеру
@@ -576,10 +574,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         basic: int,
     ) -> types.SensorExtendResult:
         """
-        Расширяет базовый компонент с дескриптором  basic.
-        Записывает в параметр descriptor дескриптор нового компонента
+        Расширяет базовый компонент с дескриптором basic.  Записывает
+        в параметр descriptor дескриптор нового компонента
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/RI_SDK_Sensor_Extend
+        https://robointellect.ru/docs/262
 
         :param basic: Базовый компонент
         :returns: Результат типа SensorExtendResult
@@ -609,10 +607,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         basic: int,
     ) -> types.ConnectorExtendResult:
         """
-        Расширяет базовый компонент с дескриптором  basic.
-        Записывает в параметр descriptor дескриптор нового компонента
+        Расширяет базовый компонент с дескриптором basic.  Записывает
+        в параметр descriptor дескриптор нового компонента
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/RI_SDK_connector_Extend
+        https://robointellect.ru/docs/193
 
         :param basic: Указатель на базовый компонент
         :returns: Результат типа ConnectorExtendResult
@@ -643,7 +641,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         addr: int,
     ) -> types.ConnectorI2cCloseResult:
         """
-        Закрывает соединение по адресу  addr для i2c адаптера с
+        Закрывает соединение по адресу addr для i2c адаптера с
         дескриптором descriptor
 
         После закрытия соединения по данному адресу, функции
@@ -652,7 +650,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Для того, чтобы продолжить использовать функции чтения/записи
         необходимо вновь открыть соединение по этому адресу
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Close
+        https://robointellect.ru/docs/199
 
         :param descriptor: Дескриптор компонента, у которого будет
             закрыто соединение
@@ -684,12 +682,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         дескриптором descriptor
 
         После закрытия соединения по данному адресу, функции
-        чтения/записи для всех адресов  будут возвращать ошибку.
+        чтения/записи для всех адресов будут возвращать ошибку.
 
         Для того, чтобы продолжить использовать функции чтения/записи
         необходимо вновь открыть соединение по нужному адресу
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_CloseAll
+        https://robointellect.ru/docs/200
 
         :param descriptor: Дескриптор компонента, у которого будут
             закрыты все соединения
@@ -715,10 +713,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     ) -> types.ConnectorI2cExtendResult:
         """
         Расширяет компонент группы коннекторов с дескриптором
-        connectorDescriptor,  записывает в параметр descriptor
+        connectorDescriptor, записывает в параметр descriptor
         дескриптор нового компонента (i2c адаптера)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Extend
+        https://robointellect.ru/docs/195
 
         :param connector_descriptor: Дескриптор компонента группы
             коннекторов
@@ -751,12 +749,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     ) -> types.ConnectorI2cExtendToModelResult:
         """
         Расширяет компонент группы коннекторов с дескриптором
-        i2cDescriptor,  записывает в параметр descriptor дескриптор
+        i2cDescriptor, записывает в параметр descriptor дескриптор
         нового компонента (i2c адаптера)
 
         Доступные модели i2c адаптера: cp2112, ch341
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ExtendToModel
+        https://robointellect.ru/docs/196
 
         :param base_descriptor: Дескриптор компонента i2c адаптера
         :param model_name: Модель компонента ("ch341", "cp2112")
@@ -797,7 +795,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         делать перед тем, как производить чтение/запись по этому
         адресу
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Open
+        https://robointellect.ru/docs/198
 
         :param descriptor: Дескриптор компонента, у которого будет
             открыто соединение
@@ -831,7 +829,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Читает с i2c адаптера один байт по адресу addr и записывает
         их в value
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadByte
+        https://robointellect.ru/docs/202
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться чтение
@@ -871,7 +869,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Читает с i2c адаптера len байтов по адресу addr и записывает
         их в buf
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadBytes
+        https://robointellect.ru/docs/204
 
         :param descriptor: Дескриптор компонента, с которого будет
             производиться чтение
@@ -944,7 +942,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         выполнения RI_SDK_connector_i2c_SetBus.
 
         Ошибки, возвращаемые RI SDK при вызове функции
-        RI_SDK_connector_i2c_SetBus\u200b
+        RI_SDK_connector_i2c_SetBus #
 
         # Код ошибки | Описание ошибки | Рекомендуемые действия
         211011 | Значение шины отрицательное. | Измените номер шины
@@ -954,7 +952,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             (RI_SDK_connector_i2c_Close или
             RI_SDK_connector_i2c_CloseAll).
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_SetBus
+        https://robointellect.ru/docs/197
 
         :param descriptor: Дескриптор компонента, у которого будет
             открыто соединение
@@ -1011,7 +1009,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         выполнении функций чтения/записи для данного i2c адаптера
         программа будет ожидать, пока линия освободится.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_State
+        https://robointellect.ru/docs/201
 
         :param descriptor: Дескриптор компонента
         :returns: Результат типа ConnectorI2cStateResult
@@ -1045,9 +1043,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Запись байта по указанному адресу.
 
-        Записывает байт из value через  i2c адаптера по адресу addr
+        Записывает байт из value через i2c адаптера по адресу addr
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteByte
+        https://robointellect.ru/docs/203
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться запись
@@ -1080,12 +1078,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         buf: bytes,
     ) -> types.ConnectorI2cWriteBytesResult:
         """
-        Записывает len байтов из buf через  i2c адаптера по адресу
+        Записывает len байтов из buf через i2c адаптера по адресу
         addr
 
         Длина массива байт buf должна быть раной len
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteBytes
+        https://robointellect.ru/docs/205
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться запись
@@ -1127,11 +1125,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Расширение исполнителя до светодиода.
 
-        Расширяет компонент группы исполнителей с дескриптором  exec,
+        Расширяет компонент группы исполнителей с дескриптором exec,
         Записывает в параметр descriptor дескриптор нового компонента
         (светодиод)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Extend
+        https://robointellect.ru/docs/252
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecRGBLEDExtendResult
@@ -1166,11 +1164,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Расширение светодиода до модели.
 
         Расширяет компонент устройства светодиода с дескриптором
-        base,  Записывает в параметр descriptor дескриптор нового
-        компонента (компонент конкретной модели светодиода)
-        Доступные модели сервопривода: ky016
+        base, Записывает в параметр descriptor дескриптор нового
+        компонента (компонент конкретной модели светодиода) Доступные
+        модели сервопривода: ky016
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_ExtendToModel
+        https://robointellect.ru/docs/253
 
         :param base_descriptor: Дескриптор компонента светодиода,
             который будет расширятся
@@ -1221,16 +1219,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         *При значении qty = 0 операция выполняется до тех пор, пока
         не придет другая команда или команда остановки
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithFrequency
+        https://robointellect.ru/docs/255
 
         :param descriptor: Дескриптор компонента светодиода
         :param r: Значение яркости для красного цвета (0 -255)
@@ -1282,7 +1280,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Мигание с заданной продолжительностью и паузой.
 
         Дает команду светодиоду с дескриптором descriptor мигать с
-        паузой между миганиями равной pause.  Параметр  duration
+        паузой между миганиями равной pause.  Параметр duration
         устанавливает время одного светового импульса . Количество
         миганий задается параметром qty.  Параметры r, g, b
         устанавливают яркость свечения для красного, зеленого и
@@ -1290,16 +1288,16 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         режим выполнения команды - асинхронный или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         *При значении qty = 0 операция выполняется до тех пор, пока
         не придет другая команда или команда остановки
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithPause
+        https://robointellect.ru/docs/256
 
         :param descriptor: Дескриптор компонента светодиода
         :param r: Значение яркости для красного цвета (0 -255)
@@ -1356,25 +1354,24 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Дает команду светодиоду с дескриптором descriptor мерцать
         (постепенно изменять яркость цвета от 0 до значений r, g, b
         для красного, зеленого и синего цвета соответственно и
-        обратно). Параметр  duration устанавливает время, за которое
+        обратно). Параметр duration устанавливает время, за которое
         яркость света изменяется от 0 до значения установленного
         параметрами r, g, b и за которое яркость уменьшается обратно
-        до 0.
-        Количество мерцаний задается параметром qty.  Параметр async
-        устанавливает режим выполнения команды - асинхронный или
-        синхронный.
+        до 0. Количество мерцаний задается параметром qty.  Параметр
+        async устанавливает режим выполнения команды - асинхронный
+        или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         *При значении qty = 0 операция выполняется до тех пор, пока
         не придет другая команда или команда остановки
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Flicker
+        https://robointellect.ru/docs/257
 
         :param descriptor: Дескриптор компонента светодиода
         :param r: Значение максимальной яркости для красного цвета (0
@@ -1424,9 +1421,9 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         Получает значения текущих яркостей красного, зеленого и
         синего цветов у сервопривода с дескриптором descriptor и
-        записывает эти значения в  r, g, b.
+        записывает эти значения в r, g, b.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetColor
+        https://robointellect.ru/docs/260
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDGetColorResult
@@ -1470,7 +1467,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Чтение состояния светодиода.
 
-        Получает значение константы состояния  светодиода с
+        Получает значение константы состояния светодиода с
         дескриптором descriptor и записывает его в state
 
         Коды состояния:
@@ -1483,7 +1480,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             мигания
         4. 4 - Мерцание. Светодиод выполняет команду мерцания.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetState
+        https://robointellect.ru/docs/259
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDGetStateResult
@@ -1523,21 +1520,21 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Дает команду непрерывного свечения для светодиода с
         дескриптором descriptor.  Параметры r, g, b устанавливают
         яркость свечения для красного, зеленого и синего цвета
-        соответственно.  Параметр duration задает продолжительность
+        соответственно. Параметр duration задает продолжительность
         свечения.Параметр async устанавливает режим выполнения
         команды - асинхронный или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         *При значении duration = 0 операция выполняется до тех пор,
         пока не придет другая команда или команда остановки
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_SinglePulse
+        https://robointellect.ru/docs/254
 
         :param descriptor: Дескриптор компонента светодиода
         :param r: Значение яркости для красного цвета (0 -255)
@@ -1579,10 +1576,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Прекращение выполнения команды светодиодом
 
         Дает команду светодиоду с дескриптором descriptor остановить
-        выполнение выполняемой в данный момент  команды. Светодиод
+        выполнение выполняемой в данный момент команды. Светодиод
         прекращает свечение и затухает.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Stop
+        https://robointellect.ru/docs/258
 
         :param descriptor: Дескриптор компонента светодиода
         :returns: Результат типа ExecRGBLEDStopResult
@@ -1616,15 +1613,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Альтернатива функции RI_SDK_exec_RServoDrive_ExtendToModel.
 
         Устанавливает значения минимального и максимального импульса
-        для поворота по часовой и против часовой стрелки (мкс).
-        Эти значение устанавливаются для сервопривода вращения с
+        для поворота по часовой и против часовой стрелки (мкс). Эти
+        значение устанавливаются для сервопривода вращения с
         дескриптором descriptor.
 
         Данная функция используется для получения возможности работы
         с сервоприводом вращения, модель которого не поддерживается
         библиотекой.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_CustomDeviceInit
+        https://robointellect.ru/docs/244
 
         :param descriptor: Дескриптор компонента сервопривода,
             который будет инициализирован
@@ -1667,11 +1664,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Расширение исполнителя до сервопривода вращения.
 
-        Расширяет компонент группы исполнителей с дескриптором  exec.
+        Расширяет компонент группы исполнителей с дескриптором exec.
         Записывает в параметр descriptor дескриптор нового компонента
         (Сервопривода вращения)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Extend
+        https://robointellect.ru/docs/242
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecRServoDriveExtendResult
@@ -1706,13 +1703,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Расширение сервопривода вращения до модели.
 
         Расширяет компонент устройства сервопривода вращения с
-        дескриптором  base.
-        Записывает в параметр descriptor дескриптор нового компонента
-        (компонент конкретной модели сервопривода вращения)
+        дескриптором base.  Записывает в параметр descriptor
+        дескриптор нового компонента (компонент конкретной модели
+        сервопривода вращения)
 
         Доступные модели сервопривода: mg996r
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_ExtendToModel
+        https://robointellect.ru/docs/243
 
         :param base_descriptor: Дескриптор компонента сервопривода
             вращения, который будет расширятся
@@ -1750,7 +1747,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Чтение состояния сервопривода.
 
-        Получает значение константы состояния  сервопривода с
+        Получает значение константы состояния сервопривода с
         дескриптором descriptor и записывает его в state.
 
         Коды состояния:
@@ -1760,7 +1757,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         1 - Компонент выполняет действие. Сервопривод в данный момент
         осуществляет движение.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_GetState
+        https://robointellect.ru/docs/245
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecRServoDriveGetStateResult
@@ -1797,43 +1794,39 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         функция остановки.
 
         Дает команду сервоприводу с дескриптором descriptor вращаться
-        до тех пор, пока не
-        будет вызвана функция остановки. Направление и скорость
-        вращения задается параметром pulse, соответствующее значению
-        управляющего импульса.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        до тех пор, пока не будет вызвана функция остановки.
+        Направление и скорость вращения задается параметром pulse,
+        соответствующее значению управляющего импульса. Параметр
+        async устанавливает режим выполнения команды - асинхронный
+        или синхронный.
 
         Размер рабочего диапазона для mg996r - по часовой стрелке
         1020 мкс (от 400 до 1420 мкс), против часовой стрелки 1020
-        мкс (от 1540 до 2560 мкс).
-        Максимальная скорость при вращении по часовой стрелке
-        достигается при минимальном значении из рабочего диапазона,
-        для вращения против часовой наоборот, минимальное значение из
-        рабочего диапазона вращает сервопривод с минимальной
-        скоростью.
-        Для управляющего сигнала между диапазонами вращение не
-        происходит.
+        мкс (от 1540 до 2560 мкс). Максимальная скорость при вращении
+        по часовой стрелке достигается при минимальном значении из
+        рабочего диапазона, для вращения против часовой наоборот,
+        минимальное значение из рабочего диапазона вращает
+        сервопривод с минимальной скоростью. Для управляющего сигнала
+        между диапазонами вращение не происходит.
 
         Даже в рамках одной и той же модели сервопривода существует
-        погрешность, допускаемая при производстве, которая приводит
-        к тому, что рабочий диапазон длин импульсов отличается. Для
+        погрешность, допускаемая при производстве, которая приводит к
+        тому, что рабочий диапазон длин импульсов отличается. Для
         точной работы каждый конкретный сервопривод должен быть
         откалиброван: путём экспериментов необходимо подобрать
-        корректный диапазон, характерный именно для него.
-        С помощью метода инициализации собственного компонента
-        сервопривода вращения
-        можно инициализировать сервопривод с откалиброванными
-        характеристиками.
+        корректный диапазон, характерный именно для него. С помощью
+        метода инициализации собственного компонента сервопривода
+        вращения можно инициализировать сервопривод с
+        откалиброванными характеристиками.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulse
+        https://robointellect.ru/docs/246
 
         :param descriptor: Дескриптор сервопривода
         :param pulse: Значение импульса (мкс)
@@ -1867,53 +1860,49 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     ) -> types.ExecRServoDriveRotateByPulseOverTimeResult:
         """
         Вращение, направление и скорость которого, задается через
-        значение импульса.
-        Вращение выполняется до тех пор, пока не сработает заданный
-        таймаут или не будет вызвана команда остановки.
+        значение импульса. Вращение выполняется до тех пор, пока не
+        сработает заданный таймаут или не будет вызвана команда
+        остановки.
 
         Дает команду сервоприводу с дескриптором descriptor вращаться
-        до тех пор, пока не сработает заданный таймаут или не
-        будет вызвана функция остановки. Направление и скорость
-        вращения задается параметром pulse, соответствующее значению
-        управляющего импульса.
-        В параметре timeout передана длительность таймаута, в течении
-        которого будет выполняться вращение.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        до тех пор, пока не сработает заданный таймаут или не будет
+        вызвана функция остановки. Направление и скорость вращения
+        задается параметром pulse, соответствующее значению
+        управляющего импульса. В параметре timeout передана
+        длительность таймаута, в течении которого будет выполняться
+        вращение. Параметр async устанавливает режим выполнения
+        команды - асинхронный или синхронный.
 
         Размер рабочего диапазона для mg996r - по часовой стрелке
         1020 мкс (от 400 до 1420 мкс), против часовой стрелки 1020
-        мкс (от 1540 до 2560 мкс).
-        Максимальная скорость при вращении по часовой стрелке
-        достигается при минимальном значении из рабочего диапазона,
-        для вращения против часовой наоборот, минимальное значение из
-        рабочего диапазона вращает сервопривод с минимальной
-        скоростью.
-        Для управляющего сигнала между диапазонами вращение не
-        происходит.
+        мкс (от 1540 до 2560 мкс). Максимальная скорость при вращении
+        по часовой стрелке достигается при минимальном значении из
+        рабочего диапазона, для вращения против часовой наоборот,
+        минимальное значение из рабочего диапазона вращает
+        сервопривод с минимальной скоростью. Для управляющего сигнала
+        между диапазонами вращение не происходит.
 
         Даже в рамках одной и той же модели сервопривода существует
-        погрешность, допускаемая при производстве, которая приводит
-        к тому, что рабочий диапазон длин импульсов отличается. Для
+        погрешность, допускаемая при производстве, которая приводит к
+        тому, что рабочий диапазон длин импульсов отличается. Для
         точной работы каждый конкретный сервопривод должен быть
         откалиброван: путём экспериментов необходимо подобрать
-        корректный диапазон, характерный именно для него.
-        С помощью метода инициализации собственного компонента
-        сервопривода вращения
-        можно инициализировать сервопривод с откалиброванными
-        характеристиками.
+        корректный диапазон, характерный именно для него. С помощью
+        метода инициализации собственного компонента сервопривода
+        вращения можно инициализировать сервопривод с
+        откалиброванными характеристиками.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         Если таймаут задан равным нулю, то будет вызвана функция
         вращения по импульсу, а таймаут меньше нуля вызовет ошибку.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulseOverTime
+        https://robointellect.ru/docs/247
 
         :param descriptor: Дескриптор сервопривода
         :param pulse: Значение импульса (микросекунды)
@@ -1956,24 +1945,23 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Дает команду сервоприводу с дескриптором descriptor вращаться
         до тех пор, пока не будет вызвана функция остановки.
         Направление поворота задается параметром direction, а
-        скорость поворота параметром speed.
-        При этом скорость поворота задается в процентах от
-        максимальной скорости вращения.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        скорость поворота параметром speed.  При этом скорость
+        поворота задается в процентах от максимальной скорости
+        вращения. Параметр async устанавливает режим выполнения
+        команды - асинхронный или синхронный.
 
         Направления движения:
         0 - по часовой стрелке
         1 - против часовой стрелки
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed
+        https://robointellect.ru/docs/248
 
         :param descriptor: Дескриптор сервопривода
         :param direction: Направление движения
@@ -2012,36 +2000,33 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
     ) -> types.ExecRServoDriveRotateWithRelativeSpeedOverTimeResult:
         """
         Вращение в заданном направлении с заданной относительной
-        скоростью.
-        Вращение выполняется до тех пор, пока не сработает заданный
-        таймаут или не будет вызвана команда остановки.
+        скоростью. Вращение выполняется до тех пор, пока не сработает
+        заданный таймаут или не будет вызвана команда остановки.
 
         Дает команду сервоприводу с дескриптором descriptor вращаться
-        до тех пор, пока не сработает заданный таймаут или не
-        будет вызвана функция остановки.
-        Направление поворота задается параметром direction, а
-        скорость поворота параметром speed.
+        до тех пор, пока не сработает заданный таймаут или не будет
+        вызвана функция остановки. Направление поворота задается
+        параметром direction, а скорость поворота параметром speed.
         При этом скорость поворота задается в процентах от
-        максимальной скорости вращения.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        максимальной скорости вращения. Параметр async устанавливает
+        режим выполнения команды - асинхронный или синхронный.
 
         Направления движения:
         0 - по часовой стрелке
         1 - против часовой стрелки
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         Если таймаут задан равным нулю, то будет вызвана функция
         вращения с заданным процентом от максимальной скорости, а
         таймаут меньше нуля вызовет ошибку.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime
+        https://robointellect.ru/docs/249
 
         :param descriptor: Дескриптор сервопривода
         :param direction: Направление движения
@@ -2083,7 +2068,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Дает команду сервоприводу вращения с дескриптором descriptor
         остановить движение, если оно производится в данный момент.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Stop
+        https://robointellect.ru/docs/250
 
         :param descriptor: Дескриптор компонента сервопривода
             вращения
@@ -2126,13 +2111,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         с сервоприводом, модель которого не поддерживается
         библиотекой.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_CustomDeviceInit
+        https://robointellect.ru/docs/229
 
         :param descriptor: Дескриптор компонента сервопривода,
             который будет инициализирован
         :param max_impulse: Максимальное значение импульса
             (микросекунды)
-        :param min_impulse: Минимальное  значение импульса
+        :param min_impulse: Минимальное значение импульса
             (микросекунды)
         :param max_speed: Максимальная угловая скорость (градус /
             секунда)
@@ -2169,11 +2154,11 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Расширение исполнителя до сервопривода.
 
-        Расширяет компонент группы исполнителей с дескриптором  exec,
+        Расширяет компонент группы исполнителей с дескриптором exec,
         Записывает в параметр descriptor дескриптор нового компонента
         (Сервопривода)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Extend
+        https://robointellect.ru/docs/227
 
         :param executor: Компонент группы, который будет расширятся
         :returns: Результат типа ExecServoDriveExtendResult
@@ -2208,14 +2193,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Расширение сервопривода до модели.
 
         Расширяет компонент устройства сервопривода с дескриптором
-        base.
-        Записывает в параметр descriptor дескриптор нового компонента
-        (компонент конкретной модели сервопривода)
+        base.  Записывает в параметр descriptor дескриптор нового
+        компонента (компонент конкретной модели сервопривода)
 
         Доступные модели сервопривода: mg90s, a0090, mg996, corona
         ds929mg, corona sb9039, corona ds843mg, corona ds238mg
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_ExtendToModel
+        https://robointellect.ru/docs/228
 
         :param base_descriptor: Базовый дескриптор компонента
             сервопривода, который будет расширяться
@@ -2255,7 +2239,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Получает значение угла поворота у сервопривода с дескриптором
         descriptor и записывает его в angle
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetCurrentAngle
+        https://robointellect.ru/docs/232
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveGetCurrentAngleResult
@@ -2287,7 +2271,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Чтение состояния сервопривода.
 
-        Получает значение константы состояния  сервопривода с
+        Получает значение константы состояния сервопривода с
         дескриптором descriptor и записывает его в state
 
         Коды состояния:
@@ -2297,7 +2281,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         1 - Компонент выполняет действие. Сервопривод в данный момент
         осуществляет движение.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetState
+        https://robointellect.ru/docs/233
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveGetStateResult
@@ -2334,26 +2318,26 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         Дает команду сервоприводу с дескриптором descriptor повернуть
         на 1 градус. Направление поворота задается параметром
-        direction, а скорость поворота параметром speed.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        direction, а скорость поворота параметром speed.  Параметр
+        async устанавливает режим выполнения команды - асинхронный
+        или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         Направления движения:
         0 - по часовой стрелке
         1 - против часовой стрелки
 
-        *Изначально у серопривода положение 0 градусов.  Поэтому
+        *Изначально у серопривода положение 0 градусов. Поэтому
         первое движение он может совершить только на положительный
         угол.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_MinStepRotate
+        https://robointellect.ru/docs/234
 
         :param descriptor: Дескриптор сервопривода
         :param direction: Направление движения
@@ -2393,29 +2377,28 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         Дает команду сервоприводу с дескриптором descriptor вращаться
         до тех пор, пока не будет достигнуто крайнее значение угла
-        поворота (либо максимальный угол поворота либо минимальный,
-        в зависимости от направления движения). Направление поворота
+        поворота (либо максимальный угол поворота либо минимальный, в
+        зависимости от направления движения). Направление поворота
         задается параметром direction, а скорость поворота параметром
-        speed.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        speed.  Параметр async устанавливает режим выполнения команды
+        - асинхронный или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         Направления движения:
         0 - по часовой стрелке
         1 - против часовой стрелки
 
-        *Изначально у серопривода положение 0 градусов.  Поэтому
+        *Изначально у серопривода положение 0 градусов. Поэтому
         первое движение он может совершить только на положительный
         угол.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Rotate
+        https://robointellect.ru/docs/236
 
         :param descriptor: Дескриптор сервопривода
         :param direction: Направление движения
@@ -2456,30 +2439,29 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         Дает команду сервоприводу с дескриптором descriptor вращаться
         до тех пор, пока не будет достигнуто крайнее значение угла
-        поворота (либо максимальный угол поворота либо минимальный,
-        в зависимости от направления движения). Направление поворота
+        поворота (либо максимальный угол поворота либо минимальный, в
+        зависимости от направления движения). Направление поворота
         задается параметром direction, а скорость поворота параметром
         speed.  При этом скорость поворота задается в процентах от
-        максимальной скорости
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        максимальной скорости Параметр async устанавливает режим
+        выполнения команды - асинхронный или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
         Направления движения:
         0 - по часовой стрелке
         1 - против часовой стрелки
 
-        *Изначально у серопривода положение 0 градусов.  Поэтому
+        *Изначально у серопривода положение 0 градусов. Поэтому
         первое движение он может совершить только на положительный
         угол.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed
+        https://robointellect.ru/docs/238
 
         :param descriptor: Дескриптор компонента сервопривода
         :param direction: Направление движения
@@ -2519,7 +2501,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         повернуться в середину рабочего диапазона с максимальной
         скоростью.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange
+        https://robointellect.ru/docs/240
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveSetPositionToMidWorkingRangeResult
@@ -2548,7 +2530,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Дает команду сервоприводу с дескриптором descriptor
         остановить движение, если оно производится в данный момент.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Stop
+        https://robointellect.ru/docs/239
 
         :param descriptor: Дескриптор компонента сервопривода
         :returns: Результат типа ExecServoDriveStopResult
@@ -2577,24 +2559,24 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Поворот на заданный угол с заданной угловой скоростью.
 
-        Дает команду сервоприводу  с дескриптором descriptor
-        повернуть на angle градусов. Направление поворота задается
-        параметром direction, а скорость поворота параметром speed.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        Дает команду сервоприводу с дескриптором descriptor повернуть
+        на angle градусов. Направление поворота задается параметром
+        direction, а скорость поворота параметром speed.  Параметр
+        async устанавливает режим выполнения команды - асинхронный
+        или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
-        *Изначально у серопривода положение 0 градусов.  Поэтому
+        *Изначально у серопривода положение 0 градусов. Поэтому
         первое движение он может совершить только на положительный
         угол.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Turn
+        https://robointellect.ru/docs/235
 
         :param descriptor: Дескриптор сервопривода
         :param angle: Угол поворота в градусах. Если угол
@@ -2630,35 +2612,12 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         steps: int,
     ) -> types.ExecServoDriveTurnByDutyCycleResult:
         """
-        Абсолютный поворот. Угол задается через
-        кол-во шагов сервопривода.
+        Устанавливает абсолютное положение сервопривода в шагах ШИМ.
+        Допустимый диапазон зависит от калибровки сервопривода,
+        частоты и разрешения ШИМ. Для PCA9685 используйте параметры
+        подключённого контроллера.
 
-        Дает команду сервоприводу  дескриптором descriptor встать в
-        положение, соответствующее переданному значению скважности.
-
-        Значение скважности не может быть больше значения разрешения
-        ШИМ, к которому подключен сервопривод.
-
-        Также значение скважности должно быть больше или равным
-        ((minPulse * freq)/1000000 * 0xFFFF)+1) >> 4
-        и меньше или равным
-        ((maxPulse * freq)/1000000 * 0xFFFF)+1) >> 4
-
-        Где:
-        minPulse - минимальное значение импульса для данного
-        сервопривода (maxPulse - pulseRange);
-        maxPulse- максимальное значение импульса для данного
-        сервопривода;
-        freq - значение частоты ШИМ модулятора, к которому подключен
-        сервопривод.
-
-        Для модели mg90s, у которой размер рабочего диапазона равен
-        2444 мкс, максимальное значение импульса равно 2771 мкс, при
-        подключении к ШИМ модулятору pca9586, у которого частота
-        равна 50 Гц, значение скважности должно попадать в промежуток
-        от 55 до 554 шагов включительно.
-
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByDutyCycle
+        https://robointellect.ru/docs/230
 
         :param descriptor: Дескриптор компонента сервопривода
         :param steps: Количество шагов для шим преобразователя
@@ -2688,15 +2647,14 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Абсолютный поворот к углу, определенному значением импульса.
 
-        Дает команду сервоприводу  дескриптором descriptor встать в
+        Дает команду сервоприводу дескриптором descriptor встать в
         положение, соответствующее переданному значению управляющего
         импульса.
 
-        Размер рабочего  диапазона для mg90s - 2444 мкс () ~ 219
-        градусов (от 0 до 219)
-        Максимальный импульс - 2711 мкс
+        Размер рабочего диапазона для mg90s - 2444 мкс () ~ 219
+        градусов (от 0 до 219) Максимальный импульс - 2711 мкс
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByPulse
+        https://robointellect.ru/docs/231
 
         :param descriptor: Дескриптор компонента сервопривода
         :param pulse: Значение импульса (микросекунды)
@@ -2728,26 +2686,25 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Поворот на заданный угол с заданной угловой скоростью.
 
-        Дает команду сервоприводу  с дескриптором descriptor
-        повернуть на angle градусов. Направление поворота задается
-        параметром direction, а скорость поворота параметром speed.
-        При этом скорость поворота задается в процентах от
-        максимальной скорости.
-        Параметр async устанавливает режим выполнения команды -
-        асинхронный или синхронный.
+        Дает команду сервоприводу с дескриптором descriptor повернуть
+        на angle градусов. Направление поворота задается параметром
+        direction, а скорость поворота параметром speed.  При этом
+        скорость поворота задается в процентах от максимальной
+        скорости. Параметр async устанавливает режим выполнения
+        команды - асинхронный или синхронный.
 
         При синхронном режиме программа, которая вызвала данную
-        функцию, сначала ожидает её выполнение,
-        а потом продолжает вызовы других команд. При асинхронном
-        режиме функция вызывается, но ожидания её завершения не
-        происходит. Другие команды могут перекрыть её выполнение и
-        функция не отработает.
+        функцию, сначала ожидает её выполнение, а потом продолжает
+        вызовы других команд. При асинхронном режиме функция
+        вызывается, но ожидания её завершения не происходит. Другие
+        команды могут перекрыть её выполнение и функция не
+        отработает.
 
-        *Изначально у серопривода положение 0 градусов.  Поэтому
+        *Изначально у серопривода положение 0 градусов. Поэтому
         первое движение он может совершить только на положительный
         угол.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed
+        https://robointellect.ru/docs/237
 
         :param descriptor: Дескриптор сервопривода
         :param angle: Угол поворота в градусах. Если угол
@@ -2783,10 +2740,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         basic: int,
     ) -> types.ExecutorExtendResult:
         """
-        Расширяет базовый компонент с дескриптором  basic.
-        Записывает в параметр descriptor дескриптор нового компонента
+        Расширяет базовый компонент с дескриптором basic.  Записывает
+        в параметр descriptor дескриптор нового компонента
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_Extend
+        https://robointellect.ru/docs/224
 
         :param basic: Базовый компонент
         :returns: Результат типа ExecutorExtendResult
@@ -2819,7 +2776,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Чтение состояния исполнителя.
 
         Записывает в параметр state константу состояния
-        исполнительного устройства с дескриптором  равным descriptor
+        исполнительного устройства с дескриптором равным descriptor
 
         Коды состояния:
 
@@ -2830,7 +2787,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         4. 3 - Компонент выполняет мигание (только для светодиода)
         5. 4 - Компонент выполняет мерцание (только для светодиода)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_State
+        https://robointellect.ru/docs/225
 
         :param descriptor: Дескриптор компонента группы исполнителей
         :returns: Результат типа ExecutorStateResult
@@ -2867,7 +2824,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         подключен датчик. Записывает полученное значение в переменную
         current
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Current
+        https://robointellect.ru/docs/271
 
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
@@ -2913,16 +2870,15 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         шине(Вольт), значение младшего бита напряжения на
         шунте(Вольт) и сопротивление шунта(Ом). Эти значение
         устанавливаются для датчика тока, напряжения и мощности с
-        дескриптором descriptor.
-        Также задаются номера регистров для чтения значения
-        напряжения на шунте (regVoltageShunt) и напряжения на шине
-        (regVoltageBus).
+        дескриптором descriptor.  Также задаются номера регистров для
+        чтения значения напряжения на шунте (regVoltageShunt) и
+        напряжения на шине (regVoltageBus).
 
         Данная функция используется для получения возможности работы
         с датчиком тока, напряжения и мощности, модель которого не
         поддерживается библиотекой.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_CustomDeviceInit
+        https://robointellect.ru/docs/266
 
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
@@ -2930,7 +2886,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
             (Вольт)
         :param lsb_shunt: Значение младшего бита напряжения на шунте
             (Вольт)
-        :param shunt_resist: Сопротивление шунта  (Ом)
+        :param shunt_resist: Сопротивление шунта (Ом)
         :param reg_voltage_shunt: Номер регистра для чтения
             напряжения на шунте
         :param reg_voltage_bus: Номер регистра для чтения напряжения
@@ -2973,7 +2929,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         компонента датчика тока, напряжения и мощности. Записывает
         новый дескриптор в descriptor
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Extend
+        https://robointellect.ru/docs/264
 
         :param sensor: Компонент группы, который будет расширятся
         :returns: Результат типа SensorVoltageSensorExtendResult
@@ -3010,13 +2966,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         модели.
 
         Расширяет компонент датчика тока, напряжения и мощности с
-        дескриптором  base.  Записывает в параметр descriptor
+        дескриптором base.  Записывает в параметр descriptor
         дескриптор нового компонента (компонент конкретной модели
         датчика тока, напряжения и мощности)
 
         Доступные модели сервопривода: ina219
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ExtendToModel
+        https://robointellect.ru/docs/265
 
         :param base: Компонент датчика тока, напряжения и мощности,
             который будет расширятся
@@ -3059,7 +3015,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         подключен датчик. Записывает полученное значение в переменную
         power
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Power
+        https://robointellect.ru/docs/270
 
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
@@ -3098,7 +3054,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         мощности с дескриптором descriptor.  Записывает прочитанные
         байты в буфер buf.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ReadRegBytes
+        https://robointellect.ru/docs/272
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться чтение
@@ -3151,7 +3107,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         цепи, напряжение на шунте и мощность. Записывает полученные
         значения в переменные voltage, voltageShunt, current и power
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Sense
+        https://robointellect.ru/docs/269
 
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
@@ -3206,7 +3162,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         подключен датчик. Записывает полученное значение в переменную
         voltage
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Voltage
+        https://robointellect.ru/docs/267
 
         :param descriptor: Дескриптор датчик тока, напряжения и
             мощности
@@ -3241,7 +3197,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         дескриптором descriptor измерить напряжение на шунте.
         Записывает полученное значение в переменную voltageShunt
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Shunt
+        https://robointellect.ru/docs/268
 
         :param descriptor: Дескриптор компонента датчика тока,
             напряжения и мощности
@@ -3281,7 +3237,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         датчика тока, напряжения и мощности с дескриптором
         descriptor.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_WriteRegBytes
+        https://robointellect.ru/docs/273
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться запись
@@ -3326,7 +3282,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Закрывает текущее соединение с i2c адаптером у ШИМ модулятора
         с дескриптором descriptor
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Close
+        https://robointellect.ru/docs/222
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMCloseResult
@@ -3353,10 +3309,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Расширение компонента группы.
 
         Расширяет компонент группы коннекторов с дескриптором
-        connector,  Записывает в параметр descriptor дескриптор
-        нового компонента (ШИМ модулятора)
+        connector, Записывает в параметр descriptor дескриптор нового
+        компонента (ШИМ модулятора)
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Extend
+        https://robointellect.ru/docs/207
 
         :param connector: Коннектор компонента группы, который будет
             расширятся
@@ -3392,13 +3348,13 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Расширение ШИМ до модели.
 
         Расширяет компонент устройства ШИМ модулятор с дескриптором
-        baseDescriptor,  Записывает в параметр descriptor дескриптор
+        baseDescriptor, Записывает в параметр descriptor дескриптор
         нового компонента (компонент конкретной модели ШИМ
         модулятора)
 
         Доступные модели ШИМ: pca9685
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ExtendToModel
+        https://robointellect.ru/docs/208
 
         :param base_descriptor: Дескриптор компонента ШИМ, который
             будет расширятся
@@ -3438,7 +3394,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Записывает в параметр freq значение частоты для ШИМ
         модулятора с дескриптором descriptor
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetFreq
+        https://robointellect.ru/docs/210
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMGetFreqResult
@@ -3477,7 +3433,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         количество тактов до перевода выхода в состояние логического
         «0» в off
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortDutyCycle
+        https://robointellect.ru/docs/220
 
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого читается частота
@@ -3525,7 +3481,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         *Не поддерживается для модели pca9685
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortFreq
+        https://robointellect.ru/docs/216
 
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого читается частота
@@ -3563,7 +3519,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Записывает в параметр resolution значение разрешения для ШИМ
         модулятора с дескриптором descriptor
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetResolution
+        https://robointellect.ru/docs/209
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMGetResolutionResult
@@ -3600,7 +3556,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         дескриптором descriptor.  Записывает прочитанный байт в
         value.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadByte
+        https://robointellect.ru/docs/215
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться чтение
@@ -3642,7 +3598,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         дескриптором descriptor.  Записывает прочитанные байты в
         буфер buf.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadRegBytes
+        https://robointellect.ru/docs/213
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться чтение
@@ -3690,7 +3646,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Устанавливает скважность равное 0 на всех портах у ШИМ
         модулятора с дескриптором descriptor.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetAll
+        https://robointellect.ru/docs/219
 
         :param descriptor: Дескриптор компонента ШИМ
         :returns: Результат типа SigmodPWMResetAllResult
@@ -3715,10 +3671,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         port: int,
     ) -> types.SigmodPWMResetPortResult:
         """
-        Устанавливает скважность равное 0 на порту port  у ШИМ
+        Устанавливает скважность равное 0 на порту port у ШИМ
         модулятора с дескриптором descriptor.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetPort
+        https://robointellect.ru/docs/218
 
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, на котором будет сброшено соединение
@@ -3748,10 +3704,10 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         """
         Установка частоты ШИМ.
 
-        Устанавливает новое значение частоты равное
-        freq для ШИМ модулятора с дескриптором descriptor.
+        Устанавливает новое значение частоты равное freq для ШИМ
+        модулятора с дескриптором descriptor.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetFreq
+        https://robointellect.ru/docs/211
 
         :param descriptor: Дескриптор компонента ШИМ
         :param freq: Частота ШИМ
@@ -3786,19 +3742,17 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Устанавливает новое значение скважности на порту port для ШИМ
         модулятора с дескриптором descriptor.  Скважность задается с
         помощью параметров on и off, в которых передаются
-        соответственно  количества тактов до перевода выхода в
+        соответственно количества тактов до перевода выхода в
         состояние логической «1» и логического «0».
 
         Значение on и off зависит от спецификаций конкретного ШИМ
-        контроллера,
-        например для  PCA9685 разрешение ШИМ: 12 бит = 4096 тактов
-        (рабочий цикл от 0 до 100%). Этот параметр показывает, с
-        какой
-        точностью мы можем менять коэффициент заполнения. Чем больше
-        разрешение,тем плавнее будет меняться мощность на управляемом
-        устройстве.
+        контроллера, например для PCA9685 разрешение ШИМ: 12 бит =
+        4096 тактов (рабочий цикл от 0 до 100%). Этот параметр
+        показывает, с какой точностью мы можем менять коэффициент
+        заполнения. Чем больше разрешение,тем плавнее будет меняться
+        мощность на управляемом устройстве.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortDutyCycle
+        https://robointellect.ru/docs/221
 
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого читается частота
@@ -3842,7 +3796,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
 
         *Не поддерживается для модели pca9685
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortFreq
+        https://robointellect.ru/docs/217
 
         :param descriptor: Дескриптор компонента ШИМ
         :param port: Порт, для которого устанавливается частота
@@ -3879,7 +3833,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Производит запись одного байта со значением value по регистру
         reg для ШИМ модулятора с дескриптором descriptor
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteByte
+        https://robointellect.ru/docs/214
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться запись
@@ -3917,7 +3871,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Производит запись len байт из массива buf по регистру reg для
         ШИМ модулятора с дескриптором descriptor.
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteRegBytes
+        https://robointellect.ru/docs/212
 
         :param descriptor: Дескриптор компонента, в котором будет
             производиться запись
@@ -3959,7 +3913,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.create_basic
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateBasic
+        https://robointellect.ru/docs/178
         """
         self.lib.RI_SDK_CreateBasic.argtypes = [
             # name: descriptor; object type: *int (тип C)
@@ -3975,7 +3929,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.create_device_component
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateDeviceComponent
+        https://robointellect.ru/docs/180
         """
         self.lib.RI_SDK_CreateDeviceComponent.argtypes = [
             # name: group; object type: char[] (тип C)
@@ -3995,7 +3949,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.create_group_component
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateGroupComponent
+        https://robointellect.ru/docs/179
         """
         self.lib.RI_SDK_CreateGroupComponent.argtypes = [
             # name: group; object type: char[] (тип C)
@@ -4013,7 +3967,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.create_model_component
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-create-functions/RI_SDK_CreateModelComponent
+        https://robointellect.ru/docs/181
         """
         self.lib.RI_SDK_CreateModelComponent.argtypes = [
             # name: group; object type: char[] (тип C)
@@ -4035,7 +3989,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.destroy_component
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-destroy-functions/RI_SDK_DestroyComponent
+        https://robointellect.ru/docs/189
         """
         self.lib.RI_SDK_DestroyComponent.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4051,7 +4005,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.destroy_sdk
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-end-functions/RI_SDK_DestroySDK
+        https://robointellect.ru/docs/191
         """
         self.lib.RI_SDK_DestroySDK.argtypes = [
             # name: isForce; object type: bool (тип C)
@@ -4067,7 +4021,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.device_model_list
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_Device_ModelList
+        https://robointellect.ru/docs/175
         """
         self.lib.RI_SDK_Device_ModelList.argtypes = [
             # name: deviceType; object type: char[] (тип C)
@@ -4085,7 +4039,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.init_sdk
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_InitSDK
+        https://robointellect.ru/docs/174
         """
         self.lib.RI_SDK_InitSDK.argtypes = [
             # name: logLevel; object type: int (тип C)
@@ -4101,7 +4055,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.link_led_to_controller
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkLedToController
+        https://robointellect.ru/docs/186
         """
         self.lib.RI_SDK_LinkLedToController.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4125,7 +4079,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.link_pwm_to_controller
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkPWMToController
+        https://robointellect.ru/docs/183
         """
         self.lib.RI_SDK_LinkPWMToController.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4145,7 +4099,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.link_r_servodrive_to_controller
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkRServodriveToController
+        https://robointellect.ru/docs/185
         """
         self.lib.RI_SDK_LinkRServodriveToController.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4165,7 +4119,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.link_servodrive_to_controller
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkServodriveToController
+        https://robointellect.ru/docs/184
         """
         self.lib.RI_SDK_LinkServodriveToController.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4185,7 +4139,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.link_voltage_sensor_to_controller
 
-        https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkVoltageSensorToController
+        https://robointellect.ru/docs/187
         """
         self.lib.RI_SDK_LinkVoltageSensorToController.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4205,7 +4159,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/RI_SDK_Sensor_Extend
+        https://robointellect.ru/docs/262
         """
         self.lib.RI_SDK_Sensor_Extend.argtypes = [
             # name: basic; object type: int (тип C)
@@ -4223,7 +4177,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/RI_SDK_connector_Extend
+        https://robointellect.ru/docs/193
         """
         self.lib.RI_SDK_connector_Extend.argtypes = [
             # name: basic; object type: int (тип C)
@@ -4241,7 +4195,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_close
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Close
+        https://robointellect.ru/docs/199
         """
         self.lib.RI_SDK_connector_i2c_Close.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4259,7 +4213,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_close_all
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_CloseAll
+        https://robointellect.ru/docs/200
         """
         self.lib.RI_SDK_connector_i2c_CloseAll.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4275,7 +4229,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Extend
+        https://robointellect.ru/docs/195
         """
         self.lib.RI_SDK_connector_i2c_Extend.argtypes = [
             # name: connectorDescriptor; object type: int (тип C)
@@ -4293,7 +4247,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ExtendToModel
+        https://robointellect.ru/docs/196
         """
         self.lib.RI_SDK_connector_i2c_ExtendToModel.argtypes = [
             # name: baseDescriptor; object type: int (тип C)
@@ -4313,7 +4267,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_open
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Open
+        https://robointellect.ru/docs/198
         """
         self.lib.RI_SDK_connector_i2c_Open.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4331,7 +4285,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_read_byte
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadByte
+        https://robointellect.ru/docs/202
         """
         self.lib.RI_SDK_connector_i2c_ReadByte.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4351,7 +4305,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_read_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ReadBytes
+        https://robointellect.ru/docs/204
         """
         self.lib.RI_SDK_connector_i2c_ReadBytes.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4375,7 +4329,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_set_bus
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_SetBus
+        https://robointellect.ru/docs/197
         """
         self.lib.RI_SDK_connector_i2c_SetBus.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4397,7 +4351,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_state
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_State
+        https://robointellect.ru/docs/201
         """
         self.lib.RI_SDK_connector_i2c_State.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4415,7 +4369,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_write_byte
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteByte
+        https://robointellect.ru/docs/203
         """
         self.lib.RI_SDK_connector_i2c_WriteByte.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4435,7 +4389,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.connector_i2c_write_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteBytes
+        https://robointellect.ru/docs/205
         """
         self.lib.RI_SDK_connector_i2c_WriteBytes.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4459,7 +4413,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Extend
+        https://robointellect.ru/docs/252
         """
         self.lib.RI_SDK_exec_RGB_LED_Extend.argtypes = [
             # name: exec; object type: int (тип C)
@@ -4477,7 +4431,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_ExtendToModel
+        https://robointellect.ru/docs/253
         """
         self.lib.RI_SDK_exec_RGB_LED_ExtendToModel.argtypes = [
             # name: baseDescriptor; object type: int (тип C)
@@ -4497,7 +4451,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_flashing_with_frequency
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithFrequency
+        https://robointellect.ru/docs/255
         """
         self.lib.RI_SDK_exec_RGB_LED_FlashingWithFrequency.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4525,7 +4479,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_flashing_with_pause
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_FlashingWithPause
+        https://robointellect.ru/docs/256
         """
         self.lib.RI_SDK_exec_RGB_LED_FlashingWithPause.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4555,7 +4509,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_flicker
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Flicker
+        https://robointellect.ru/docs/257
         """
         self.lib.RI_SDK_exec_RGB_LED_Flicker.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4583,7 +4537,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_get_color
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetColor
+        https://robointellect.ru/docs/260
         """
         self.lib.RI_SDK_exec_RGB_LED_GetColor.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4605,7 +4559,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_get_state
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_GetState
+        https://robointellect.ru/docs/259
         """
         self.lib.RI_SDK_exec_RGB_LED_GetState.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4623,7 +4577,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_single_pulse
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_SinglePulse
+        https://robointellect.ru/docs/254
         """
         self.lib.RI_SDK_exec_RGB_LED_SinglePulse.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4649,7 +4603,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_rgb_led_stop
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_Stop
+        https://robointellect.ru/docs/258
         """
         self.lib.RI_SDK_exec_RGB_LED_Stop.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4665,7 +4619,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_custom_device_init
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_CustomDeviceInit
+        https://robointellect.ru/docs/244
         """
         self.lib.RI_SDK_exec_RServoDrive_CustomDeviceInit.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4689,7 +4643,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Extend
+        https://robointellect.ru/docs/242
         """
         self.lib.RI_SDK_exec_RServoDrive_Extend.argtypes = [
             # name: exec; object type: int (тип C)
@@ -4707,7 +4661,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_ExtendToModel
+        https://robointellect.ru/docs/243
         """
         self.lib.RI_SDK_exec_RServoDrive_ExtendToModel.argtypes = [
             # name: baseDescriptor; object type: int (тип C)
@@ -4727,7 +4681,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_get_state
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_GetState
+        https://robointellect.ru/docs/245
         """
         self.lib.RI_SDK_exec_RServoDrive_GetState.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4745,7 +4699,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_rotate_by_pulse
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulse
+        https://robointellect.ru/docs/246
         """
         self.lib.RI_SDK_exec_RServoDrive_RotateByPulse.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4765,7 +4719,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_rotate_by_pulse_over_time
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateByPulseOverTime
+        https://robointellect.ru/docs/247
         """
         self.lib.RI_SDK_exec_RServoDrive_RotateByPulseOverTime.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4787,7 +4741,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_rotate_with_relative_speed
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed
+        https://robointellect.ru/docs/248
         """
         self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4811,7 +4765,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_rotate_with_relative_speed_over_time
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime
+        https://robointellect.ru/docs/249
         """
         self.lib.RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4835,7 +4789,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_r_servo_drive_stop
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Stop
+        https://robointellect.ru/docs/250
         """
         self.lib.RI_SDK_exec_RServoDrive_Stop.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4851,7 +4805,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_custom_device_init
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_CustomDeviceInit
+        https://robointellect.ru/docs/229
         """
         self.lib.RI_SDK_exec_ServoDrive_CustomDeviceInit.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4875,7 +4829,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Extend
+        https://robointellect.ru/docs/227
         """
         self.lib.RI_SDK_exec_ServoDrive_Extend.argtypes = [
             # name: exec; object type: int (тип C)
@@ -4893,7 +4847,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_ExtendToModel
+        https://robointellect.ru/docs/228
         """
         self.lib.RI_SDK_exec_ServoDrive_ExtendToModel.argtypes = [
             # name: baseDescriptor; object type: int (тип C)
@@ -4913,7 +4867,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_get_current_angle
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetCurrentAngle
+        https://robointellect.ru/docs/232
         """
         self.lib.RI_SDK_exec_ServoDrive_GetCurrentAngle.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4931,7 +4885,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_get_state
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_GetState
+        https://robointellect.ru/docs/233
         """
         self.lib.RI_SDK_exec_ServoDrive_GetState.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4949,7 +4903,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_min_step_rotate
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_MinStepRotate
+        https://robointellect.ru/docs/234
         """
         self.lib.RI_SDK_exec_ServoDrive_MinStepRotate.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4971,7 +4925,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_rotate
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Rotate
+        https://robointellect.ru/docs/236
         """
         self.lib.RI_SDK_exec_ServoDrive_Rotate.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -4993,7 +4947,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_rotate_with_relative_speed
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed
+        https://robointellect.ru/docs/238
         """
         self.lib.RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5017,7 +4971,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_set_position_to_mid_working_range
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange
+        https://robointellect.ru/docs/240
         """
         self.lib.RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5033,7 +4987,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_stop
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Stop
+        https://robointellect.ru/docs/239
         """
         self.lib.RI_SDK_exec_ServoDrive_Stop.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5049,7 +5003,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_turn
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_Turn
+        https://robointellect.ru/docs/235
         """
         self.lib.RI_SDK_exec_ServoDrive_Turn.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5071,7 +5025,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_turn_by_duty_cycle
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByDutyCycle
+        https://robointellect.ru/docs/230
         """
         self.lib.RI_SDK_exec_ServoDrive_TurnByDutyCycle.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5089,7 +5043,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_turn_by_pulse
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByPulse
+        https://robointellect.ru/docs/231
         """
         self.lib.RI_SDK_exec_ServoDrive_TurnByPulse.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5107,7 +5061,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.exec_servo_drive_turn_with_relative_speed
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed
+        https://robointellect.ru/docs/237
         """
         self.lib.RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5129,7 +5083,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.executor_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_Extend
+        https://robointellect.ru/docs/224
         """
         self.lib.RI_SDK_executor_Extend.argtypes = [
             # name: basic; object type: int (тип C)
@@ -5147,7 +5101,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.executor_state
 
-        https://docs.robointellect.ru/docs/main/risdk/api-executor/RI_SDK_executor_State
+        https://robointellect.ru/docs/225
         """
         self.lib.RI_SDK_executor_State.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5165,7 +5119,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_current
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Current
+        https://robointellect.ru/docs/271
         """
         self.lib.RI_SDK_sensor_VoltageSensor_Current.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5183,7 +5137,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_custom_device_init
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_CustomDeviceInit
+        https://robointellect.ru/docs/266
         """
         self.lib.RI_SDK_sensor_VoltageSensor_CustomDeviceInit.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5209,7 +5163,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Extend
+        https://robointellect.ru/docs/264
         """
         self.lib.RI_SDK_sensor_VoltageSensor_Extend.argtypes = [
             # name: sensor; object type: int (тип C)
@@ -5227,7 +5181,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ExtendToModel
+        https://robointellect.ru/docs/265
         """
         self.lib.RI_SDK_sensor_VoltageSensor_ExtendToModel.argtypes = [
             # name: base; object type: int (тип C)
@@ -5247,7 +5201,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_power
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Power
+        https://robointellect.ru/docs/270
         """
         self.lib.RI_SDK_sensor_VoltageSensor_Power.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5265,7 +5219,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_read_reg_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ReadRegBytes
+        https://robointellect.ru/docs/272
         """
         self.lib.RI_SDK_sensor_VoltageSensor_ReadRegBytes.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5289,7 +5243,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_sense
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Sense
+        https://robointellect.ru/docs/269
         """
         self.lib.RI_SDK_sensor_VoltageSensor_Sense.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5313,7 +5267,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_voltage
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Voltage
+        https://robointellect.ru/docs/267
         """
         self.lib.RI_SDK_sensor_VoltageSensor_Voltage.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5331,7 +5285,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_voltage_shunt
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_Shunt
+        https://robointellect.ru/docs/268
         """
         self.lib.RI_SDK_sensor_VoltageSensor_VoltageShunt.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5349,7 +5303,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sensor_voltage_sensor_write_reg_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_WriteRegBytes
+        https://robointellect.ru/docs/273
         """
         self.lib.RI_SDK_sensor_VoltageSensor_WriteRegBytes.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5373,7 +5327,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_close
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Close
+        https://robointellect.ru/docs/222
         """
         self.lib.RI_SDK_sigmod_PWM_Close.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5389,7 +5343,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_extend
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_Extend
+        https://robointellect.ru/docs/207
         """
         self.lib.RI_SDK_sigmod_PWM_Extend.argtypes = [
             # name: connector; object type: int (тип C)
@@ -5407,7 +5361,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_extend_to_model
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ExtendToModel
+        https://robointellect.ru/docs/208
         """
         self.lib.RI_SDK_sigmod_PWM_ExtendToModel.argtypes = [
             # name: baseDescriptor; object type: int (тип C)
@@ -5427,7 +5381,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_get_freq
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetFreq
+        https://robointellect.ru/docs/210
         """
         self.lib.RI_SDK_sigmod_PWM_GetFreq.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5445,7 +5399,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_get_port_duty_cycle
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortDutyCycle
+        https://robointellect.ru/docs/220
         """
         self.lib.RI_SDK_sigmod_PWM_GetPortDutyCycle.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5467,7 +5421,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_get_port_freq
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetPortFreq
+        https://robointellect.ru/docs/216
         """
         self.lib.RI_SDK_sigmod_PWM_GetPortFreq.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5487,7 +5441,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_get_resolution
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_GetResolution
+        https://robointellect.ru/docs/209
         """
         self.lib.RI_SDK_sigmod_PWM_GetResolution.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5505,7 +5459,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_read_byte
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadByte
+        https://robointellect.ru/docs/215
         """
         self.lib.RI_SDK_sigmod_PWM_ReadByte.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5525,7 +5479,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_read_reg_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ReadRegBytes
+        https://robointellect.ru/docs/213
         """
         self.lib.RI_SDK_sigmod_PWM_ReadRegBytes.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5549,7 +5503,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_reset_all
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetAll
+        https://robointellect.ru/docs/219
         """
         self.lib.RI_SDK_sigmod_PWM_ResetAll.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5565,7 +5519,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_reset_port
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ResetPort
+        https://robointellect.ru/docs/218
         """
         self.lib.RI_SDK_sigmod_PWM_ResetPort.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5583,7 +5537,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_set_freq
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetFreq
+        https://robointellect.ru/docs/211
         """
         self.lib.RI_SDK_sigmod_PWM_SetFreq.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5601,7 +5555,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_set_port_duty_cycle
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortDutyCycle
+        https://robointellect.ru/docs/221
         """
         self.lib.RI_SDK_sigmod_PWM_SetPortDutyCycle.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5623,7 +5577,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_set_port_freq
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_SetPortFreq
+        https://robointellect.ru/docs/217
         """
         self.lib.RI_SDK_sigmod_PWM_SetPortFreq.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5643,7 +5597,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_write_byte
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteByte
+        https://robointellect.ru/docs/214
         """
         self.lib.RI_SDK_sigmod_PWM_WriteByte.argtypes = [
             # name: descriptor; object type: int (тип C)
@@ -5663,7 +5617,7 @@ class RoboIntellectSDK(RoboIntellectBaseSDK):
         Обращение и документация:
         >>> self.sigmod_pwm_write_reg_bytes
 
-        https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_WriteRegBytes
+        https://robointellect.ru/docs/212
         """
         self.lib.RI_SDK_sigmod_PWM_WriteRegBytes.argtypes = [
             # name: descriptor; object type: int (тип C)

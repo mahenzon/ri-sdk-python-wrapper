@@ -1,15 +1,12 @@
 import logging
 import re
-from functools import cached_property
-from pathlib import Path
 from typing import Literal
 
 import requests
-import yaml
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 
 from ri_sdk_codegen.rendering.text_blocks import DescriptionBlock
-from ri_sdk_codegen.types import MethodParamSDK, MethodSDK, MethodsOptions
+from ri_sdk_codegen.types import MethodParamSDK, MethodSDK
 
 log = logging.getLogger(__name__)
 
@@ -18,7 +15,6 @@ class DocPageCrawler:
     def __init__(
         self,
         url: str,
-        methods_options_filepath: Path,
         request_timeout: int = 10,
     ) -> None:
         self.url = url
@@ -32,14 +28,6 @@ class DocPageCrawler:
         self.param_shared_object_type_col_idx = 1
         self.golang_grpc_object_type_col_idx = 2
         self.param_description_col_idx = 3
-        self.methods_options_filepath = methods_options_filepath
-
-    @classmethod
-    def _ensure_is_tag_type(cls, val: Tag | NavigableString | None) -> Literal[True]:
-        if isinstance(val, Tag):
-            return True
-        msg = f"Expected Tag, got {type(val)}: {val}"
-        raise ValueError(msg)
 
     def _get_method_name(self, soup: BeautifulSoup) -> str:
         """
@@ -58,28 +46,6 @@ class DocPageCrawler:
             msg = f"No header value with RI_SDK_. URL: {self.url}, tag: {h1_tag}"
             raise ValueError(msg)
         return h1_tag.string
-
-    @cached_property
-    def _methods_options(self) -> MethodsOptions:
-        """
-        Read and save methods options
-        :return:
-        """
-        if not self.methods_options_filepath.is_file():
-            return MethodsOptions()
-        with self.methods_options_filepath.open() as f:
-            return MethodsOptions.model_validate(yaml.safe_load(f).get("methods", {}))
-
-    def _validate_method_name(self, method_name: str) -> str:
-        """
-        Method name can be overridden
-
-        :param method_name:
-        :return:
-        """
-        if method_name in self._methods_options.names_overrides:
-            return self._methods_options.names_overrides[method_name]
-        return method_name
 
     def _get_description_tag(self, soup: BeautifulSoup) -> Tag:
         description_h2 = soup.find("h2", id=self.description_h2_tag_id)
@@ -151,30 +117,32 @@ class DocPageCrawler:
         soup: BeautifulSoup,
     ) -> list[DescriptionBlock]:
         description_h2 = self._get_description_tag(soup)
-        # Closest "p" is description
+        # Skip whitespace nodes introduced by the new documentation renderer.
         next_tag: Tag = self._get_as_tag(
             # just for MyPy (extra validation)
             description_h2.find_next("p"),
         )
         description_blocks: list[DescriptionBlock] = []
-        # probably "h2" is the where description ends
         while next_tag is not None and next_tag.name != "h2":
             block = self._process_description_tag(next_tag)
             if block:
                 description_blocks.append(block)
-            next_tag = self._get_as_tag(next_tag.next_sibling)
+            next_tag = self._get_as_tag(next_tag.find_next_sibling())
         log.debug("+ Description lines %s", description_blocks)
         return description_blocks
 
     def _prepare_method_param_details(self, row: Tag) -> MethodParamSDK:
         table_row = row.find_all("td")
-        param_name = table_row[self.param_name_col_idx].get_text()
+        if len(table_row) != self.param_description_col_idx + 1:
+            msg = f"Unexpected parameter columns on {self.url}"
+            raise ValueError(msg)
+        param_name = table_row[self.param_name_col_idx].get_text(strip=True)
         param_shared_object_type = table_row[
             self.param_shared_object_type_col_idx
-        ].get_text()
-        # ruff: noqa: ERA001
-        # golang_grpc_object_type = table_row[2].get_text()
-        param_description = table_row[self.param_description_col_idx].get_text()
+        ].get_text(strip=True)
+        param_description = table_row[self.param_description_col_idx].get_text(
+            strip=True,
+        )
         return MethodParamSDK.from_info(
             name=param_name,
             shared_object_type=param_shared_object_type,
@@ -210,9 +178,9 @@ class DocPageCrawler:
     def prepare_method_sdk_info(self) -> MethodSDK:
         log.debug("Read url %s", self.url)
         response = requests.get(self.url, timeout=self.request_timeout)
+        response.raise_for_status()
         soup = BeautifulSoup(response.content, "html.parser")
         method_name = self._get_method_name(soup)
-        method_name = self._validate_method_name(method_name)
         log.debug("* Method name: %r", method_name)
         all_description_lines = self._get_description_blocks(soup)
         params = self._get_params(soup)

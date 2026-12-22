@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_LinkVoltageSensorToController",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkVoltageSensorToController",
+  "url": "https://robointellect.ru/docs/187",
   "description_blocks": [
     {
       "values": [
-        "Сообщает библиотеке, что необходимо программно связать датчик тока, напряжения и мощности с дескриптором descriptor с i2c адаптером с дескриптором  to по адресу addr"
+        "Сообщает библиотеке, что необходимо программно связать датчик тока, напряжения и мощности с дескриптором descriptor с i2c адаптером с дескриптором to по адресу addr"
       ],
       "type": "block"
     },

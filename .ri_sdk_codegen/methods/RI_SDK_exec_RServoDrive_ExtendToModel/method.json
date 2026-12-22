@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RServoDrive_ExtendToModel",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_ExtendToModel",
+  "url": "https://robointellect.ru/docs/243",
   "description_blocks": [
     {
       "values": [
@@ -10,8 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент устройства сервопривода вращения с дескриптором  base.",
-        "Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели сервопривода вращения)"
+        "Расширяет компонент устройства сервопривода вращения с дескриптором base. Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели сервопривода вращения)"
       ],
       "type": "block"
     },

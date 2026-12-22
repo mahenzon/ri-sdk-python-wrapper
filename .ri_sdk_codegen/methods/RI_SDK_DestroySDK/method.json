@@ -1,16 +1,10 @@
 {
   "name": "RI_SDK_DestroySDK",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-end-functions/RI_SDK_DestroySDK",
+  "url": "https://robointellect.ru/docs/191",
   "description_blocks": [
     {
       "values": [
-        "Функция удаляет компонент с дескриптором равным параметру, переданному в функцию"
-      ],
-      "type": "block"
-    },
-    {
-      "values": [
-        "Доступны следующие группы компонентов:"
+        "Завершает работу RI SDK. При isForce очищает реестр компонентов."
       ],
       "type": "block"
     }

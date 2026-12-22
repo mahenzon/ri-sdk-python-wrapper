@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RGB_LED_ExtendToModel",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-led/RI_SDK_exec_RGB_LED_ExtendToModel",
+  "url": "https://robointellect.ru/docs/253",
   "description_blocks": [
     {
       "values": [
@@ -10,8 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент устройства светодиода с дескриптором  base,  Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели светодиода)",
-        "Доступные модели сервопривода: ky016"
+        "Расширяет компонент устройства светодиода с дескриптором base, Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели светодиода) Доступные модели сервопривода: ky016"
       ],
       "type": "block"
     }

@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_ServoDrive_TurnByPulse",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive/RI_SDK_exec_ServoDrive_TurnByPulse",
+  "url": "https://robointellect.ru/docs/231",
   "description_blocks": [
     {
       "values": [
@@ -10,14 +10,13 @@
     },
     {
       "values": [
-        "Дает команду сервоприводу  дескриптором descriptor встать в положение, соответствующее переданному значению управляющего импульса. "
+        "Дает команду сервоприводу дескриптором descriptor встать в положение, соответствующее переданному значению управляющего импульса."
       ],
       "type": "block"
     },
     {
       "values": [
-        "Размер рабочего  диапазона для mg90s - 2444 мкс () ~ 219 градусов (от 0 до 219)",
-        "Максимальный импульс - 2711 мкс"
+        "Размер рабочего диапазона для mg90s - 2444 мкс () ~ 219 градусов (от 0 до 219) Максимальный импульс - 2711 мкс"
       ],
       "type": "block"
     }

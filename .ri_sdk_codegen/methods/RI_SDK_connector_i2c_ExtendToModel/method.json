@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_connector_i2c_ExtendToModel",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_ExtendToModel",
+  "url": "https://robointellect.ru/docs/196",
   "description_blocks": [
     {
       "values": [
-        "Расширяет компонент группы коннекторов с дескриптором  i2cDescriptor,  записывает в параметр descriptor дескриптор нового компонента (i2c адаптера)"
+        "Расширяет компонент группы коннекторов с дескриптором i2cDescriptor, записывает в параметр descriptor дескриптор нового компонента (i2c адаптера)"
       ],
       "type": "block"
     },

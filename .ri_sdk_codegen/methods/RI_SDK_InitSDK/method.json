@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_InitSDK",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-start-functions/RI_SDK_InitSDK",
+  "url": "https://robointellect.ru/docs/174",
   "description_blocks": [
     {
       "values": [
-        "Инициализация RI SDK. Инициализирует библиотеку RI SDK.  Инициализацию необходимо выполнять в самом начале выполнения программы. Иначе остальные функции будут возвращать ошибку."
+        "Инициализация RI SDK. Инициализирует библиотеку RI SDK. Инициализацию необходимо выполнять в самом начале выполнения программы. Иначе остальные функции будут возвращать ошибку."
       ],
       "type": "block"
     }

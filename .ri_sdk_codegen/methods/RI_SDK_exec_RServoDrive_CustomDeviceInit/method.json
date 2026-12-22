@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RServoDrive_CustomDeviceInit",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_CustomDeviceInit",
+  "url": "https://robointellect.ru/docs/244",
   "description_blocks": [
     {
       "values": [
@@ -16,8 +16,7 @@
     },
     {
       "values": [
-        "Устанавливает значения минимального и максимального импульса для поворота по часовой и против часовой стрелки (мкс).",
-        "Эти значение устанавливаются для сервопривода вращения с дескриптором descriptor."
+        "Устанавливает значения минимального и максимального импульса для поворота по часовой и против часовой стрелки (мкс). Эти значение устанавливаются для сервопривода вращения с дескриптором descriptor."
       ],
       "type": "block"
     },

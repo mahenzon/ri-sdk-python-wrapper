@@ -1,0 +1,604 @@
+{
+  "RI_SDK_CreateBasic": {
+    "method": "create_basic",
+    "table": "descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int*, char*",
+    "inputs": "",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_CreateDeviceComponent": {
+    "method": "create_device_component",
+    "table": "group:char[], deviceName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "char*, char*, int*, char*",
+    "inputs": "group device_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_CreateGroupComponent": {
+    "method": "create_group_component",
+    "table": "group:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "char*, int*, char*",
+    "inputs": "group",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_CreateModelComponent": {
+    "method": "create_model_component",
+    "table": "group:char[], deviceName:char[], modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "char*, char*, char*, int*, char*",
+    "inputs": "group device_name model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_DestroyComponent": {
+    "method": "destroy_component",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_DestroySDK": {
+    "method": "destroy_sdk",
+    "table": "isForce:bool, errorText:char[1000], errorCode:int",
+    "abi": "_Bool, char*",
+    "inputs": "is_force",
+    "outputs": "error_code"
+  },
+  "RI_SDK_Device_ModelList": {
+    "method": "device_model_list",
+    "table": "deviceType:char[], modelList:char[], errorText:char[1000], errorCode:int",
+    "abi": "char*, char*, char*",
+    "inputs": "device_type model_list",
+    "outputs": "error_code"
+  },
+  "RI_SDK_InitSDK": {
+    "method": "init_sdk",
+    "table": "logLevel:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "log_level",
+    "outputs": "error_code"
+  },
+  "RI_SDK_LinkLedToController": {
+    "method": "link_led_to_controller",
+    "table": "descriptor:int, pwm:int, rport:int, gport:int, bport:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, char*",
+    "inputs": "descriptor pwm rport gport bport",
+    "outputs": "error_code"
+  },
+  "RI_SDK_LinkPWMToController": {
+    "method": "link_pwm_to_controller",
+    "table": "descriptor:int, to:int, addr:uint8_t, errorText:char[1000], errorCode:int",
+    "abi": "int, int, uint8_t, char*",
+    "inputs": "descriptor to addr",
+    "outputs": "error_code"
+  },
+  "RI_SDK_LinkRServodriveToController": {
+    "method": "link_r_servodrive_to_controller",
+    "table": "descriptor:int, pwm:int, port:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, char*",
+    "inputs": "descriptor pwm port",
+    "outputs": "error_code"
+  },
+  "RI_SDK_LinkServodriveToController": {
+    "method": "link_servodrive_to_controller",
+    "table": "descriptor:int, pwm:int, port:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, char*",
+    "inputs": "descriptor pwm port",
+    "outputs": "error_code"
+  },
+  "RI_SDK_LinkVoltageSensorToController": {
+    "method": "link_voltage_sensor_to_controller",
+    "table": "descriptor:int, to:int, addr:uint8_t, errorText:char[1000], errorCode:int",
+    "abi": "int, int, uint8_t, char*",
+    "inputs": "descriptor to addr",
+    "outputs": "error_code"
+  },
+  "RI_SDK_Sensor_Extend": {
+    "method": "sensor_extend",
+    "table": "basic:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "basic",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_connector_Extend": {
+    "method": "connector_extend",
+    "table": "basic:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "basic",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_connector_i2c_Close": {
+    "method": "connector_i2c_close",
+    "table": "descriptor:int, addr:uint8_t, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, char*",
+    "inputs": "descriptor addr",
+    "outputs": "error_code"
+  },
+  "RI_SDK_connector_i2c_CloseAll": {
+    "method": "connector_i2c_close_all",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_connector_i2c_Extend": {
+    "method": "connector_i2c_extend",
+    "table": "connectorDescriptor:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "connector_descriptor",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_connector_i2c_ExtendToModel": {
+    "method": "connector_i2c_extend_to_model",
+    "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base_descriptor model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_connector_i2c_Open": {
+    "method": "connector_i2c_open",
+    "table": "descriptor:int, addr:uint8_t, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, char*",
+    "inputs": "descriptor addr",
+    "outputs": "error_code"
+  },
+  "RI_SDK_connector_i2c_ReadByte": {
+    "method": "connector_i2c_read_byte",
+    "table": "descriptor:int, addr:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t*, char*",
+    "inputs": "descriptor addr",
+    "outputs": "error_code value"
+  },
+  "RI_SDK_connector_i2c_ReadBytes": {
+    "method": "connector_i2c_read_bytes",
+    "table": "descriptor:int, addr:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "inputs": "descriptor addr length",
+    "outputs": "error_code buf read_bytes_len"
+  },
+  "RI_SDK_connector_i2c_SetBus": {
+    "method": "connector_i2c_set_bus",
+    "table": "descriptor:int, bus:int, nextBus:*int, prevBus:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int*, int*, char*",
+    "inputs": "descriptor bus",
+    "outputs": "error_code next_bus prev_bus"
+  },
+  "RI_SDK_connector_i2c_State": {
+    "method": "connector_i2c_state",
+    "table": "descriptor:int, state:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code state"
+  },
+  "RI_SDK_connector_i2c_WriteByte": {
+    "method": "connector_i2c_write_byte",
+    "table": "descriptor:int, addr:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t, char*",
+    "inputs": "descriptor addr value",
+    "outputs": "error_code"
+  },
+  "RI_SDK_connector_i2c_WriteBytes": {
+    "method": "connector_i2c_write_bytes",
+    "table": "descriptor:int, addr:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "inputs": "descriptor addr buf",
+    "outputs": "error_code wrote_bytes_len"
+  },
+  "RI_SDK_exec_RGB_LED_Extend": {
+    "method": "exec_rgb_led_extend",
+    "table": "exec:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "executor",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_RGB_LED_ExtendToModel": {
+    "method": "exec_rgb_led_extend_to_model",
+    "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base_descriptor model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_RGB_LED_FlashingWithFrequency": {
+    "method": "exec_rgb_led_flashing_with_frequency",
+    "table": "descriptor:int, r:int, g:int, b:int, frequency:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, int, _Bool, char*",
+    "inputs": "descriptor r g b frequency qty run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RGB_LED_FlashingWithPause": {
+    "method": "exec_rgb_led_flashing_with_pause",
+    "table": "descriptor:int, r:int, g:int, b:int, duration:int, pause:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, int, int, _Bool, char*",
+    "inputs": "descriptor r g b duration pause qty run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RGB_LED_Flicker": {
+    "method": "exec_rgb_led_flicker",
+    "table": "descriptor:int, r:int, g:int, b:int, duration:int, qty:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, int, _Bool, char*",
+    "inputs": "descriptor r g b duration qty run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RGB_LED_GetColor": {
+    "method": "exec_rgb_led_get_color",
+    "table": "descriptor:int, r:*int, g:*int, b:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, int*, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code r g b"
+  },
+  "RI_SDK_exec_RGB_LED_GetState": {
+    "method": "exec_rgb_led_get_state",
+    "table": "descriptor:int, state:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code state"
+  },
+  "RI_SDK_exec_RGB_LED_SinglePulse": {
+    "method": "exec_rgb_led_single_pulse",
+    "table": "descriptor:int, r:int, g:int, b:int, duration:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, _Bool, char*",
+    "inputs": "descriptor r g b duration run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RGB_LED_Stop": {
+    "method": "exec_rgb_led_stop",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_CustomDeviceInit": {
+    "method": "exec_r_servo_drive_custom_device_init",
+    "table": "descriptor:int, minPulseClockwise:int, maxPulseClockwise:int, minPulseCounterClockwise:int, maxPulseCounterClockwise:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, char*",
+    "inputs": "descriptor min_pulse_clockwise max_pulse_clockwise min_pulse_counter_clockwise max_pulse_counter_clockwise",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_Extend": {
+    "method": "exec_r_servo_drive_extend",
+    "table": "exec:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "executor",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_RServoDrive_ExtendToModel": {
+    "method": "exec_r_servo_drive_extend_to_model",
+    "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base_descriptor model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_RServoDrive_GetState": {
+    "method": "exec_r_servo_drive_get_state",
+    "table": "descriptor:int, state:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code state"
+  },
+  "RI_SDK_exec_RServoDrive_RotateByPulse": {
+    "method": "exec_r_servo_drive_rotate_by_pulse",
+    "table": "descriptor:int, pulse:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, _Bool, char*",
+    "inputs": "descriptor pulse run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_RotateByPulseOverTime": {
+    "method": "exec_r_servo_drive_rotate_by_pulse_over_time",
+    "table": "descriptor:int, pulse:int, timeout:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor pulse timeout run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeed": {
+    "method": "exec_r_servo_drive_rotate_with_relative_speed",
+    "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor direction speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_RotateWithRelativeSpeedOverTime": {
+    "method": "exec_r_servo_drive_rotate_with_relative_speed_over_time",
+    "table": "descriptor:int, direction:int, speed:int, timeout:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, _Bool, char*",
+    "inputs": "descriptor direction speed timeout run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_RServoDrive_Stop": {
+    "method": "exec_r_servo_drive_stop",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_CustomDeviceInit": {
+    "method": "exec_servo_drive_custom_device_init",
+    "table": "descriptor:int, maxImpulse:int, minImpulse:int, maxSpeed:int, rangeAngle:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, int, char*",
+    "inputs": "descriptor max_impulse min_impulse max_speed range_angle",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_Extend": {
+    "method": "exec_servo_drive_extend",
+    "table": "exec:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "executor",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_ServoDrive_ExtendToModel": {
+    "method": "exec_servo_drive_extend_to_model",
+    "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base_descriptor model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_exec_ServoDrive_GetCurrentAngle": {
+    "method": "exec_servo_drive_get_current_angle",
+    "table": "descriptor:int, angle:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code angle"
+  },
+  "RI_SDK_exec_ServoDrive_GetState": {
+    "method": "exec_servo_drive_get_state",
+    "table": "descriptor:int, state:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code state"
+  },
+  "RI_SDK_exec_ServoDrive_MinStepRotate": {
+    "method": "exec_servo_drive_min_step_rotate",
+    "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor direction speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_Rotate": {
+    "method": "exec_servo_drive_rotate",
+    "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor direction speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_RotateWithRelativeSpeed": {
+    "method": "exec_servo_drive_rotate_with_relative_speed",
+    "table": "descriptor:int, direction:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor direction speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_SetPositionToMidWorkingRange": {
+    "method": "exec_servo_drive_set_position_to_mid_working_range",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_Stop": {
+    "method": "exec_servo_drive_stop",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_Turn": {
+    "method": "exec_servo_drive_turn",
+    "table": "descriptor:int, angle:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor angle speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_TurnByDutyCycle": {
+    "method": "exec_servo_drive_turn_by_duty_cycle",
+    "table": "descriptor:int, steps:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, char*",
+    "inputs": "descriptor steps",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_TurnByPulse": {
+    "method": "exec_servo_drive_turn_by_pulse",
+    "table": "descriptor:int, pulse:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, char*",
+    "inputs": "descriptor pulse",
+    "outputs": "error_code"
+  },
+  "RI_SDK_exec_ServoDrive_TurnWithRelativeSpeed": {
+    "method": "exec_servo_drive_turn_with_relative_speed",
+    "table": "descriptor:int, angle:int, speed:int, async:bool, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, _Bool, char*",
+    "inputs": "descriptor angle speed run_async",
+    "outputs": "error_code"
+  },
+  "RI_SDK_executor_Extend": {
+    "method": "executor_extend",
+    "table": "basic:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "basic",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_executor_State": {
+    "method": "executor_state",
+    "table": "descriptor:int, state:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code state"
+  },
+  "RI_SDK_sensor_VoltageSensor_Current": {
+    "method": "sensor_voltage_sensor_current",
+    "table": "descriptor:int, current:*float, errorText:char[1000], errorCode:int",
+    "abi": "int, float*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code current"
+  },
+  "RI_SDK_sensor_VoltageSensor_CustomDeviceInit": {
+    "method": "sensor_voltage_sensor_custom_device_init",
+    "table": "descriptor:int, lsbBus:float, lsbShunt:float, shuntResist:float, regVoltageShunt:uint8_t, regVoltageBus:uint8_t, errorText:char[1000], errorCode:int",
+    "abi": "int, float, float, float, char*, uint8_t, uint8_t",
+    "inputs": "descriptor lsb_bus lsb_shunt shunt_resist reg_voltage_shunt reg_voltage_bus",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sensor_VoltageSensor_Extend": {
+    "method": "sensor_voltage_sensor_extend",
+    "table": "sensor:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "sensor",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_sensor_VoltageSensor_ExtendToModel": {
+    "method": "sensor_voltage_sensor_extend_to_model",
+    "table": "base:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_sensor_VoltageSensor_Power": {
+    "method": "sensor_voltage_sensor_power",
+    "table": "descriptor:int, power:*float, errorText:char[1000], errorCode:int",
+    "abi": "int, float*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code power"
+  },
+  "RI_SDK_sensor_VoltageSensor_ReadRegBytes": {
+    "method": "sensor_voltage_sensor_read_reg_bytes",
+    "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "inputs": "descriptor reg length",
+    "outputs": "error_code buf read_bytes_len"
+  },
+  "RI_SDK_sensor_VoltageSensor_Sense": {
+    "method": "sensor_voltage_sensor_sense",
+    "table": "descriptor:int, voltage:*float, voltageShunt:*float, current:*float, power:*float, errorText:char[1000], errorCode:int",
+    "abi": "int, float*, float*, float*, float*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code voltage voltage_shunt current power"
+  },
+  "RI_SDK_sensor_VoltageSensor_Voltage": {
+    "method": "sensor_voltage_sensor_voltage",
+    "table": "descriptor:int, voltage:float, errorText:char[1000], errorCode:int",
+    "abi": "int, float*, char*",
+    "inputs": "descriptor voltage",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sensor_VoltageSensor_VoltageShunt": {
+    "method": "sensor_voltage_sensor_voltage_shunt",
+    "table": "descriptor:int, voltageShunt:*float, errorText:char[1000], errorCode:int",
+    "abi": "int, float*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code voltage_shunt"
+  },
+  "RI_SDK_sensor_VoltageSensor_WriteRegBytes": {
+    "method": "sensor_voltage_sensor_write_reg_bytes",
+    "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "inputs": "descriptor reg buf",
+    "outputs": "error_code wrote_bytes_len"
+  },
+  "RI_SDK_sigmod_PWM_Close": {
+    "method": "sigmod_pwm_close",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_Extend": {
+    "method": "sigmod_pwm_extend",
+    "table": "connector:int, descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "connector",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_sigmod_PWM_ExtendToModel": {
+    "method": "sigmod_pwm_extend_to_model",
+    "table": "baseDescriptor:int, modelName:char[], descriptor:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*, int*, char*",
+    "inputs": "base_descriptor model_name",
+    "outputs": "error_code descriptor"
+  },
+  "RI_SDK_sigmod_PWM_GetFreq": {
+    "method": "sigmod_pwm_get_freq",
+    "table": "descriptor:int, freq:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code freq"
+  },
+  "RI_SDK_sigmod_PWM_GetPortDutyCycle": {
+    "method": "sigmod_pwm_get_port_duty_cycle",
+    "table": "descriptor:int, port:int, on:*int, off:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int*, int*, char*",
+    "inputs": "descriptor port",
+    "outputs": "error_code on off"
+  },
+  "RI_SDK_sigmod_PWM_GetPortFreq": {
+    "method": "sigmod_pwm_get_port_freq",
+    "table": "descriptor:int, port:int, freq:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int*, char*",
+    "inputs": "descriptor port",
+    "outputs": "error_code freq"
+  },
+  "RI_SDK_sigmod_PWM_GetResolution": {
+    "method": "sigmod_pwm_get_resolution",
+    "table": "descriptor:int, resolution:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, int*, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code resolution"
+  },
+  "RI_SDK_sigmod_PWM_ReadByte": {
+    "method": "sigmod_pwm_read_byte",
+    "table": "descriptor:int, reg:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t*, char*",
+    "inputs": "descriptor reg",
+    "outputs": "error_code value"
+  },
+  "RI_SDK_sigmod_PWM_ReadRegBytes": {
+    "method": "sigmod_pwm_read_reg_bytes",
+    "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, readBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t*, int, int*, char*",
+    "inputs": "descriptor reg length",
+    "outputs": "error_code buf read_bytes_len"
+  },
+  "RI_SDK_sigmod_PWM_ResetAll": {
+    "method": "sigmod_pwm_reset_all",
+    "table": "descriptor:int, errorText:char[1000], errorCode:int",
+    "abi": "int, char*",
+    "inputs": "descriptor",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_ResetPort": {
+    "method": "sigmod_pwm_reset_port",
+    "table": "descriptor:int, port:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, char*",
+    "inputs": "descriptor port",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_SetFreq": {
+    "method": "sigmod_pwm_set_freq",
+    "table": "descriptor:int, freq:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, char*",
+    "inputs": "descriptor freq",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_SetPortDutyCycle": {
+    "method": "sigmod_pwm_set_port_duty_cycle",
+    "table": "descriptor:int, port:int, on:int, off:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, int, char*",
+    "inputs": "descriptor port on off",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_SetPortFreq": {
+    "method": "sigmod_pwm_set_port_freq",
+    "table": "descriptor:int, port:int, freq:int, errorText:char[1000], errorCode:int",
+    "abi": "int, int, int, char*",
+    "inputs": "descriptor port freq",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_WriteByte": {
+    "method": "sigmod_pwm_write_byte",
+    "table": "descriptor:int, reg:uint8_t, value:*long long unsigned, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t, char*",
+    "inputs": "descriptor reg value",
+    "outputs": "error_code"
+  },
+  "RI_SDK_sigmod_PWM_WriteRegBytes": {
+    "method": "sigmod_pwm_write_reg_bytes",
+    "table": "descriptor:int, reg:uint8_t, buf:*long long unsigned[len], len:int, wroteBytesLen:*int, errorText:char[1000], errorCode:int",
+    "abi": "int, uint8_t, uint64_t, int, int*, char*",
+    "inputs": "descriptor reg buf",
+    "outputs": "error_code wrote_bytes_len"
+  }
+}

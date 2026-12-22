@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_connector_i2c_CloseAll",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_CloseAll",
+  "url": "https://robointellect.ru/docs/200",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "После закрытия соединения по данному адресу, функции чтения/записи для всех адресов  будут возвращать ошибку."
+        "После закрытия соединения по данному адресу, функции чтения/записи для всех адресов будут возвращать ошибку."
       ],
       "type": "block"
     },

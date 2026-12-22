@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RServoDrive_Extend",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_Extend",
+  "url": "https://robointellect.ru/docs/242",
   "description_blocks": [
     {
       "values": [
@@ -10,8 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент группы исполнителей с дескриптором  exec.",
-        "Записывает в параметр descriptor дескриптор нового компонента (Сервопривода вращения)"
+        "Расширяет компонент группы исполнителей с дескриптором exec. Записывает в параметр descriptor дескриптор нового компонента (Сервопривода вращения)"
       ],
       "type": "block"
     }

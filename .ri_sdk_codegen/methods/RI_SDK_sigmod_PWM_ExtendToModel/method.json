@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_sigmod_PWM_ExtendToModel",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-pwm/RI_SDK_sigmod_PWM_ExtendToModel",
+  "url": "https://robointellect.ru/docs/208",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент устройства ШИМ модулятор с дескриптором  baseDescriptor,  Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели ШИМ модулятора)"
+        "Расширяет компонент устройства ШИМ модулятор с дескриптором baseDescriptor, Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели ШИМ модулятора)"
       ],
       "type": "block"
     },

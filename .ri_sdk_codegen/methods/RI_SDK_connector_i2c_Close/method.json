@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_connector_i2c_Close",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_Close",
+  "url": "https://robointellect.ru/docs/199",
   "description_blocks": [
     {
       "values": [
-        "Закрывает соединение по адресу  addr для i2c адаптера с дескриптором descriptor"
+        "Закрывает соединение по адресу addr для i2c адаптера с дескриптором descriptor"
       ],
       "type": "block"
     },

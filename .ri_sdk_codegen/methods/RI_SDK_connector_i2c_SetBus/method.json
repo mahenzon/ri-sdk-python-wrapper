@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_connector_i2c_SetBus",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_SetBus",
+  "url": "https://robointellect.ru/docs/197",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Если не вызывать эту функцию, то номер шины будет определён автоматически, причем для Linux на архитектуре aarch64 номер шины всегда будет равен 1. "
+        "Если не вызывать эту функцию, то номер шины будет определён автоматически, причем для Linux на архитектуре aarch64 номер шины всегда будет равен 1."
       ],
       "type": "block"
     },
@@ -34,7 +34,7 @@
     },
     {
       "values": [
-        "Ошибки, возвращаемые RI SDK при вызове функции RI_SDK_connector_i2c_SetBus​"
+        "Ошибки, возвращаемые RI SDK при вызове функции RI_SDK_connector_i2c_SetBus #"
       ],
       "type": "block"
     },

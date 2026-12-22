@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_exec_RServoDrive_GetState",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-executor/api-servodrive-rotate/RI_SDK_exec_RServoDrive_GetState",
+  "url": "https://robointellect.ru/docs/245",
   "description_blocks": [
     {
       "values": [
@@ -10,13 +10,13 @@
     },
     {
       "values": [
-        "Получает значение константы состояния  сервопривода с дескриптором descriptor и записывает его в state."
+        "Получает значение константы состояния сервопривода с дескриптором descriptor и записывает его в state."
       ],
       "type": "block"
     },
     {
       "values": [
-        "Коды состояния: "
+        "Коды состояния:"
       ],
       "type": "block"
     },

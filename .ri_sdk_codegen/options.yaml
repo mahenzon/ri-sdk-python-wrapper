@@ -1,3 +1,11 @@
 methods:
   names_overrides:
     RI_SDK_sensor_VoltageSensor_Shunt: RI_SDK_sensor_VoltageSensor_VoltageShunt
+  descriptions:
+    RI_SDK_DestroySDK:
+      - values:
+          - Завершает работу RI SDK. При isForce очищает реестр компонентов.
+    RI_SDK_exec_ServoDrive_TurnByDutyCycle:
+      - values:
+          - Устанавливает абсолютное положение сервопривода в шагах ШИМ.
+          - Допустимый диапазон зависит от калибровки сервопривода, частоты и разрешения ШИМ. Для PCA9685 используйте параметры подключённого контроллера.

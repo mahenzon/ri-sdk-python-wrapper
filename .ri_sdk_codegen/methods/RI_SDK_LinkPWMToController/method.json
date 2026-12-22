@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_LinkPWMToController",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkPWMToController",
+  "url": "https://robointellect.ru/docs/183",
   "description_blocks": [
     {
       "values": [
-        "Сообщает библиотеки, что необходимо программно связать pwm  с дескриптором descriptor с i2c адаптером с дескриптором  to по адресу addr"
+        "Сообщает библиотеки, что необходимо программно связать pwm с дескриптором descriptor с i2c адаптером с дескриптором to по адресу addr"
       ],
       "type": "block"
     },

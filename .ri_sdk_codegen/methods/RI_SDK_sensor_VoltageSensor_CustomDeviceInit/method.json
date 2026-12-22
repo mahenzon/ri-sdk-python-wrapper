@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_sensor_VoltageSensor_CustomDeviceInit",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_CustomDeviceInit",
+  "url": "https://robointellect.ru/docs/266",
   "description_blocks": [
     {
       "values": [
@@ -16,8 +16,7 @@
     },
     {
       "values": [
-        "Устанавливает значение младшего бита напряжения на шине(Вольт), значение младшего бита напряжения на шунте(Вольт) и сопротивление шунта(Ом). Эти значение устанавливаются для датчика тока, напряжения и мощности с дескриптором descriptor.",
-        "Также задаются номера регистров для чтения значения напряжения на шунте (regVoltageShunt) и напряжения на шине (regVoltageBus)."
+        "Устанавливает значение младшего бита напряжения на шине(Вольт), значение младшего бита напряжения на шунте(Вольт) и сопротивление шунта(Ом). Эти значение устанавливаются для датчика тока, напряжения и мощности с дескриптором descriptor. Также задаются номера регистров для чтения значения напряжения на шунте (regVoltageShunt) и напряжения на шине (regVoltageBus)."
       ],
       "type": "block"
     },
@@ -61,7 +60,7 @@
       "python_type": "float",
       "py_ctype": "c_float",
       "shared_object_type": "float (тип C)",
-      "description": "Сопротивление шунта  (Ом)",
+      "description": "Сопротивление шунта (Ом)",
       "is_pointer": false,
       "pointer_py_ctype": "POINTER"
     },

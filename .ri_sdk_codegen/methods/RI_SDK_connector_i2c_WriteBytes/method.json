@@ -1,16 +1,16 @@
 {
   "name": "RI_SDK_connector_i2c_WriteBytes",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-connector/api-i2c-adapter/RI_SDK_connector_i2c_WriteBytes",
+  "url": "https://robointellect.ru/docs/205",
   "description_blocks": [
     {
       "values": [
-        "Записывает len байтов из buf через  i2c адаптера по адресу addr "
+        "Записывает len байтов из buf через i2c адаптера по адресу addr"
       ],
       "type": "block"
     },
     {
       "values": [
-        "Длина массива байт buf должна быть раной len "
+        "Длина массива байт buf должна быть раной len"
       ],
       "type": "block"
     }

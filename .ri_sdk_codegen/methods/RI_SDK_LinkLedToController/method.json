@@ -1,10 +1,10 @@
 {
   "name": "RI_SDK_LinkLedToController",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-basic/api-link-functions/RI_SDK_LinkLedToController",
+  "url": "https://robointellect.ru/docs/186",
   "description_blocks": [
     {
       "values": [
-        "Сообщает библиотеке, что необходимо программно связать компонент светодиода с дескриптором descriptor и ШИМ модулятором  с дескриптором  pwm по порту port."
+        "Сообщает библиотеке, что необходимо программно связать компонент светодиода с дескриптором descriptor и ШИМ модулятором с дескриптором pwm по порту port."
       ],
       "type": "block"
     },
@@ -57,7 +57,7 @@
       "python_type": "int",
       "py_ctype": "c_int",
       "shared_object_type": "int (тип C)",
-      "description": "Порт подключения синего  цвета",
+      "description": "Порт подключения синего цвета",
       "is_pointer": false,
       "pointer_py_ctype": "POINTER"
     },

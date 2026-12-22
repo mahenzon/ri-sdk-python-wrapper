@@ -1,6 +1,6 @@
 {
   "name": "RI_SDK_sensor_VoltageSensor_ExtendToModel",
-  "url": "https://docs.robointellect.ru/docs/main/risdk/api-sensor/api-current-sensor/RI_SDK_sensor_VoltageSensor_ExtendToModel",
+  "url": "https://robointellect.ru/docs/265",
   "description_blocks": [
     {
       "values": [
@@ -10,7 +10,7 @@
     },
     {
       "values": [
-        "Расширяет компонент датчика тока, напряжения и мощности с дескриптором  base.  Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели датчика тока, напряжения и мощности)"
+        "Расширяет компонент датчика тока, напряжения и мощности с дескриптором base. Записывает в параметр descriptor дескриптор нового компонента (компонент конкретной модели датчика тока, напряжения и мощности)"
       ],
       "type": "block"
     },
