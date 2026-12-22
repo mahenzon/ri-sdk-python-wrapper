@@ -73,7 +73,6 @@ codegen = [
 ]
 lint = [
     "pre-commit>=3.7.1,<4",
-    "black>=24.4.2,<25",
     "ruff>=0.5.3,<0.6",
     "mypy>=1.11,<2",
     "types-pyyaml>=6.0.12.20240311,<7",
@@ -126,21 +125,8 @@ packages = [
     "ri_sdk",
 ]
 
-
-[tool.black]
-line-length = 89
-target-version = [
-    "py37",
-    "py38",
-    "py39",
-    "py310",
-    "py311",
-    "py312",
-]
-
 [tool.ruff]
 line-length = 89
-target-version = "py39"
 
 [tool.ruff.lint]
 select = [
@@ -149,7 +135,6 @@ select = [
     "F",
     "I",
     "S",
-    # "D",
     "D201",
     "D202",
     "A",
@@ -169,91 +154,18 @@ select = [
     "PTH",
     "ERA",
     "PL",
-    "PLE",
-    "PLR",
-    "PLW",
     "RUF",
     "ASYNC",
     "UP",
     "ANN",
 ]
 
-# Exclude a variety of commonly ignored directories.
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".git-rewrite",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".pytype",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-    "docs/*",
-    "examples/api_for_tortoise_orm/*",
-]
-
-# Avoid trying to fix flake8-bugbear (`B`) violations.
-unfixable = ["B"]
-
 extend-ignore = [
-    "COM812",
-    "ISC001",
-    "S702", # not relevant, Mako templates allow HTML
-    #    and JavaScript rendering by default and are inherently open to XSS attacks
-
-    #    "D401",
-    #    "D403",
-    #    "D400",
-    #    "D415",
-    #    "D100",  # Missing docstring in public module
-    #    "D101",  # Missing docstring in public class
-    #    "D102",  # Missing docstring in public method
-    #    "D103",  # Missing docstring in public function
-    #    "D104",  # Missing docstring in public package
-    #    "D105",  # Missing docstring in magic method
-    #    "D106",  # Missing docstring in public nested class
-    #    "D107",  # Missing docstring in `__init__`
-    #    "D200",  # One-line docstring should fit on one line
-    #    "D203",  # 1 blank line required before class docstring
-    #    "D210",  # No whitespaces allowed surrounding docstring text
-    #    "D212",  # Multi-line docstring summary should start at the first line
-    #    "D301",  # Use r""" if any backslashes in a docstring
-    #    "D404",  #  First word of the docstring should not be "This"
-    "PLR0913", # Too many arguments to function call
-    "ANN101", #  Missing type annotation for `self` in method
-    "ANN102", #  Missing type annotation for `cls` in classmethod
-    #    "A003",  # Class attribute `type` is shadowing a Python builtin
-    #    "ARG001",  # Unused function argument: `{name}`
-    #    "ARG002",  # Unused method argument: `{name}`
-    #    "ARG003",  # Unused class method argument: `{name}`
-    #    "RUF001",  # String contains ambiguous unicode character {confusable} (did you mean {representant}?)
-    #    "RUF002",  # Docstring contains ambiguous unicode character {confusable} (did you mean {representant}?)
-    #    "RUF003",  # Comment contains ambiguous unicode character {confusable} (did you mean {representant}?)
-    #    "PT006",  # pytest parametrize tuple args
-     "UP037",  # quoted-annotation (UP037)
-
-    # warning: The following rules may cause conflicts when used with the formatter:
-    #    `COM812`, `ISC001`. To avoid unexpected behavior,
-    #    we recommend disabling these rules,
-    #    either by removing them from the `select`
-    #    or `extend-select` configuration,
-    #    or adding them to the `ignore` configuration.
-    #    16 files already formatted
-    # "ISC001",
-    # "COM812",
+    "COM812", "ISC001",  # Conflicts with Ruff formatting
+    "S702",  # Mako renders Python source, not HTML
+    "PLR0913",  # Native signatures determine the argument count
+    "ANN101", "ANN102",
+    "UP037",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -273,46 +185,22 @@ extend-ignore = [
     "RUF002",
     "RUF003",
 ]
-# tests:
 "testing/**/*.py" = [
     "ANN001",
     "ANN201",
     "S101",
 ]
 
-[tool.ruff.lint.mccabe]
-# Unlike Flake8, default to a complexity level of 10.
-max-complexity = 10
-
 [tool.mypy]
 plugins = "pydantic.mypy"
 python_version = "3.11"
 pretty = true
 strict = true
-warn_return_any = true
 warn_unused_configs = true
-show_error_codes = true
 show_error_context = true
-ignore_missing_imports = false
-disallow_subclassing_any = true
-disallow_any_generics = true
-disallow_untyped_calls = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-check_untyped_defs = true
-disallow_untyped_decorators = true
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
 follow_imports_for_stubs = true
-namespace_packages = true
-
-exclude = [
-    "testing",
-]
+exclude = ["testing"]
 
 [[tool.mypy.overrides]]
-module = [
-    "mako.template",
-]
+module = ["mako.template"]
 ignore_missing_imports = true
